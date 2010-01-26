@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="AW">
+</Property><Property Name="Solution File" Value="C:\Dev\RapidDevBookCode\AW.sln">
+</Property><Property Name="Date" Value="Thursday, 21 August 2008">
+</Property><Property Name="Time" Value="14:34 p.m.">
+</Property><Property Name="Log Number" Value="2">
+</Property></Properties><Event ErrorLevel="0" Project="AW.Win" Source="AW.Win\AW.Win.csproj" Description="Project converted successfully">
+</Event><Event ErrorLevel="3" Project="AW.Win" Source="AW.Win\AW.Win.csproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="AW.Data" Source="AW.Data\AW.Data.csproj" Description="Project converted successfully">
+</Event><Event ErrorLevel="3" Project="AW.Data" Source="AW.Data\AW.Data.csproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="" Source="AW.sln" Description="Solution converted successfully">
+</Event><Event ErrorLevel="3" Project="" Source="AW.sln" Description="Converted">
+</Event><Event ErrorLevel="0" Project="AW.Win" Source="AW.Win\AW.Win.csproj" Description="Scan complete: Upgrade not required for project files.">
+</Event><Event ErrorLevel="0" Project="AW.Data" Source="AW.Data\AW.Data.csproj" Description="Scan complete: Upgrade not required for project files.">
+</Event></UpgradeLog>
