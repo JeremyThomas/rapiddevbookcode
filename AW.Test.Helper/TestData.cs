@@ -199,10 +199,9 @@ namespace AW.Test.Helpers
     }
 
     public const string LdapUserName = "guest1";
-    public const string LdapUserNameWildCard = "guest*";
 
     /// <summary>
-    /// Creates the LDAP directory entry. LDAP://www.zflexldap.com"
+    /// Creates the LDAP directory entry.
     /// </summary>
     /// <remarks>
     /// http://www.zflexldapadministrator.com/index.php/blog/82-free-online-ldap
