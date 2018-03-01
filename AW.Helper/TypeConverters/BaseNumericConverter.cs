@@ -57,6 +57,8 @@ namespace AW.Helper.TypeConverters
     /// <exception cref="T:System.NotSupportedException">The conversion cannot be performed. </exception>
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
     {
+      if (Convert.IsDBNull(value))
+        return value;
       return TypeConverterHelper.IsNull(value) ? ConvertFromNull(context) : Convert.ChangeType(value, typeof (T), culture);
     }
 

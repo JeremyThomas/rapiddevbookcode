@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -30,9 +30,9 @@ namespace Northwind.DAL.TypedViewClasses
 		}
 
 		#region Class Property Declarations
-		/// <summary>Gets the CategoryName field.</summary>
+		/// <summary>Gets or sets the CategoryName field.</summary>
 		public System.String CategoryName { get; set; }
-		/// <summary>Gets the CategorySales field.</summary>
+		/// <summary>Gets or sets the CategorySales field.</summary>
 		public Nullable<System.Decimal> CategorySales { get; set; }
 		#endregion
 	}

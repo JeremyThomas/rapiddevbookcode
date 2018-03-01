@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -46,7 +46,7 @@ namespace Northwind.DAL.SqlServer
 		/// <summary>Method which initializes the internal datastores with the structure of hierarchical types.</summary>
 		private void Init()
 		{
-			this.InitClass(29);
+			this.InitClass();
 			InitCategoryEntityMappings();
 			InitCustomerEntityMappings();
 			InitCustomerCustomerDemoEntityMappings();
@@ -159,7 +159,7 @@ namespace Northwind.DAL.SqlServer
 			this.AddElementMapping("OrderEntity", @"Northwind", @"dbo", "Orders", 14, 0);
 			this.AddElementFieldMapping("OrderEntity", "CustomerId", "CustomerID", true, "NChar", 5, 0, 0, false, "", null, typeof(System.String), 0);
 			this.AddElementFieldMapping("OrderEntity", "EmployeeId", "EmployeeID", true, "Int", 0, 10, 0, false, "", null, typeof(System.Int32), 1);
-			this.AddElementFieldMapping("OrderEntity", "Freight", "Freight", true, "Money", 0, 19, 4, false, "", null, typeof(System.Decimal), 2);
+			this.AddElementFieldMapping("OrderEntity", "Freight", "Freight", true, "Money", 0, 19, 4, false, "", new AW.Helper.TypeConverters.SingleNumericConverter(), typeof(System.Decimal), 2);
 			this.AddElementFieldMapping("OrderEntity", "OrderDate", "OrderDate", true, "DateTime", 0, 0, 0, false, "", null, typeof(System.DateTime), 3);
 			this.AddElementFieldMapping("OrderEntity", "OrderId", "OrderID", false, "Int", 0, 10, 0, true, "SCOPE_IDENTITY()", null, typeof(System.Int32), 4);
 			this.AddElementFieldMapping("OrderEntity", "RequiredDate", "RequiredDate", true, "DateTime", 0, 0, 0, false, "", null, typeof(System.DateTime), 5);
@@ -181,7 +181,7 @@ namespace Northwind.DAL.SqlServer
 			this.AddElementFieldMapping("OrderDetailEntity", "OrderId", "OrderID", false, "Int", 0, 10, 0, false, "", null, typeof(System.Int32), 1);
 			this.AddElementFieldMapping("OrderDetailEntity", "ProductId", "ProductID", false, "Int", 0, 10, 0, false, "", null, typeof(System.Int32), 2);
 			this.AddElementFieldMapping("OrderDetailEntity", "Quantity", "Quantity", false, "SmallInt", 0, 5, 0, false, "", null, typeof(System.Int16), 3);
-			this.AddElementFieldMapping("OrderDetailEntity", "UnitPrice", "UnitPrice", false, "Money", 0, 19, 4, false, "", null, typeof(System.Decimal), 4);
+			this.AddElementFieldMapping("OrderDetailEntity", "UnitPrice", "UnitPrice", false, "Money", 0, 19, 4, false, "", new SD.LLBLGen.Pro.ORMSupportClasses.DoubleDecimalConverter(), typeof(System.Decimal), 4);
 		}
 
 		/// <summary>Inits ProductEntity's mappings</summary>

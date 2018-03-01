@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -33,7 +33,6 @@ namespace Northwind.DAL.RelationClasses
 			toReturn.Add(this.OrderDetailEntityUsingOrderId);
 			toReturn.Add(this.CustomerEntityUsingCustomerId);
 			toReturn.Add(this.EmployeeEntityUsingEmployeeId);
-			toReturn.Add(this.ShipperEntityUsingShipVia);
 			return toReturn;
 		}
 
@@ -83,20 +82,6 @@ namespace Northwind.DAL.RelationClasses
 				return relation;
 			}
 		}
-		/// <summary>Returns a new IEntityRelation object, between OrderEntity and ShipperEntity over the m:1 relation they have, using the relation between the fields:
-		/// Order.ShipVia - Shipper.ShipperId
-		/// </summary>
-		public virtual IEntityRelation ShipperEntityUsingShipVia
-		{
-			get
-			{
-				IEntityRelation relation = new EntityRelation(SD.LLBLGen.Pro.ORMSupportClasses.RelationType.ManyToOne, "Shipper", false);
-				relation.AddEntityFieldPair(ShipperFields.ShipperId, OrderFields.ShipVia);
-				relation.InheritanceInfoPkSideEntity = InheritanceInfoProviderSingleton.GetInstance().GetInheritanceInfo("ShipperEntity", false);
-				relation.InheritanceInfoFkSideEntity = InheritanceInfoProviderSingleton.GetInstance().GetInheritanceInfo("OrderEntity", true);
-				return relation;
-			}
-		}
 		/// <summary>stub, not used in this entity, only for TargetPerEntity entities.</summary>
 		public virtual IEntityRelation GetSubTypeRelation(string subTypeEntityName) { return null; }
 		/// <summary>stub, not used in this entity, only for TargetPerEntity entities.</summary>
@@ -114,7 +99,6 @@ namespace Northwind.DAL.RelationClasses
 		internal static readonly IEntityRelation OrderDetailEntityUsingOrderIdStatic = new OrderRelations().OrderDetailEntityUsingOrderId;
 		internal static readonly IEntityRelation CustomerEntityUsingCustomerIdStatic = new OrderRelations().CustomerEntityUsingCustomerId;
 		internal static readonly IEntityRelation EmployeeEntityUsingEmployeeIdStatic = new OrderRelations().EmployeeEntityUsingEmployeeId;
-		internal static readonly IEntityRelation ShipperEntityUsingShipViaStatic = new OrderRelations().ShipperEntityUsingShipVia;
 
 		/// <summary>CTor</summary>
 		static StaticOrderRelations()

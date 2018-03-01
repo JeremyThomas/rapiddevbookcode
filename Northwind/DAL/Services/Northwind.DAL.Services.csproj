@@ -55,8 +55,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Lib\SD.LLBLGen.Pro.ODataSupportClasses.dll</HintPath>
     </Reference>
-    <Reference Include="SD.LLBLGen.Pro.ORMSupportClasses, Version=5.1.0.0, Culture=neutral, PublicKeyToken=ca73b74ba4e3ff27, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\SD.LLBLGen.Pro.ORMSupportClasses.5.1.7\lib\net45\SD.LLBLGen.Pro.ORMSupportClasses.dll</HintPath>
+    <Reference Include="SD.LLBLGen.Pro.ORMSupportClasses, Version=5.2.0.0, Culture=neutral, PublicKeyToken=ca73b74ba4e3ff27, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\SD.LLBLGen.Pro.ORMSupportClasses.5.2.6-hotfix-20180118\lib\net45\SD.LLBLGen.Pro.ORMSupportClasses.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
@@ -92,6 +92,14 @@
     <ProjectReference Include="..\..\..\AW.Helper\AW.Helper.csproj">
       <Project>{FFC5B55E-9157-4CE6-81BD-E593E4C08422}</Project>
       <Name>AW.Helper</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dm.Persistence\Dm.Persistence.csproj">
+      <Project>{3CEACAB5-02F5-42C5-8929-A318E8C5B0B8}</Project>
+      <Name>Dm.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dm\Dm.csproj">
+      <Project>{625D2CF1-3929-4987-A069-6CCA00561AE7}</Project>
+      <Name>Dm</Name>
     </ProjectReference>
     <ProjectReference Include="..\Northwind.DAL.csproj">
       <Project>{24fa312c-06e0-462d-97fa-709ac20d09ef}</Project>

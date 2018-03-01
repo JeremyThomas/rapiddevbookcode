@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -30,11 +30,11 @@ namespace Northwind.DAL.TypedViewClasses
 		}
 
 		#region Class Property Declarations
-		/// <summary>Gets the OrderId field.</summary>
+		/// <summary>Gets or sets the OrderId field.</summary>
 		public System.Int32 OrderId { get; set; }
-		/// <summary>Gets the ShippedDate field.</summary>
+		/// <summary>Gets or sets the ShippedDate field.</summary>
 		public Nullable<System.DateTime> ShippedDate { get; set; }
-		/// <summary>Gets the Subtotal field.</summary>
+		/// <summary>Gets or sets the Subtotal field.</summary>
 		public Nullable<System.Decimal> Subtotal { get; set; }
 		#endregion
 	}

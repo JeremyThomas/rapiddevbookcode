@@ -46,7 +46,7 @@ namespace AW.Data.HelperClasses
 		/// <summary>Method which initializes the internal datastores with the structure of hierarchical types.</summary>
 		private void Init()
 		{
-			this.InitClass(77);
+			this.InitClass();
 			InitAwbuildVersionEntityMappings();
 			InitDatabaseLogEntityMappings();
 			InitErrorLogEntityMappings();

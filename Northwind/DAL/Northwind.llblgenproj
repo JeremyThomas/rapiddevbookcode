@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!--LLBLGen Pro v5.1 project file. Do not manually edit this file. Incorrect references could lead to an unloadable project file.-->
-<Project Version="5.1" TargetFrameworkName="LLBLGen Pro Runtime Framework">
+<!--LLBLGen Pro v5.2 project file. Do not manually edit this file. Incorrect references could lead to an unloadable project file.-->
+<Project Version="5.2" TargetFrameworkName="LLBLGen Pro Runtime Framework">
   <Properties>
     <Abbreviations />
     <Property Name="AdditionalTaskPerformerFolder" Value="" />
     <Property Name="AdditionalTasksFolder" Value="" />
     <Property Name="AdditionalTemplatesFolder" Value="" />
-    <Property Name="AdditionalTypeConverterFolder" Value="C:\SourceCode\Codeplex\LLBL Pro v5.1\AW.Helper\bin\Debug" />
+    <Property Name="AdditionalTypeConverterFolder" Value="..\Dynamic Data\bin" />
     <Property Name="AddNewElementsAfterRefresh_v5" Value="false" />
     <Property Name="AddNewElementsAfterRelationalModelDataSync_v5" Value="false" />
     <Property Name="AddNewFieldsAfterRefresh_v5" Value="true" />
@@ -84,9 +84,15 @@
     <Property Name="UseCustomFieldOrderingOnNewElements" Value="false" />
   </Properties>
   <TypeShortcuts>
-    <TypeShortcut Shortcut="Category" Type="System.String" />
+    <TypeShortcut Shortcut="Category" Type="Northwind.DAL.Category, Northwind.DAL, Version=4.2.0.0, Culture=neutral, PublicKeyToken=30e1e0e3428e39e5" />
   </TypeShortcuts>
-  <IgnoredWarnings />
+  <IgnoredWarnings>
+    <IgnoredWarning ID="DZ0007" />
+    <IgnoredWarning ID="DZ0009" />
+    <IgnoredWarning ID="DZ0011" />
+    <IgnoredWarning ID="DZ0040" />
+    <IgnoredWarning ID="LP0001" />
+  </IgnoredWarnings>
   <SavedSearchQueries>
     <SavedQuery ElementType="1" Language="C#" Name="SetDataServiceKeyAttribute"><![CDATA[foreach (EntityDefinition e in p.EntityModel.Vertices)
 {
@@ -460,7 +466,7 @@ return schemaOracle.Views;]]></SavedQuery>
               </CustomProperties>
             </OutputSettingValues>
           </Field>
-          <Field Name="Freight" Type="decimal" IsOptional="true" Precision="19" Scale="4" />
+          <Field Name="Freight" Type="single" IsOptional="true" />
           <Field Name="OrderDate" Type="datetime" IsOptional="true" />
           <Field Name="OrderId" Type="int" IsReadOnly="true" Precision="10" IsPrimaryKey="true">
             <OutputSettingValues>
@@ -527,7 +533,7 @@ return schemaOracle.Views;]]></SavedQuery>
             </OutputSettingValues>
           </Field>
           <Field Name="Quantity" Type="short" Precision="5" />
-          <Field Name="UnitPrice" Type="decimal" Precision="19" Scale="4" />
+          <Field Name="UnitPrice" Type="double" />
         </Fields>
         <OutputSettingValues>
           <Namespaces>
@@ -575,6 +581,9 @@ return schemaOracle.Views;]]></SavedQuery>
               <CustomProperties>
                 <CustomProperty Name="MS_Description" Value="Minimum units to maintain in stock." />
               </CustomProperties>
+              <SettingValues>
+                <SettingValue Name="64:GenerateAsNullableType" Value="false" Type="3" />
+              </SettingValues>
             </OutputSettingValues>
           </Field>
           <Field Name="SupplierId" Type="int" IsOptional="true" Precision="10">
@@ -745,11 +754,6 @@ return schemaOracle.Views;]]></SavedQuery>
       <NormalRelationship Name="Order.Employee-Employee.Orders" Start=":Order" End=":Employee" StartNavigator="Employee" EndNavigator="Orders" Type="4">
         <FieldRelationships>
           <FieldFieldRelationship FkField="EmployeeId" PkField="EmployeeId" />
-        </FieldRelationships>
-      </NormalRelationship>
-      <NormalRelationship Name="Order.Shipper-Shipper.Orders" Start=":Order" End=":Shipper" StartNavigator="Shipper" EndNavigator="Orders" Type="4">
-        <FieldRelationships>
-          <FieldFieldRelationship FkField="ShipVia" PkField="ShipperId" />
         </FieldRelationships>
       </NormalRelationship>
       <NormalRelationship Name="OrderDetail.Order-Order.OrderDetails" Start=":OrderDetail" End=":Order" StartNavigator="Order" EndNavigator="OrderDetails" Type="4">
@@ -954,7 +958,7 @@ return schemaOracle.Views;]]></SavedQuery>
   <TargetDatabases>
     <TargetDatabase Type="2D18D138-1DD2-467E-86CC-4838250611AE" SyncSource="2">
       <ConnectionElements>
-        <ConnectionElement Name="ServerName" Value="(local)\SQLEXPRESS" />
+        <ConnectionElement Name="ServerName" Value="(localdb)\MSSQLLocalDB" />
         <ConnectionElement Name="CatalogName" Value="master" />
         <ConnectionElement Name="UseWindowsAuthentication" Value="true" />
         <ConnectionElement Name="UserID" Value="" />
@@ -965,29 +969,17 @@ return schemaOracle.Views;]]></SavedQuery>
         <Sequence Name="@@IDENTITY" />
       </SystemSequences>
       <Catalogs>
-        <Catalog Name="Northwind" SyncSource="2">
+        <Catalog Name="Northwind">
           <Schemas>
-            <Schema Name="dbo" SyncSource="2">
+            <Schema Name="dbo" SyncSource="2" LastSyncWithDatabase="2018-01-29T01:42:48.0427242Z">
               <Tables>
                 <Table Name="Categories">
                   <PkConstraintName Name="PK_Categories" />
                   <Fields>
-                    <Field Name="CategoryID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Number automatically assigned to a new category." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="CategoryName" Ordinal="2" DbType="12" Length="15">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Name of food category." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="CategoryID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10" />
+                    <Field Name="CategoryName" Ordinal="2" DbType="12" Length="15" />
                     <Field Name="Description" Ordinal="3" IsOptional="true" DbType="11" Length="1073741823" />
-                    <Field Name="Picture" Ordinal="4" IsOptional="true" DbType="7" Length="2147483647">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="A picture representing the food category." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Picture" Ordinal="4" IsOptional="true" DbType="7" Length="2147483647" />
                   </Fields>
                 </Table>
                 <Table Name="CustomerCustomerDemo">
@@ -1007,99 +999,39 @@ return schemaOracle.Views;]]></SavedQuery>
                 <Table Name="Customers">
                   <PkConstraintName Name="PK_Customers" />
                   <Fields>
-                    <Field Name="CustomerID" Ordinal="1" IsPrimaryKey="true" DbType="10" Length="5">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Unique five-character code based on customer name." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="CustomerID" Ordinal="1" IsPrimaryKey="true" DbType="10" Length="5" />
                     <Field Name="CompanyName" Ordinal="2" DbType="12" Length="40" />
                     <Field Name="ContactName" Ordinal="3" IsOptional="true" DbType="12" Length="30" />
                     <Field Name="ContactTitle" Ordinal="4" IsOptional="true" DbType="12" Length="30" />
-                    <Field Name="Address" Ordinal="5" IsOptional="true" DbType="12" Length="60">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Street or post-office box." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Address" Ordinal="5" IsOptional="true" DbType="12" Length="60" />
                     <Field Name="City" Ordinal="6" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="Region" Ordinal="7" IsOptional="true" DbType="12" Length="15">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="State or province." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Region" Ordinal="7" IsOptional="true" DbType="12" Length="15" />
                     <Field Name="PostalCode" Ordinal="8" IsOptional="true" DbType="12" Length="10" />
                     <Field Name="Country" Ordinal="9" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="Phone" Ordinal="10" IsOptional="true" DbType="12" Length="24">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Phone number includes country code or area code." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Fax" Ordinal="11" IsOptional="true" DbType="12" Length="24">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Phone number includes country code or area code." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Phone" Ordinal="10" IsOptional="true" DbType="12" Length="24" />
+                    <Field Name="Fax" Ordinal="11" IsOptional="true" DbType="12" Length="24" />
                   </Fields>
                 </Table>
                 <Table Name="Employees">
                   <PkConstraintName Name="PK_Employees" />
                   <Fields>
-                    <Field Name="EmployeeID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Number automatically assigned to new employee." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="EmployeeID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10" />
                     <Field Name="LastName" Ordinal="2" DbType="12" Length="20" />
                     <Field Name="FirstName" Ordinal="3" DbType="12" Length="10" />
-                    <Field Name="Title" Ordinal="4" IsOptional="true" DbType="12" Length="30">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Employee's title." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="TitleOfCourtesy" Ordinal="5" IsOptional="true" DbType="12" Length="25">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Title used in salutations." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Title" Ordinal="4" IsOptional="true" DbType="12" Length="30" />
+                    <Field Name="TitleOfCourtesy" Ordinal="5" IsOptional="true" DbType="12" Length="25" />
                     <Field Name="BirthDate" Ordinal="6" IsOptional="true" DbType="4" />
                     <Field Name="HireDate" Ordinal="7" IsOptional="true" DbType="4" />
-                    <Field Name="Address" Ordinal="8" IsOptional="true" DbType="12" Length="60">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Street or post-office box." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Address" Ordinal="8" IsOptional="true" DbType="12" Length="60" />
                     <Field Name="City" Ordinal="9" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="Region" Ordinal="10" IsOptional="true" DbType="12" Length="15">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="State or province." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Region" Ordinal="10" IsOptional="true" DbType="12" Length="15" />
                     <Field Name="PostalCode" Ordinal="11" IsOptional="true" DbType="12" Length="10" />
                     <Field Name="Country" Ordinal="12" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="HomePhone" Ordinal="13" IsOptional="true" DbType="12" Length="24">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Phone number includes country code or area code." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Extension" Ordinal="14" IsOptional="true" DbType="12" Length="4">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Internal telephone extension number." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Photo" Ordinal="15" IsOptional="true" DbType="7" Length="2147483647">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Picture of employee." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Notes" Ordinal="16" IsOptional="true" DbType="11" Length="1073741823">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="General information about employee's background." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="ReportsTo" Ordinal="17" IsOptional="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Employee's supervisor." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="HomePhone" Ordinal="13" IsOptional="true" DbType="12" Length="24" />
+                    <Field Name="Extension" Ordinal="14" IsOptional="true" DbType="12" Length="4" />
+                    <Field Name="Photo" Ordinal="15" IsOptional="true" DbType="7" Length="2147483647" />
+                    <Field Name="Notes" Ordinal="16" IsOptional="true" DbType="11" Length="1073741823" />
+                    <Field Name="ReportsTo" Ordinal="17" IsOptional="true" DbType="8" Precision="10" />
                     <Field Name="PhotoPath" Ordinal="18" IsOptional="true" DbType="12" Length="255" />
                   </Fields>
                 </Table>
@@ -1113,64 +1045,28 @@ return schemaOracle.Views;]]></SavedQuery>
                 <Table Name="Order Details">
                   <PkConstraintName Name="PK_Order_Details" />
                   <Fields>
-                    <Field Name="OrderID" Ordinal="1" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same as Order ID in Orders table." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="ProductID" Ordinal="2" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same as Product ID in Products table." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="UnitPrice" Ordinal="3" HasDefaultValue="true" DefaultValue="(0)" DbType="9" Precision="19" Scale="4" />
-                    <Field Name="Quantity" Ordinal="4" HasDefaultValue="true" DefaultValue="(1)" DbType="16" Precision="5" />
-                    <Field Name="Discount" Ordinal="5" HasDefaultValue="true" DefaultValue="(0)" DbType="14" Precision="24" />
+                    <Field Name="OrderID" Ordinal="1" IsPrimaryKey="true" DbType="8" Precision="10" />
+                    <Field Name="ProductID" Ordinal="2" IsPrimaryKey="true" DbType="8" Precision="10" />
+                    <Field Name="UnitPrice" Ordinal="3" HasDefaultValue="true" DefaultValue="0" DbType="9" Precision="19" Scale="4" />
+                    <Field Name="Quantity" Ordinal="4" HasDefaultValue="true" DefaultValue="1" DbType="16" Precision="5" />
+                    <Field Name="Discount" Ordinal="5" HasDefaultValue="true" DefaultValue="0" DbType="14" Precision="24" />
                   </Fields>
                 </Table>
                 <Table Name="Orders">
                   <PkConstraintName Name="PK_Orders" />
                   <Fields>
-                    <Field Name="OrderID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Unique order number." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="CustomerID" Ordinal="2" IsOptional="true" DbType="10" Length="5">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same entry as in Customers table." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="EmployeeID" Ordinal="3" IsOptional="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same entry as in Employees table." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="OrderID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10" />
+                    <Field Name="CustomerID" Ordinal="2" IsOptional="true" DbType="10" Length="5" />
+                    <Field Name="EmployeeID" Ordinal="3" IsOptional="true" DbType="8" Precision="10" />
                     <Field Name="OrderDate" Ordinal="4" IsOptional="true" DbType="4" />
                     <Field Name="RequiredDate" Ordinal="5" IsOptional="true" DbType="4" />
                     <Field Name="ShippedDate" Ordinal="6" IsOptional="true" DbType="4" />
-                    <Field Name="ShipVia" Ordinal="7" IsOptional="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same as Shipper ID in Shippers table." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Freight" Ordinal="8" IsOptional="true" HasDefaultValue="true" DefaultValue="(0)" DbType="9" Precision="19" Scale="4" />
-                    <Field Name="ShipName" Ordinal="9" IsOptional="true" DbType="12" Length="40">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Name of person or company to receive the shipment." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="ShipAddress" Ordinal="10" IsOptional="true" DbType="12" Length="60">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Street address only -- no post-office box allowed." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="ShipVia" Ordinal="7" IsOptional="true" DbType="8" Precision="10" />
+                    <Field Name="Freight" Ordinal="8" IsOptional="true" HasDefaultValue="true" DefaultValue="0" DbType="9" Precision="19" Scale="4" />
+                    <Field Name="ShipName" Ordinal="9" IsOptional="true" DbType="12" Length="40" />
+                    <Field Name="ShipAddress" Ordinal="10" IsOptional="true" DbType="12" Length="60" />
                     <Field Name="ShipCity" Ordinal="11" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="ShipRegion" Ordinal="12" IsOptional="true" DbType="12" Length="15">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="State or province." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="ShipRegion" Ordinal="12" IsOptional="true" DbType="12" Length="15" />
                     <Field Name="ShipPostalCode" Ordinal="13" IsOptional="true" DbType="12" Length="10" />
                     <Field Name="ShipCountry" Ordinal="14" IsOptional="true" DbType="12" Length="15" />
                   </Fields>
@@ -1178,40 +1074,16 @@ return schemaOracle.Views;]]></SavedQuery>
                 <Table Name="Products">
                   <PkConstraintName Name="PK_Products" />
                   <Fields>
-                    <Field Name="ProductID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Number automatically assigned to new product." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="ProductID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10" />
                     <Field Name="ProductName" Ordinal="2" DbType="12" Length="40" />
-                    <Field Name="SupplierID" Ordinal="3" IsOptional="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same entry as in Suppliers table." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="CategoryID" Ordinal="4" IsOptional="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Same entry as in Categories table." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="QuantityPerUnit" Ordinal="5" IsOptional="true" DbType="12" Length="20">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="(e.g., 24-count case, 1-liter bottle)." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="UnitPrice" Ordinal="6" IsOptional="true" HasDefaultValue="true" DefaultValue="(0)" DbType="9" Precision="19" Scale="4" />
-                    <Field Name="UnitsInStock" Ordinal="7" IsOptional="true" HasDefaultValue="true" DefaultValue="(0)" DbType="16" Precision="5" />
-                    <Field Name="UnitsOnOrder" Ordinal="8" IsOptional="true" HasDefaultValue="true" DefaultValue="(0)" DbType="16" Precision="5" />
-                    <Field Name="ReorderLevel" Ordinal="9" IsOptional="true" HasDefaultValue="true" DefaultValue="(0)" DbType="16" Precision="5">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Minimum units to maintain in stock." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Discontinued" Ordinal="10" HasDefaultValue="true" DefaultValue="(0)" DbType="2">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Yes means item is no longer available." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="SupplierID" Ordinal="3" IsOptional="true" DbType="8" Precision="10" />
+                    <Field Name="CategoryID" Ordinal="4" IsOptional="true" DbType="8" Precision="10" />
+                    <Field Name="QuantityPerUnit" Ordinal="5" IsOptional="true" DbType="12" Length="20" />
+                    <Field Name="UnitPrice" Ordinal="6" IsOptional="true" HasDefaultValue="true" DefaultValue="0" DbType="9" Precision="19" Scale="4" />
+                    <Field Name="UnitsInStock" Ordinal="7" IsOptional="true" HasDefaultValue="true" DefaultValue="0" DbType="16" Precision="5" />
+                    <Field Name="UnitsOnOrder" Ordinal="8" IsOptional="true" HasDefaultValue="true" DefaultValue="0" DbType="16" Precision="5" />
+                    <Field Name="ReorderLevel" Ordinal="9" IsOptional="true" HasDefaultValue="true" DefaultValue="0" DbType="16" Precision="5" />
+                    <Field Name="Discontinued" Ordinal="10" HasDefaultValue="true" DefaultValue="0" DbType="2" />
                   </Fields>
                 </Table>
                 <Table Name="Region">
@@ -1224,62 +1096,26 @@ return schemaOracle.Views;]]></SavedQuery>
                 <Table Name="Shippers">
                   <PkConstraintName Name="PK_Shippers" />
                   <Fields>
-                    <Field Name="ShipperID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Number automatically assigned to new shipper." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="CompanyName" Ordinal="2" DbType="12" Length="40">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Name of shipping company." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Phone" Ordinal="3" IsOptional="true" DbType="12" Length="24">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Phone number includes country code or area code." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="ShipperID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10" />
+                    <Field Name="CompanyName" Ordinal="2" DbType="12" Length="40" />
+                    <Field Name="Phone" Ordinal="3" IsOptional="true" DbType="12" Length="24" />
                   </Fields>
                 </Table>
                 <Table Name="Suppliers">
                   <PkConstraintName Name="PK_Suppliers" />
                   <Fields>
-                    <Field Name="SupplierID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Number automatically assigned to new supplier." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="SupplierID" Ordinal="1" IsIdentity="true" IsPrimaryKey="true" DbType="8" Precision="10" />
                     <Field Name="CompanyName" Ordinal="2" DbType="12" Length="40" />
                     <Field Name="ContactName" Ordinal="3" IsOptional="true" DbType="12" Length="30" />
                     <Field Name="ContactTitle" Ordinal="4" IsOptional="true" DbType="12" Length="30" />
-                    <Field Name="Address" Ordinal="5" IsOptional="true" DbType="12" Length="60">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Street or post-office box." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Address" Ordinal="5" IsOptional="true" DbType="12" Length="60" />
                     <Field Name="City" Ordinal="6" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="Region" Ordinal="7" IsOptional="true" DbType="12" Length="15">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="State or province." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Region" Ordinal="7" IsOptional="true" DbType="12" Length="15" />
                     <Field Name="PostalCode" Ordinal="8" IsOptional="true" DbType="12" Length="10" />
                     <Field Name="Country" Ordinal="9" IsOptional="true" DbType="12" Length="15" />
-                    <Field Name="Phone" Ordinal="10" IsOptional="true" DbType="12" Length="24">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Phone number includes country code or area code." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="Fax" Ordinal="11" IsOptional="true" DbType="12" Length="24">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Phone number includes country code or area code." />
-                      </CustomProperties>
-                    </Field>
-                    <Field Name="HomePage" Ordinal="12" IsOptional="true" DbType="11" Length="1073741823">
-                      <CustomProperties>
-                        <CustomProperty Name="MS_Description" Value="Supplier's home page on World Wide Web." />
-                      </CustomProperties>
-                    </Field>
+                    <Field Name="Phone" Ordinal="10" IsOptional="true" DbType="12" Length="24" />
+                    <Field Name="Fax" Ordinal="11" IsOptional="true" DbType="12" Length="24" />
+                    <Field Name="HomePage" Ordinal="12" IsOptional="true" DbType="11" Length="1073741823" />
                   </Fields>
                 </Table>
                 <Table Name="Territories">
@@ -1507,11 +1343,6 @@ return schemaOracle.Views;]]></SavedQuery>
                 <FieldPair PkField="dbo:Employees:EmployeeID" FkField="dbo:Orders:EmployeeID" />
               </FieldPairs>
             </ForeignKeyConstraint>
-            <ForeignKeyConstraint Name="dbo:Orders:FK_Orders_Shippers">
-              <FieldPairs>
-                <FieldPair PkField="dbo:Shippers:ShipperID" FkField="dbo:Orders:ShipVia" />
-              </FieldPairs>
-            </ForeignKeyConstraint>
             <ForeignKeyConstraint Name="dbo:Products:FK_Products_Categories">
               <FieldPairs>
                 <FieldPair PkField="dbo:Categories:CategoryID" FkField="dbo:Products:CategoryID" />
@@ -1531,7 +1362,7 @@ return schemaOracle.Views;]]></SavedQuery>
         </Catalog>
       </Catalogs>
     </TargetDatabase>
-    <TargetDatabase Type="A8034CB0-319D-4cdd-BC7D-1E7CFDBA3B74" SyncSource="2">
+    <TargetDatabase Type="A8034CB0-319D-4cdd-BC7D-1E7CFDBA3B74" SyncSource="3">
       <ConnectionElements>
         <ConnectionElement Name="ServerName" Value="//localhost/xe" />
         <ConnectionElement Name="CatalogName" Value="//localhost/xe" />
@@ -1540,9 +1371,9 @@ return schemaOracle.Views;]]></SavedQuery>
       </ConnectionElements>
       <SystemSequences />
       <Catalogs>
-        <Catalog Name="//localhost/xe" SyncSource="2">
+        <Catalog Name="//localhost/xe" SyncSource="3">
           <Schemas>
-            <Schema Name="DBO_NORTHWIND" SyncSource="2">
+            <Schema Name="DBO_NORTHWIND" SyncSource="3" LastSyncWithModel="2018-01-29T01:42:57.2648477Z">
               <Sequences>
                 <Sequence Name="AUDITINFO_AUDITINFOID_SEQ" />
                 <Sequence Name="CATEGORIES_CATEGORYID_SEQ" />
@@ -1926,7 +1757,7 @@ return schemaOracle.Views;]]></SavedQuery>
                 <FieldPair PkField="DBO_NORTHWIND:EMPLOYEES:EMPLOYEEID" FkField="DBO_NORTHWIND:ORDERS:EMPLOYEEID" />
               </FieldPairs>
             </ForeignKeyConstraint>
-            <ForeignKeyConstraint Name="DBO_NORTHWIND:ORDERS:FK_ORDERS_SHIPPERS">
+            <ForeignKeyConstraint Name="DBO_NORTHWIND:ORDERS:FK_ORDERS_SHIPPERS" MarkedForDeletion="true">
               <FieldPairs>
                 <FieldPair PkField="DBO_NORTHWIND:SHIPPERS:SHIPPERID" FkField="DBO_NORTHWIND:ORDERS:SHIPVIA" />
               </FieldPairs>
@@ -2021,7 +1852,7 @@ return schemaOracle.Views;]]></SavedQuery>
           <FieldMappings>
             <FieldMapping FieldName="CustomerId" TargetFieldName="CustomerID" />
             <FieldMapping FieldName="EmployeeId" TargetFieldName="EmployeeID" />
-            <FieldMapping FieldName="Freight" TargetFieldName="Freight" />
+            <FieldMapping FieldName="Freight" TargetFieldName="Freight" TypeConverterToUse="AW.Helper.TypeConverters.SingleNumericConverter" />
             <FieldMapping FieldName="OrderDate" TargetFieldName="OrderDate" />
             <FieldMapping FieldName="OrderId" TargetFieldName="OrderID" SequenceToUse="SCOPE_IDENTITY()" />
             <FieldMapping FieldName="RequiredDate" TargetFieldName="RequiredDate" />
@@ -2041,7 +1872,7 @@ return schemaOracle.Views;]]></SavedQuery>
             <FieldMapping FieldName="OrderId" TargetFieldName="OrderID" />
             <FieldMapping FieldName="ProductId" TargetFieldName="ProductID" />
             <FieldMapping FieldName="Quantity" TargetFieldName="Quantity" />
-            <FieldMapping FieldName="UnitPrice" TargetFieldName="UnitPrice" />
+            <FieldMapping FieldName="UnitPrice" TargetFieldName="UnitPrice" TypeConverterToUse="SD.LLBLGen.Pro.TypeConverters.DoubleDecimalConverter" />
           </FieldMappings>
         </EntityMapping>
         <EntityMapping EntityName=":Product" TargetName="Northwind:dbo:Products">
@@ -2336,7 +2167,7 @@ return schemaOracle.Views;]]></SavedQuery>
           <FieldMappings>
             <FieldMapping FieldName="CustomerId" TargetFieldName="CUSTOMERID" />
             <FieldMapping FieldName="EmployeeId" TargetFieldName="EMPLOYEEID" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNumericConverter" />
-            <FieldMapping FieldName="Freight" TargetFieldName="FREIGHT" />
+            <FieldMapping FieldName="Freight" TargetFieldName="FREIGHT" TypeConverterToUse="AW.Helper.TypeConverters.SingleNumericConverter" />
             <FieldMapping FieldName="OrderDate" TargetFieldName="ORDERDATE" />
             <FieldMapping FieldName="OrderId" TargetFieldName="ORDERID" SequenceToUse="//localhost/xe:DBO_NORTHWIND:ORDERS_ORDERID_SEQ" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNonNullNumericConverter" />
             <FieldMapping FieldName="RequiredDate" TargetFieldName="REQUIREDDATE" />
@@ -2356,7 +2187,7 @@ return schemaOracle.Views;]]></SavedQuery>
             <FieldMapping FieldName="OrderId" TargetFieldName="ORDERID" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNonNullNumericConverter" />
             <FieldMapping FieldName="ProductId" TargetFieldName="PRODUCTID" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNumericConverter" />
             <FieldMapping FieldName="Quantity" TargetFieldName="QUANTITY" TypeConverterToUse="AW.Helper.TypeConverters.SmallIntegerNumericConverter" />
-            <FieldMapping FieldName="UnitPrice" TargetFieldName="UNITPRICE" />
+            <FieldMapping FieldName="UnitPrice" TargetFieldName="UNITPRICE" TypeConverterToUse="SD.LLBLGen.Pro.TypeConverters.DoubleDecimalConverter" />
           </FieldMappings>
         </EntityMapping>
         <EntityMapping EntityName=":Product" TargetName="//localhost/xe:DBO_NORTHWIND:PRODUCTS">
@@ -2586,4 +2417,109 @@ return schemaOracle.Views;]]></SavedQuery>
     </MappingStore>
   </MappingStores>
   <ModelViews />
+  <DerivedModels>
+    <DerivedModel Name="Dm" ObjectID="e80c592d-7359-4a6a-82da-8f5294dba6c6" TargetFrameworkName="DTO Class Model" UseLegacyDefaults="false">
+      <CodeGenerationMetaDataDefaults>
+        <TargetElement Type="32768">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="Serializable" />
+              <Attribute Value="DataContract" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="65536">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="Serializable" />
+              <Attribute Value="DataContract" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="131072">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="DataMember" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="262144">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="DataMember" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="524288">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="DataMember" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+      </CodeGenerationMetaDataDefaults>
+      <Settings>
+        <Property Name="DerivedElementClassNameSuffix" Value="" />
+        <Property Name="PrefixDenormalizedFieldsWithNavigatorName" Value="true" />
+      </Settings>
+      <CodeGenerationCyclePreferences OutputType="3">
+        <LastUsedPreferences>
+          <DestinationRootFolder Value="..\" />
+          <FrameworkName Value="DTO Class Model" />
+          <LanguageName Value="C#" />
+          <PlatformName Value=".NET 4.5.2" />
+          <PresetName Value="SD.DTOClasses.ReadWriteDTOs" />
+          <RootNamespace Value="Dm" />
+          <TemplateGroup Value="General" />
+          <TemplateBindings>
+            <Binding Name="SD.DTOClassModel" />
+            <Binding Name="SD.TemplateBindings.General" />
+          </TemplateBindings>
+        </LastUsedPreferences>
+      </CodeGenerationCyclePreferences>
+      <Documents>
+        <Document Name="Product">
+          <RootEntity Entity=":Product" />
+          <Fields>
+            <Field Name="CategoryCategoryName">
+              <EntityField Name="CategoryName" Entity=":Category" NavigatorPath="Category" />
+            </Field>
+            <Field Name="CategoryId">
+              <EntityField Name="CategoryId" />
+            </Field>
+            <Field Name="Discontinued">
+              <EntityField Name="Discontinued" />
+            </Field>
+            <Field Name="ProductId">
+              <EntityField Name="ProductId" />
+            </Field>
+            <Field Name="ProductName">
+              <EntityField Name="ProductName" />
+            </Field>
+            <Field Name="QuantityPerUnit">
+              <EntityField Name="QuantityPerUnit" />
+            </Field>
+            <Field Name="ReorderLevel">
+              <EntityField Name="ReorderLevel" />
+            </Field>
+            <Field Name="SupplierCompanyName">
+              <EntityField Name="CompanyName" Entity=":Supplier" NavigatorPath="Supplier" />
+            </Field>
+            <Field Name="SupplierId">
+              <EntityField Name="SupplierId" />
+            </Field>
+            <Field Name="UnitPrice">
+              <EntityField Name="UnitPrice" />
+            </Field>
+            <Field Name="UnitsInStock">
+              <EntityField Name="UnitsInStock" />
+            </Field>
+            <Field Name="UnitsOnOrder">
+              <EntityField Name="UnitsOnOrder" />
+            </Field>
+          </Fields>
+        </Document>
+      </Documents>
+    </DerivedModel>
+  </DerivedModels>
 </Project>

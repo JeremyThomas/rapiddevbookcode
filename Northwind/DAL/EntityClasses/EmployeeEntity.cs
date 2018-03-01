@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -10,13 +10,8 @@
 using System;
 using System.ComponentModel;
 using System.Collections.Generic;
-using System.Linq.Expressions;
-#if !CF
 using System.Runtime.Serialization;
-#endif
 using System.Xml.Serialization;
-using AW.Helper;
-using AW.Helper.LLBL;
 using Northwind.DAL;
 using Northwind.DAL.HelperClasses;
 using Northwind.DAL.FactoryClasses;
@@ -26,6 +21,7 @@ using SD.LLBLGen.Pro.ORMSupportClasses;
 
 namespace Northwind.DAL.EntityClasses
 {
+	using AW.Helper;
 	// __LLBLGENPRO_USER_CODE_REGION_START AdditionalNamespaces
 	using System.Linq;
 	// __LLBLGENPRO_USER_CODE_REGION_END
@@ -235,7 +231,7 @@ namespace Northwind.DAL.EntityClasses
 			}
 			return toReturn;
 		}
-#if !CF
+
 		/// <summary>Checks if the relation mapped by the property with the name specified is a one way / single sided relation. If the passed in name is null, it/ will return true if the entity has any single-sided relation</summary>
 		/// <param name="propertyName">Name of the property which is mapped onto the relation to check, or null to check if the entity has any relation/ which is single sided</param>
 		/// <returns>true if the relation is single sided / one way (so the opposite relation isn't present), false otherwise</returns>
@@ -250,7 +246,7 @@ namespace Northwind.DAL.EntityClasses
 					return base.CheckOneWayRelations(propertyName);
 			}
 		}
-#endif
+
 		/// <summary> Sets the internal parameter related to the fieldname passed to the instance relatedEntity. </summary>
 		/// <param name="relatedEntity">Instance to set as the related entity of type entityType</param>
 		/// <param name="fieldName">Name of field mapped onto the relation which resolves in the instance relatedEntity</param>
@@ -423,7 +419,7 @@ namespace Northwind.DAL.EntityClasses
 		{
 			return EntityFactoryCache2.GetEntityFactory(typeof(EmployeeEntityFactory));
 		}
-#if !CF
+
 		/// <summary>Adds the member collections to the collections queue (base first)</summary>
 		/// <param name="collectionsQueue">The collections queue.</param>
 		protected override void AddToMemberEntityCollectionsQueue(Queue<IEntityCollection2> collectionsQueue) 
@@ -474,7 +470,7 @@ namespace Northwind.DAL.EntityClasses
 			collectionsQueue.Enqueue(requiredQueue.Dequeue() ? new EntityCollection<CustomerEntity>(EntityFactoryCache2.GetEntityFactory(typeof(CustomerEntityFactory))) : null);
 			collectionsQueue.Enqueue(requiredQueue.Dequeue() ? new EntityCollection<TerritoryEntity>(EntityFactoryCache2.GetEntityFactory(typeof(TerritoryEntityFactory))) : null);
 		}
-#endif
+
 		/// <summary>Gets all related data objects, stored by name. The name is the field name mapped onto the relation for that particular data element.</summary>
 		/// <returns>Dictionary with per name the related referenced data element, which can be an entity collection or an entity or null</returns>
 		protected override Dictionary<string, object> GetRelatedData()
@@ -983,10 +979,10 @@ namespace Northwind.DAL.EntityClasses
     }
 
     // __LLBLGENPRO_USER_CODE_REGION_END
-    #endregion
+		#endregion
 
-    #region Included code
+		#region Included code
 
-    #endregion
+		#endregion
 	}
 }

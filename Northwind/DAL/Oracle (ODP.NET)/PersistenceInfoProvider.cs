@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -46,7 +46,7 @@ namespace Northwind.DAL.Oracle
 		/// <summary>Method which initializes the internal datastores with the structure of hierarchical types.</summary>
 		private void Init()
 		{
-			this.InitClass(29);
+			this.InitClass();
 			InitCategoryEntityMappings();
 			InitCustomerEntityMappings();
 			InitCustomerCustomerDemoEntityMappings();
@@ -159,7 +159,7 @@ namespace Northwind.DAL.Oracle
 			this.AddElementMapping("OrderEntity", @"//localhost/xe", @"DBO_NORTHWIND", "ORDERS", 14, 0);
 			this.AddElementFieldMapping("OrderEntity", "CustomerId", "CUSTOMERID", true, "NChar", 5, 0, 0, false, "", null, typeof(System.String), 0);
 			this.AddElementFieldMapping("OrderEntity", "EmployeeId", "EMPLOYEEID", true, "Decimal", 0, 10, 0, false, "", new AW.Helper.TypeConverters.IntegerNumericConverter(), typeof(System.Int64), 1);
-			this.AddElementFieldMapping("OrderEntity", "Freight", "FREIGHT", true, "Decimal", 0, 19, 4, false, "", null, typeof(System.Decimal), 2);
+			this.AddElementFieldMapping("OrderEntity", "Freight", "FREIGHT", true, "Decimal", 0, 19, 4, false, "", new AW.Helper.TypeConverters.SingleNumericConverter(), typeof(System.Decimal), 2);
 			this.AddElementFieldMapping("OrderEntity", "OrderDate", "ORDERDATE", true, "Date", 0, 0, 0, false, "", null, typeof(System.DateTime), 3);
 			this.AddElementFieldMapping("OrderEntity", "OrderId", "ORDERID", false, "Decimal", 0, 10, 0, false, "DBO_NORTHWIND.ORDERS_ORDERID_SEQ", new AW.Helper.TypeConverters.IntegerNonNullNumericConverter(), typeof(System.Int64), 4);
 			this.AddElementFieldMapping("OrderEntity", "RequiredDate", "REQUIREDDATE", true, "Date", 0, 0, 0, false, "", null, typeof(System.DateTime), 5);
@@ -181,7 +181,7 @@ namespace Northwind.DAL.Oracle
 			this.AddElementFieldMapping("OrderDetailEntity", "OrderId", "ORDERID", false, "Decimal", 0, 10, 0, false, "", new AW.Helper.TypeConverters.IntegerNonNullNumericConverter(), typeof(System.Int64), 1);
 			this.AddElementFieldMapping("OrderDetailEntity", "ProductId", "PRODUCTID", false, "Decimal", 0, 10, 0, false, "", new AW.Helper.TypeConverters.IntegerNumericConverter(), typeof(System.Int64), 2);
 			this.AddElementFieldMapping("OrderDetailEntity", "Quantity", "QUANTITY", false, "Decimal", 0, 5, 0, false, "", new AW.Helper.TypeConverters.SmallIntegerNumericConverter(), typeof(System.Int32), 3);
-			this.AddElementFieldMapping("OrderDetailEntity", "UnitPrice", "UNITPRICE", false, "Decimal", 0, 19, 4, false, "", null, typeof(System.Decimal), 4);
+			this.AddElementFieldMapping("OrderDetailEntity", "UnitPrice", "UNITPRICE", false, "Decimal", 0, 19, 4, false, "", new SD.LLBLGen.Pro.ORMSupportClasses.DoubleDecimalConverter(), typeof(System.Decimal), 4);
 		}
 
 		/// <summary>Inits ProductEntity's mappings</summary>

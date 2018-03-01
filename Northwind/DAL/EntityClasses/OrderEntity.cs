@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -10,9 +10,7 @@
 using System;
 using System.ComponentModel;
 using System.Collections.Generic;
-#if !CF
 using System.Runtime.Serialization;
-#endif
 using System.Xml.Serialization;
 using Northwind.DAL;
 using Northwind.DAL.HelperClasses;
@@ -36,7 +34,6 @@ namespace Northwind.DAL.EntityClasses
 		private EntityCollection<OrderDetailEntity> _orderDetails;
 		private CustomerEntity _customer;
 		private EmployeeEntity _employee;
-		private ShipperEntity _shipper;
 
 		// __LLBLGENPRO_USER_CODE_REGION_START PrivateMembers
 		// __LLBLGENPRO_USER_CODE_REGION_END
@@ -53,8 +50,6 @@ namespace Northwind.DAL.EntityClasses
 			public static readonly string Customer = "Customer";
 			/// <summary>Member name Employee</summary>
 			public static readonly string Employee = "Employee";
-			/// <summary>Member name Shipper</summary>
-			public static readonly string Shipper = "Shipper";
 			/// <summary>Member name OrderDetails</summary>
 			public static readonly string OrderDetails = "OrderDetails";
 		}
@@ -125,11 +120,6 @@ namespace Northwind.DAL.EntityClasses
 				{
 					_employee.AfterSave+=new EventHandler(OnEntityAfterSave);
 				}
-				_shipper = (ShipperEntity)info.GetValue("_shipper", typeof(ShipperEntity));
-				if(_shipper!=null)
-				{
-					_shipper.AfterSave+=new EventHandler(OnEntityAfterSave);
-				}
 				this.FixupDeserialization(FieldInfoProviderSingleton.GetInstance());
 			}
 			// __LLBLGENPRO_USER_CODE_REGION_START DeserializationConstructor
@@ -148,9 +138,6 @@ namespace Northwind.DAL.EntityClasses
 					break;
 				case OrderFieldIndex.EmployeeId:
 					DesetupSyncEmployee(true, false);
-					break;
-				case OrderFieldIndex.ShipVia:
-					DesetupSyncShipper(true, false);
 					break;
 				default:
 					base.PerformDesyncSetupFKFieldChange(fieldIndex);
@@ -171,9 +158,6 @@ namespace Northwind.DAL.EntityClasses
 					break;
 				case "Employee":
 					this.Employee = (EmployeeEntity)entity;
-					break;
-				case "Shipper":
-					this.Shipper = (ShipperEntity)entity;
 					break;
 				case "OrderDetails":
 					this.OrderDetails.Add((OrderDetailEntity)entity);
@@ -206,9 +190,6 @@ namespace Northwind.DAL.EntityClasses
 				case "Employee":
 					toReturn.Add(Relations.EmployeeEntityUsingEmployeeId);
 					break;
-				case "Shipper":
-					toReturn.Add(Relations.ShipperEntityUsingShipVia);
-					break;
 				case "OrderDetails":
 					toReturn.Add(Relations.OrderDetailEntityUsingOrderId);
 					break;
@@ -217,7 +198,7 @@ namespace Northwind.DAL.EntityClasses
 			}
 			return toReturn;
 		}
-#if !CF
+
 		/// <summary>Checks if the relation mapped by the property with the name specified is a one way / single sided relation. If the passed in name is null, it/ will return true if the entity has any single-sided relation</summary>
 		/// <param name="propertyName">Name of the property which is mapped onto the relation to check, or null to check if the entity has any relation/ which is single sided</param>
 		/// <returns>true if the relation is single sided / one way (so the opposite relation isn't present), false otherwise</returns>
@@ -232,7 +213,7 @@ namespace Northwind.DAL.EntityClasses
 					return base.CheckOneWayRelations(propertyName);
 			}
 		}
-#endif
+
 		/// <summary> Sets the internal parameter related to the fieldname passed to the instance relatedEntity. </summary>
 		/// <param name="relatedEntity">Instance to set as the related entity of type entityType</param>
 		/// <param name="fieldName">Name of field mapped onto the relation which resolves in the instance relatedEntity</param>
@@ -245,9 +226,6 @@ namespace Northwind.DAL.EntityClasses
 					break;
 				case "Employee":
 					SetupSyncEmployee(relatedEntity);
-					break;
-				case "Shipper":
-					SetupSyncShipper(relatedEntity);
 					break;
 				case "OrderDetails":
 					this.OrderDetails.Add((OrderDetailEntity)relatedEntity);
@@ -270,9 +248,6 @@ namespace Northwind.DAL.EntityClasses
 					break;
 				case "Employee":
 					DesetupSyncEmployee(false, true);
-					break;
-				case "Shipper":
-					DesetupSyncShipper(false, true);
 					break;
 				case "OrderDetails":
 					this.PerformRelatedEntityRemoval(this.OrderDetails, relatedEntity, signalRelatedEntityManyToOne);
@@ -304,10 +279,6 @@ namespace Northwind.DAL.EntityClasses
 			{
 				toReturn.Add(_employee);
 			}
-			if(_shipper!=null)
-			{
-				toReturn.Add(_shipper);
-			}
 			return toReturn;
 		}
 		
@@ -331,7 +302,6 @@ namespace Northwind.DAL.EntityClasses
 				info.AddValue("_orderDetails", ((_orderDetails!=null) && (_orderDetails.Count>0) && !this.MarkedForDeletion)?_orderDetails:null);
 				info.AddValue("_customer", (!this.MarkedForDeletion?_customer:null));
 				info.AddValue("_employee", (!this.MarkedForDeletion?_employee:null));
-				info.AddValue("_shipper", (!this.MarkedForDeletion?_shipper:null));
 			}
 			// __LLBLGENPRO_USER_CODE_REGION_START GetObjectInfo
 			// __LLBLGENPRO_USER_CODE_REGION_END
@@ -373,15 +343,6 @@ namespace Northwind.DAL.EntityClasses
 			bucket.PredicateExpression.Add(new FieldCompareValuePredicate(EmployeeFields.EmployeeId, null, ComparisonOperator.Equal, this.EmployeeId));
 			return bucket;
 		}
-
-		/// <summary> Creates a new IRelationPredicateBucket object which contains the predicate expression and relation collection to fetch the related entity of type 'Shipper' to this entity.</summary>
-		/// <returns></returns>
-		public virtual IRelationPredicateBucket GetRelationInfoShipper()
-		{
-			IRelationPredicateBucket bucket = new RelationPredicateBucket();
-			bucket.PredicateExpression.Add(new FieldCompareValuePredicate(ShipperFields.ShipperId, null, ComparisonOperator.Equal, this.ShipVia));
-			return bucket;
-		}
 		
 
 		/// <summary>Creates a new instance of the factory related to this entity</summary>
@@ -389,7 +350,7 @@ namespace Northwind.DAL.EntityClasses
 		{
 			return EntityFactoryCache2.GetEntityFactory(typeof(OrderEntityFactory));
 		}
-#if !CF
+
 		/// <summary>Adds the member collections to the collections queue (base first)</summary>
 		/// <param name="collectionsQueue">The collections queue.</param>
 		protected override void AddToMemberEntityCollectionsQueue(Queue<IEntityCollection2> collectionsQueue) 
@@ -424,7 +385,7 @@ namespace Northwind.DAL.EntityClasses
 			base.CreateMemberEntityCollectionsQueue(collectionsQueue, requiredQueue);
 			collectionsQueue.Enqueue(requiredQueue.Dequeue() ? new EntityCollection<OrderDetailEntity>(EntityFactoryCache2.GetEntityFactory(typeof(OrderDetailEntityFactory))) : null);
 		}
-#endif
+
 		/// <summary>Gets all related data objects, stored by name. The name is the field name mapped onto the relation for that particular data element.</summary>
 		/// <returns>Dictionary with per name the related referenced data element, which can be an entity collection or an entity or null</returns>
 		protected override Dictionary<string, object> GetRelatedData()
@@ -432,7 +393,6 @@ namespace Northwind.DAL.EntityClasses
 			Dictionary<string, object> toReturn = new Dictionary<string, object>();
 			toReturn.Add("Customer", _customer);
 			toReturn.Add("Employee", _employee);
-			toReturn.Add("Shipper", _shipper);
 			toReturn.Add("OrderDetails", _orderDetails);
 			return toReturn;
 		}
@@ -559,39 +519,6 @@ namespace Northwind.DAL.EntityClasses
 			}
 		}
 
-		/// <summary> Removes the sync logic for member _shipper</summary>
-		/// <param name="signalRelatedEntity">If set to true, it will call the related entity's UnsetRelatedEntity method</param>
-		/// <param name="resetFKFields">if set to true it will also reset the FK fields pointing to the related entity</param>
-		private void DesetupSyncShipper(bool signalRelatedEntity, bool resetFKFields)
-		{
-			this.PerformDesetupSyncRelatedEntity( _shipper, new PropertyChangedEventHandler( OnShipperPropertyChanged ), "Shipper", Northwind.DAL.RelationClasses.StaticOrderRelations.ShipperEntityUsingShipViaStatic, true, signalRelatedEntity, "Orders", resetFKFields, new int[] { (int)OrderFieldIndex.ShipVia } );
-			_shipper = null;
-		}
-
-		/// <summary> setups the sync logic for member _shipper</summary>
-		/// <param name="relatedEntity">Instance to set as the related entity of type entityType</param>
-		private void SetupSyncShipper(IEntityCore relatedEntity)
-		{
-			if(_shipper!=relatedEntity)
-			{
-				DesetupSyncShipper(true, true);
-				_shipper = (ShipperEntity)relatedEntity;
-				this.PerformSetupSyncRelatedEntity( _shipper, new PropertyChangedEventHandler( OnShipperPropertyChanged ), "Shipper", Northwind.DAL.RelationClasses.StaticOrderRelations.ShipperEntityUsingShipViaStatic, true, new string[] {  } );
-			}
-		}
-		
-		/// <summary>Handles property change events of properties in a related entity.</summary>
-		/// <param name="sender"></param>
-		/// <param name="e"></param>
-		private void OnShipperPropertyChanged( object sender, PropertyChangedEventArgs e )
-		{
-			switch( e.PropertyName )
-			{
-				default:
-					break;
-			}
-		}
-
 		/// <summary> Initializes the class with empty data, as if it is a new Entity.</summary>
 		/// <param name="validator">The validator object for this OrderEntity</param>
 		/// <param name="fields">Fields of this entity</param>
@@ -644,13 +571,6 @@ namespace Northwind.DAL.EntityClasses
 			get	{ return new PrefetchPathElement2(new EntityCollection(EntityFactoryCache2.GetEntityFactory(typeof(EmployeeEntityFactory))),	(IEntityRelation)GetRelationsForField("Employee")[0], (int)Northwind.DAL.EntityType.OrderEntity, (int)Northwind.DAL.EntityType.EmployeeEntity, 0, null, null, null, null, "Employee", SD.LLBLGen.Pro.ORMSupportClasses.RelationType.ManyToOne); }
 		}
 
-		/// <summary> Creates a new PrefetchPathElement2 object which contains all the information to prefetch the related entities of type 'Shipper' for this entity.</summary>
-		/// <returns>Ready to use IPrefetchPathElement2 implementation.</returns>
-		public static IPrefetchPathElement2 PrefetchPathShipper
-		{
-			get	{ return new PrefetchPathElement2(new EntityCollection(EntityFactoryCache2.GetEntityFactory(typeof(ShipperEntityFactory))),	(IEntityRelation)GetRelationsForField("Shipper")[0], (int)Northwind.DAL.EntityType.OrderEntity, (int)Northwind.DAL.EntityType.ShipperEntity, 0, null, null, null, null, "Shipper", SD.LLBLGen.Pro.ORMSupportClasses.RelationType.ManyToOne); }
-		}
-
 
 		/// <summary> The custom properties for the type of this entity instance.</summary>
 		/// <remarks>The data returned from this property should be considered read-only: it is not thread safe to alter this data at runtime.</remarks>
@@ -701,9 +621,9 @@ namespace Northwind.DAL.EntityClasses
 		/// <remarks>Mapped on  table field: "Orders"."Freight"<br/>
 		/// Table field type characteristics (type, precision, scale, length): Money, 19, 4, 0<br/>
 		/// Table field behavior characteristics (is nullable, is PK, is identity): true, false, false</remarks>
-		public virtual Nullable<System.Decimal> Freight
+		public virtual Nullable<System.Single> Freight
 		{
-			get { return (Nullable<System.Decimal>)GetValue((int)OrderFieldIndex.Freight, false); }
+			get { return (Nullable<System.Single>)GetValue((int)OrderFieldIndex.Freight, false); }
 			set	{ SetValue((int)OrderFieldIndex.Freight, value); }
 		}
 
@@ -863,24 +783,6 @@ namespace Northwind.DAL.EntityClasses
 				else
 				{
 					SetSingleRelatedEntityNavigator(value, "Orders", "Employee", _employee, true); 
-				}
-			}
-		}
-
-		/// <summary> Gets / sets related entity of type 'ShipperEntity' which has to be set using a fetch action earlier. If no related entity is set for this property, null is returned..<br/><br/></summary>
-		[Browsable(false)]
-		public virtual ShipperEntity Shipper
-		{
-			get	{ return _shipper; }
-			set
-			{
-				if(this.IsDeserializing)
-				{
-					SetupSyncShipper(value);
-				}
-				else
-				{
-					SetSingleRelatedEntityNavigator(value, "Orders", "Shipper", _shipper, true); 
 				}
 			}
 		}

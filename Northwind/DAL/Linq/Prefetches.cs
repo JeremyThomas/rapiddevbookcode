@@ -50,7 +50,7 @@ namespace Northwind.DAL.Linq
 
     public static IQueryable<OrderEntity> PrefetchAll(this IQueryable<OrderEntity> orderEntities)
     {
-      return orderEntities.With(o => o.Customer, o => o.Employee.With(e => e.Manager), o => o.Shipper, o => o.OrderDetails);
+      return orderEntities;//.With(o => o.Customer, o => o.Employee.With(e => e.Manager), o => o.Shipper, o => o.OrderDetails);
     }
 
     public static IQueryable<EmployeeEntity> PrefetchAll(this IQueryable<EmployeeEntity> employeeEntities)

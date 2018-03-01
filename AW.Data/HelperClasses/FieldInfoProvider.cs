@@ -49,7 +49,7 @@ namespace AW.Data.HelperClasses
 		/// <summary>Method which initializes the internal datastores.</summary>
 		private void Init()
 		{
-			this.InitClass( (74 + 3));
+			this.InitClass( );
 			InitAwbuildVersionEntityInfos();
 			InitDatabaseLogEntityInfos();
 			InitErrorLogEntityInfos();

@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 4.2
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -10,9 +10,7 @@
 using System;
 using System.ComponentModel;
 using System.Collections.Generic;
-#if !CF
 using System.Runtime.Serialization;
-#endif
 using System.Xml.Serialization;
 using Northwind.DAL;
 using Northwind.DAL.HelperClasses;
@@ -33,7 +31,6 @@ namespace Northwind.DAL.EntityClasses
 		// __LLBLGENPRO_USER_CODE_REGION_END	
 	{
 		#region Class Member Declarations
-		private EntityCollection<OrderEntity> _orders;
 
 		// __LLBLGENPRO_USER_CODE_REGION_START PrivateMembers
 		// __LLBLGENPRO_USER_CODE_REGION_END
@@ -46,8 +43,6 @@ namespace Northwind.DAL.EntityClasses
 		/// <summary>All names of fields mapped onto a relation. Usable for in-memory filtering</summary>
 		public static partial class MemberNames
 		{
-			/// <summary>Member name Orders</summary>
-			public static readonly string Orders = "Orders";
 		}
 		#endregion
 		
@@ -105,7 +100,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			if(SerializationHelper.Optimization != SerializationOptimization.Fast) 
 			{
-				_orders = (EntityCollection<OrderEntity>)info.GetValue("_orders", typeof(EntityCollection<OrderEntity>));
 				this.FixupDeserialization(FieldInfoProviderSingleton.GetInstance());
 			}
 			// __LLBLGENPRO_USER_CODE_REGION_START DeserializationConstructor
@@ -121,9 +115,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			switch(propertyName)
 			{
-				case "Orders":
-					this.Orders.Add((OrderEntity)entity);
-					break;
 				default:
 					this.OnSetRelatedEntityProperty(propertyName, entity);
 					break;
@@ -146,15 +137,12 @@ namespace Northwind.DAL.EntityClasses
 			RelationCollection toReturn = new RelationCollection();
 			switch(fieldName)
 			{
-				case "Orders":
-					toReturn.Add(Relations.OrderEntityUsingShipVia);
-					break;
 				default:
 					break;				
 			}
 			return toReturn;
 		}
-#if !CF
+
 		/// <summary>Checks if the relation mapped by the property with the name specified is a one way / single sided relation. If the passed in name is null, it/ will return true if the entity has any single-sided relation</summary>
 		/// <param name="propertyName">Name of the property which is mapped onto the relation to check, or null to check if the entity has any relation/ which is single sided</param>
 		/// <returns>true if the relation is single sided / one way (so the opposite relation isn't present), false otherwise</returns>
@@ -169,7 +157,7 @@ namespace Northwind.DAL.EntityClasses
 					return base.CheckOneWayRelations(propertyName);
 			}
 		}
-#endif
+
 		/// <summary> Sets the internal parameter related to the fieldname passed to the instance relatedEntity. </summary>
 		/// <param name="relatedEntity">Instance to set as the related entity of type entityType</param>
 		/// <param name="fieldName">Name of field mapped onto the relation which resolves in the instance relatedEntity</param>
@@ -177,9 +165,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			switch(fieldName)
 			{
-				case "Orders":
-					this.Orders.Add((OrderEntity)relatedEntity);
-					break;
 				default:
 					break;
 			}
@@ -193,9 +178,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			switch(fieldName)
 			{
-				case "Orders":
-					this.PerformRelatedEntityRemoval(this.Orders, relatedEntity, signalRelatedEntityManyToOne);
-					break;
 				default:
 					break;
 			}
@@ -223,7 +205,6 @@ namespace Northwind.DAL.EntityClasses
 		protected override List<IEntityCollection2> GetMemberEntityCollections()
 		{
 			List<IEntityCollection2> toReturn = new List<IEntityCollection2>();
-			toReturn.Add(this.Orders);
 			return toReturn;
 		}
 
@@ -235,7 +216,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			if (SerializationHelper.Optimization != SerializationOptimization.Fast) 
 			{
-				info.AddValue("_orders", ((_orders!=null) && (_orders.Count>0) && !this.MarkedForDeletion)?_orders:null);
 			}
 			// __LLBLGENPRO_USER_CODE_REGION_START GetObjectInfo
 			// __LLBLGENPRO_USER_CODE_REGION_END
@@ -250,15 +230,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			return new ShipperRelations().GetAllRelations();
 		}
-
-		/// <summary> Creates a new IRelationPredicateBucket object which contains the predicate expression and relation collection to fetch the related entities of type 'Order' to this entity.</summary>
-		/// <returns></returns>
-		public virtual IRelationPredicateBucket GetRelationInfoOrders()
-		{
-			IRelationPredicateBucket bucket = new RelationPredicateBucket();
-			bucket.PredicateExpression.Add(new FieldCompareValuePredicate(OrderFields.ShipVia, null, ComparisonOperator.Equal, this.ShipperId));
-			return bucket;
-		}
 		
 
 		/// <summary>Creates a new instance of the factory related to this entity</summary>
@@ -266,13 +237,12 @@ namespace Northwind.DAL.EntityClasses
 		{
 			return EntityFactoryCache2.GetEntityFactory(typeof(ShipperEntityFactory));
 		}
-#if !CF
+
 		/// <summary>Adds the member collections to the collections queue (base first)</summary>
 		/// <param name="collectionsQueue">The collections queue.</param>
 		protected override void AddToMemberEntityCollectionsQueue(Queue<IEntityCollection2> collectionsQueue) 
 		{
 			base.AddToMemberEntityCollectionsQueue(collectionsQueue);
-			collectionsQueue.Enqueue(this._orders);
 		}
 		
 		/// <summary>Gets the member collections queue from the queue (base first)</summary>
@@ -280,7 +250,6 @@ namespace Northwind.DAL.EntityClasses
 		protected override void GetFromMemberEntityCollectionsQueue(Queue<IEntityCollection2> collectionsQueue)
 		{
 			base.GetFromMemberEntityCollectionsQueue(collectionsQueue);
-			this._orders = (EntityCollection<OrderEntity>) collectionsQueue.Dequeue();
 
 		}
 		
@@ -289,7 +258,6 @@ namespace Northwind.DAL.EntityClasses
 		protected override bool HasPopulatedMemberEntityCollections()
 		{
 			bool toReturn = false;
-			toReturn |=(this._orders != null);
 			return toReturn ? true : base.HasPopulatedMemberEntityCollections();
 		}
 		
@@ -299,15 +267,13 @@ namespace Northwind.DAL.EntityClasses
 		protected override void CreateMemberEntityCollectionsQueue(Queue<IEntityCollection2> collectionsQueue, Queue<bool> requiredQueue) 
 		{
 			base.CreateMemberEntityCollectionsQueue(collectionsQueue, requiredQueue);
-			collectionsQueue.Enqueue(requiredQueue.Dequeue() ? new EntityCollection<OrderEntity>(EntityFactoryCache2.GetEntityFactory(typeof(OrderEntityFactory))) : null);
 		}
-#endif
+
 		/// <summary>Gets all related data objects, stored by name. The name is the field name mapped onto the relation for that particular data element.</summary>
 		/// <returns>Dictionary with per name the related referenced data element, which can be an entity collection or an entity or null</returns>
 		protected override Dictionary<string, object> GetRelatedData()
 		{
 			Dictionary<string, object> toReturn = new Dictionary<string, object>();
-			toReturn.Add("Orders", _orders);
 			return toReturn;
 		}
 
@@ -372,13 +338,6 @@ namespace Northwind.DAL.EntityClasses
 			get { return _customProperties;}
 		}
 
-		/// <summary> Creates a new PrefetchPathElement2 object which contains all the information to prefetch the related entities of type 'Order' for this entity.</summary>
-		/// <returns>Ready to use IPrefetchPathElement2 implementation.</returns>
-		public static IPrefetchPathElement2 PrefetchPathOrders
-		{
-			get	{ return new PrefetchPathElement2( new EntityCollection<OrderEntity>(EntityFactoryCache2.GetEntityFactory(typeof(OrderEntityFactory))), (IEntityRelation)GetRelationsForField("Orders")[0], (int)Northwind.DAL.EntityType.ShipperEntity, (int)Northwind.DAL.EntityType.OrderEntity, 0, null, null, null, null, "Orders", SD.LLBLGen.Pro.ORMSupportClasses.RelationType.OneToMany);	}
-		}
-
 
 		/// <summary> The custom properties for the type of this entity instance.</summary>
 		/// <remarks>The data returned from this property should be considered read-only: it is not thread safe to alter this data at runtime.</remarks>
@@ -434,13 +393,6 @@ namespace Northwind.DAL.EntityClasses
 		{
 			get { return (System.Int32)GetValue((int)ShipperFieldIndex.ShipperId, true); }
 			set	{ SetValue((int)ShipperFieldIndex.ShipperId, value); }
-		}
-
-		/// <summary> Gets the EntityCollection with the related entities of type 'OrderEntity' which are related to this entity via a relation of type '1:n'. If the EntityCollection hasn't been fetched yet, the collection returned will be empty.<br/><br/></summary>
-		[TypeContainedAttribute(typeof(OrderEntity))]
-		public virtual EntityCollection<OrderEntity> Orders
-		{
-			get { return GetOrCreateEntityCollection<OrderEntity, OrderEntityFactory>("Shipper", true, false, ref _orders);	}
 		}
 	
 		/// <summary> Gets the type of the hierarchy this entity is in. </summary>
