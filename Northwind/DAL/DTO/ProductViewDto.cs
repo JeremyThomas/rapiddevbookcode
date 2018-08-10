@@ -108,10 +108,10 @@ namespace Northwind.DAL.DTO
     /// </summary>
     /// <param name="productEntities">The product entities.</param>
     /// <returns></returns>
-    //public static IQueryable<ProductViewDto> ProductViewDtoFactoryEntityConstructor(IQueryable<ProductEntity> productEntities)
-    //{
-    //  return productEntities.Select(c => new ProductViewDto(c));
-    //}
+    public static IQueryable<ProductViewDto> ProductViewDtoFactoryEntityConstructor(IQueryable<ProductEntity> productEntities)
+    {
+      return productEntities.Select(c => new ProductViewDto(c));
+    }
 
     /// <summary>
     /// Factory to produce ProductViewDtos via a constructor that takes a Product entity. 
