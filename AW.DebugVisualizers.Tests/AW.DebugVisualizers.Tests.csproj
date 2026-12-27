@@ -154,6 +154,8 @@
     <Compile Include="AccessPrivateWrapper.cs" />
     <Compile Include="DataTableTransportTest.cs" />
     <Compile Include="DebugVisualizersTest.cs" />
+    <Compile Include="ObjectSourceVisualizerTest.cs" />
+    <Compile Include="VisualizerHost.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -205,6 +207,10 @@
     <ProjectReference Include="..\ObjectListView\ObjectListView.csproj">
       <Project>{3a62f36d-4e53-4532-b9ef-3b303a578b5e}</Project>
       <Name>ObjectListView</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Tools\ObjectSourceVisualizer\ObjectAsSourceCodeVisualizer.csproj">
+      <Project>{131ADE94-66B8-4FE5-96ED-D01E61955327}</Project>
+      <Name>ObjectAsSourceCodeVisualizer</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

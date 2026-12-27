@@ -19,6 +19,14 @@ namespace ObjectAsSourceCodeVisualizer
     public const string Description = "ObjectSourceVisualizer";
 
     /// <summary>
+    ///   The source is sent as plain text, so the policy isn't used to serialize, but the default,
+    ///   FormatterPolicy.Legacy, isn't supported since VS 2022 17.11.
+    /// </summary>
+    public ObjectSourceVisualizer() : base(FormatterPolicy.Json)
+    {
+    }
+
+    /// <summary>
     ///   Shows the user interface for the visualizer
     /// </summary>
     /// <param name="windowService">
@@ -38,11 +46,8 @@ namespace ObjectAsSourceCodeVisualizer
       if (_modalService == null)
         throw new NotSupportedException("This debugger does not support modal visualizers");
 
-      var o = objectProvider.GetObject();
-      var s = o as string;
-
-      if (s != null)
-        _modalService.ShowDialog(CreateQueryRunnerForm(s));
+      using (var reader = new StreamReader(objectProvider.GetData()))
+        _modalService.ShowDialog(CreateQueryRunnerForm(reader.ReadToEnd()));
     }
 
     public static FrmQueryRunner CreateQueryRunnerForm(string cSharpSource)
@@ -63,7 +68,7 @@ namespace ObjectAsSourceCodeVisualizer
     ///   server.
     /// </summary>
     /// <remarks>
-    ///   SerializeToCSharp turns the object graph into text which is then Serialized by the base class
+    ///   SerializeToCSharp turns the object graph into text, which is sent as UTF-8
     /// </remarks>
     /// <param name="target">Object being visualized.</param>
     /// <param name="outgoingData">Outgoing data stream.</param>
@@ -72,8 +77,9 @@ namespace ObjectAsSourceCodeVisualizer
       var wr = target as WeakReference;
       if (wr != null)
         target = wr.Target;
-      var result = target.SerializeToCSharp();
-      Serialize(outgoingData, result);
+      var writer = new StreamWriter(outgoingData); // Not disposed because that would close outgoingData
+      writer.Write(target.SerializeToCSharp());
+      writer.Flush();
     }
 
     #endregion
