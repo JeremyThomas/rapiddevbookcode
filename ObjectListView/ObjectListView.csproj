@@ -93,6 +93,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AnalysisForm.cs">
@@ -132,18 +133,14 @@
     <Compile Include="SortDescriptionCollection.cs" />
     <Compile Include="StringComparerPredicate.cs" />
     <Compile Include="StringComparerPredicateT.cs" />
+    <Compile Include="DataTableTransport.cs" />
+    <Compile Include="ObjectListViewSnapshot.cs" />
     <Compile Include="ObjectListViewVisualizer.cs" />
     <Compile Include="VisualizerForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="VisualizerForm.Designer.cs">
       <DependentUpon>VisualizerForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="VisualizerTForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="VisualizerTForm.Designer.cs">
-      <DependentUpon>VisualizerTForm.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -154,10 +151,6 @@
     <EmbeddedResource Include="VisualizerForm.resx">
       <SubType>Designer</SubType>
       <DependentUpon>VisualizerForm.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="VisualizerTForm.resx">
-      <SubType>Designer</SubType>
-      <DependentUpon>VisualizerTForm.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

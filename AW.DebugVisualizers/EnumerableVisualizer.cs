@@ -12,6 +12,7 @@ using AW.Winforms.Helpers;
 using AW.Winforms.Helpers.DataEditor;
 using AW.Winforms.Helpers.Forms;
 using AW.Winforms.Helpers.Misc;
+using JesseJohnston;
 using Microsoft.VisualStudio.DebuggerVisualizers;
 
 //http://msdn.microsoft.com/en-us/library/aa991998(VS.100).aspx 'Use IVisualizerObjectProvider..::.GetData when the object is not serializable by .NET and requires custom serialization. 
@@ -107,13 +108,13 @@ namespace AW.DebugVisualizers
         if (queryable != null)
           enumerable = queryable.Take(100);
         // AllFields because DataTableTransport converts what can't be sent, and unlike the other modes keeps nulls as nulls
-        DataTableTransport.Write(enumerable.CopyToDataTable(ObjectShredder.ShreddingMode.AllFields), outgoingData);
+        DataTableTransport.Write(enumerable.CopyToDataTable(ObjectShredder.ShreddingMode.AllFields), outgoingData, MetaDataHelper.ConvertToIdentifiableString);
       }
       else
       {
         var table = target as DataTable;
         if (table != null)
-          DataTableTransport.Write(table, outgoingData);
+          DataTableTransport.Write(table, outgoingData, MetaDataHelper.ConvertToIdentifiableString);
       }
     }
 

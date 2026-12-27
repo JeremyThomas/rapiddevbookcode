@@ -154,6 +154,7 @@
     <Compile Include="AccessPrivateWrapper.cs" />
     <Compile Include="DataTableTransportTest.cs" />
     <Compile Include="DebugVisualizersTest.cs" />
+    <Compile Include="ObjectListViewVisualizerTest.cs" />
     <Compile Include="ObjectSourceVisualizerTest.cs" />
     <Compile Include="VisualizerHost.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

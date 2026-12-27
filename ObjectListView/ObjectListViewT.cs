@@ -16,7 +16,7 @@ namespace JesseJohnston
   /// </summary>
   /// <typeparam name="T"></typeparam>
   [Serializable]
-  [DebuggerVisualizer(typeof (ObjectListViewVisualizer))]
+  [DebuggerVisualizer(typeof (ObjectListViewVisualizer), typeof (ObjectListViewVisualizerObjectSource))]
   public class ObjectListView<T> : IBindingListView, IList<T>, ITypedList, IRaiseItemChangedEvents, ICancelAddNew, IDeserializationCallback
   {
     #region Types

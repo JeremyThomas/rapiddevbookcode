@@ -17,7 +17,7 @@ namespace JesseJohnston
   /// View of a list of objects.
   /// </summary>
   [Serializable]
-  [DebuggerVisualizer(typeof (ObjectListViewVisualizer))]
+  [DebuggerVisualizer(typeof (ObjectListViewVisualizer), typeof (ObjectListViewVisualizerObjectSource))]
   public class ObjectListView : IBindingListView, ITypedList, IRaiseItemChangedEvents, ICancelAddNew, IDeserializationCallback
   {
     #region Types

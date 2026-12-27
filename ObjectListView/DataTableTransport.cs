@@ -5,12 +5,11 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Xml;
-using AW.Helper;
 
-namespace AW.DebugVisualizers
+namespace JesseJohnston
 {
   /// <summary>
-  ///   Moves a DataTable between the debuggee and the debugger as XML with an inline schema.
+  ///   Moves DataTables between the debuggee and the debugger as XML with an inline schema. Used by the debugger visualizers.
   /// </summary>
   /// <remarks>
   ///   Since VS 2022 17.11 visualizers cannot use the BinaryFormatter (FormatterPolicy.Legacy).
@@ -27,13 +26,34 @@ namespace AW.DebugVisualizers
       typeof (string), typeof (byte[])
     };
 
-    public static void Write(DataTable source, Stream stream)
+    /// <param name="source">The table to send.</param>
+    /// <param name="stream">The stream to write to.</param>
+    /// <param name="toText">Converts values that can't be sent as they are. Defaults to Convert.ToString.</param>
+    public static void Write(DataTable source, Stream stream, Func<object, string> toText = null)
+    {
+      using (var table = ToTransportable(source, toText))
+      using (var writer = CreateWriter(stream))
+        table.WriteXml(writer, XmlWriteMode.WriteSchema);
+    }
+
+    /// <param name="source">Must come from <see cref="ToTransportable(IEnumerable{DataTable},Func{object,string})" />.</param>
+    /// <param name="stream">The stream to write to.</param>
+    internal static void Write(DataSet source, Stream stream)
+    {
+      using (var writer = CreateWriter(stream))
+        source.WriteXml(writer, XmlWriteMode.WriteSchema);
+    }
+
+    private static XmlWriter CreateWriter(Stream stream)
     {
       // CheckCharacters is off so that control characters, which are legal in .NET strings, are written as character entities.
-      var settings = new XmlWriterSettings {CheckCharacters = false, NewLineHandling = NewLineHandling.Entitize, CloseOutput = false};
-      using (var table = ToTransportable(source))
-      using (var writer = XmlWriter.Create(stream, settings))
-        table.WriteXml(writer, XmlWriteMode.WriteSchema);
+      return XmlWriter.Create(stream, new XmlWriterSettings {CheckCharacters = false, NewLineHandling = NewLineHandling.Entitize, CloseOutput = false});
+    }
+
+    private static XmlReader CreateReader(Stream stream)
+    {
+      stream.Position = 0;
+      return XmlReader.Create(stream, new XmlReaderSettings {CheckCharacters = false});
     }
 
     /// <returns>The table, or null if the stream is empty, i.e. there was nothing to visualize.</returns>
@@ -41,19 +61,39 @@ namespace AW.DebugVisualizers
     {
       if (stream == null || stream.Length == 0)
         return null;
-      stream.Position = 0;
       var table = new DataTable();
-      using (var reader = XmlReader.Create(stream, new XmlReaderSettings {CheckCharacters = false}))
+      using (var reader = CreateReader(stream))
         table.ReadXml(reader);
       table.AcceptChanges();
       return table;
     }
 
+    /// <returns>The tables, or null if the stream is empty, i.e. there was nothing to visualize.</returns>
+    internal static DataSet ReadDataSet(Stream stream)
+    {
+      if (stream == null || stream.Length == 0)
+        return null;
+      var dataSet = new DataSet();
+      using (var reader = CreateReader(stream))
+        dataSet.ReadXml(reader, XmlReadMode.ReadSchema);
+      dataSet.AcceptChanges();
+      return dataSet;
+    }
+
+    internal static DataSet ToTransportable(IEnumerable<DataTable> tables, Func<object, string> toText = null)
+    {
+      var dataSet = new DataSet();
+      foreach (var table in tables)
+        dataSet.Tables.Add(ToTransportable(table, toText));
+      return dataSet;
+    }
+
     /// <summary>
     ///   Copies to a standalone table, without the relations, constraints and expressions of the source.
     /// </summary>
-    private static DataTable ToTransportable(DataTable source)
+    private static DataTable ToTransportable(DataTable source, Func<object, string> toText)
     {
+      toText = toText ?? Convert.ToString;
       // WriteXml requires a table name
       var result = new DataTable(string.IsNullOrEmpty(source.TableName) ? "Table" : source.TableName);
       foreach (DataColumn column in source.Columns)
@@ -65,12 +105,12 @@ namespace AW.DebugVisualizers
 
       result.BeginLoadData();
       foreach (var row in source.Rows.Cast<DataRow>().Where(r => r.RowState != DataRowState.Deleted))
-        result.Rows.Add(result.Columns.Cast<DataColumn>().Select(c => ToTransportable(row[c.Ordinal], source.Columns[c.Ordinal].DataType, c.DataType)).ToArray());
+        result.Rows.Add(result.Columns.Cast<DataColumn>().Select(c => ToTransportable(row[c.Ordinal], source.Columns[c.Ordinal].DataType, c.DataType, toText)).ToArray());
       result.EndLoadData();
       return result;
     }
 
-    private static object ToTransportable(object value, Type sourceType, Type transportType)
+    private static object ToTransportable(object value, Type sourceType, Type transportType, Func<object, string> toText)
     {
       if (value == null || value == DBNull.Value)
         return DBNull.Value;
@@ -78,7 +118,7 @@ namespace AW.DebugVisualizers
         return value;
       if (sourceType.IsEnum)
         value = Enum.ToObject(sourceType, value); // DataTable stores enums as their underlying number
-      return ReplaceUnpairedSurrogates(value as string ?? MetaDataHelper.ConvertToIdentifiableString(value));
+      return ReplaceUnpairedSurrogates(value as string ?? toText(value));
     }
 
     /// <summary>

@@ -20,27 +20,8 @@ namespace JesseJohnston
     /// <returns></returns>
     public static Form CreateVisualizerForm(object data)
     {
-      Form visualizerForm = null;
-      var objectListView = data as ObjectListView;
-      if (objectListView != null)
-        visualizerForm = new VisualizerForm {View = objectListView};
-      else
-      {
-        // If ObjectListView<T>
-        var dataType = data.GetType();
-
-        if (dataType.IsGenericType && dataType.GetGenericTypeDefinition() == typeof (ObjectListView<>))
-        {
-          // Construct a VisualizerForm<T>
-          var visType = typeof (VisualizerTForm<>);
-          var visConstructed = visType.MakeGenericType(data.GetType().GetGenericArguments());
-          var v = Activator.CreateInstance(visConstructed);
-          var view = visConstructed.GetProperty("View");
-          view.SetValue(v, data, null);
-          visualizerForm = (Form) v;
-        }
-      }
-      return visualizerForm;
+      var snapshot = ObjectListViewSnapshot.Create(data);
+      return snapshot == null ? null : new VisualizerForm(snapshot);
     }
 
     /// <summary>
