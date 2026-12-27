@@ -59,6 +59,11 @@
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- The plug-in runs inside the designer, so this follows the LLBLGen version of the branch -->
+    <LLBLGenDesignerVersion>5.0</LLBLGenDesignerVersion>
+    <LLBLGenDesignerFolder Condition="'$(LLBLGenDesignerFolder)' == ''">$(MSBuildProgramFiles32)\Solutions Design\LLBLGen Pro v$(LLBLGenDesignerVersion)</LLBLGenDesignerFolder>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Dynamic">
       <HintPath>..\packages\DynamicQuery.1.0\lib\35\Dynamic.dll</HintPath>
@@ -67,14 +72,14 @@
       <HintPath>..\packages\Humanizer.Core.2.5.16\lib\netstandard1.0\Humanizer.dll</HintPath>
     </Reference>
     <Reference Include="SD.LLBLGen.Pro.ApplicationCore">
-      <HintPath>C:\Program Files (x86)\Solutions Design\LLBLGen Pro v4.2\SD.LLBLGen.Pro.ApplicationCore.dll</HintPath>
+      <HintPath>$(LLBLGenDesignerFolder)\SD.LLBLGen.Pro.ApplicationCore.dll</HintPath>
     </Reference>
     <Reference Include="SD.LLBLGen.Pro.Core">
-      <HintPath>C:\Program Files (x86)\Solutions Design\LLBLGen Pro v4.2\SD.LLBLGen.Pro.Core.dll</HintPath>
+      <HintPath>$(LLBLGenDesignerFolder)\SD.LLBLGen.Pro.Core.dll</HintPath>
     </Reference>
-    <Reference Include="SD.LLBLGen.Pro.DBDriverCore, Version=4.2.0.0, Culture=neutral, PublicKeyToken=ca73b74ba4e3ff27, processorArchitecture=MSIL">
+    <Reference Include="SD.LLBLGen.Pro.DBDriverCore">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files (x86)\Solutions Design\LLBLGen Pro v4.2\SD.LLBLGen.Pro.DBDriverCore.dll</HintPath>
+      <HintPath>$(LLBLGenDesignerFolder)\SD.LLBLGen.Pro.DBDriverCore.dll</HintPath>
     </Reference>
     <Reference Include="SD.LLBLGen.Pro.ORMSupportClasses, Version=5.0.0.0, Culture=neutral, PublicKeyToken=ca73b74ba4e3ff27, processorArchitecture=MSIL">
       <HintPath>..\packages\SD.LLBLGen.Pro.ORMSupportClasses.5.0.10\lib\net45\SD.LLBLGen.Pro.ORMSupportClasses.dll</HintPath>
@@ -152,9 +157,10 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PostBuildEvent>if exist "C:\Program Files (x86)\Solutions Design\LLBLGen Pro v4.2\Plugins" copy "$(TargetDir)$(TargetFileName)" "C:\Program Files (x86)\Solutions Design\LLBLGen Pro v4.2\Plugins" /y</PostBuildEvent>
-  </PropertyGroup>
+  <!-- Copying to Program Files needs an elevated build; otherwise it is only a warning -->
+  <Target Name="DeployPlugin" AfterTargets="Build" Condition="'$(DeployPlugin)' != 'false' And Exists('$(LLBLGenDesignerFolder)\Plugins')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(LLBLGenDesignerFolder)\Plugins" Retries="0" ContinueOnError="true" />
+  </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
