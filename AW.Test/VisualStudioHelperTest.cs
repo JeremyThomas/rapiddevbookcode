@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using AW.Helper;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -35,6 +36,43 @@ namespace AW.Tests
     public void VS2026DirsBelongToVS2026()
     {
       AssertDirsBelongToVersion(VisualStudioVersion.VS2026, @"\18\");
+    }
+
+    [TestMethod]
+    public void CopyDebuggerVisualizerCopiesBothSides()
+    {
+      var root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())).FullName;
+      try
+      {
+        var visualizer = Path.Combine(root, "Visualizer.exe");
+        var suppliedByVisualStudio = Path.Combine(root, "Microsoft.VisualStudio.DebuggerVisualizers.dll");
+        var visualizersDir = Path.Combine(root, "Visualizers");
+        File.WriteAllText(visualizer, "1");
+        File.WriteAllText(suppliedByVisualStudio, "");
+        try
+        {
+          VisualStudioHelper.CopyDebuggerVisualizer(new[] {visualizer}, visualizersDir);
+          Assert.Fail("Expected DirectoryNotFoundException");
+        }
+        catch (DirectoryNotFoundException)
+        {
+        }
+
+        Directory.CreateDirectory(visualizersDir);
+        foreach (var contents in new[] {"1", "2"}) // The second time it has to overwrite
+        {
+          File.WriteAllText(visualizer, contents);
+          File.SetLastWriteTimeUtc(visualizer, new DateTime(2026, 1, int.Parse(contents)));
+          VisualStudioHelper.CopyDebuggerVisualizer(new[] {visualizer, suppliedByVisualStudio}, visualizersDir);
+          Assert.AreEqual(contents, File.ReadAllText(Path.Combine(visualizersDir, "Visualizer.exe")));
+          Assert.AreEqual(contents, File.ReadAllText(Path.Combine(visualizersDir, @"net2.0\Visualizer.exe")));
+        }
+        Assert.AreEqual(2, Directory.GetFiles(visualizersDir, "*", SearchOption.AllDirectories).Length);
+      }
+      finally
+      {
+        Directory.Delete(root, true);
+      }
     }
 
     /// <summary>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -127,38 +128,30 @@ namespace AW.Winforms.Helpers.Forms
       return visualizerFileInfoUser;
     }
 
-    private static FileInfo CopyVisualizer(FileSystemInfo sourceVisualizerFileInfo, FileSystemInfo destinationVisualizerFileInfo, Control statusLabel)
+    private static FileInfo CopyVisualizer(FileInfo destinationVisualizerFileInfo, Control statusLabel)
     {
-      if (destinationVisualizerFileInfo.Exists && sourceVisualizerFileInfo.LastWriteTime > destinationVisualizerFileInfo.LastWriteTime)
-        CopyNewAssemblies(destinationVisualizerFileInfo, true);
-      else
-        CopyNewAssemblies(destinationVisualizerFileInfo, false);
+      VisualStudioHelper.CopyDebuggerVisualizer(GetFilesToInstall(), destinationVisualizerFileInfo.DirectoryName);
       return GetStatus(destinationVisualizerFileInfo.FullName, statusLabel);
     }
 
-    private static void CopyNewAssemblies(FileSystemInfo destinationVisualizerFileInfo, bool overwrite)
+    /// <summary>
+    ///   Gets this application and those of its dependencies that are in its directory.
+    /// </summary>
+    private static IEnumerable<string> GetFilesToInstall()
     {
-// File.Copy(Application.ExecutablePath, destinationVisualizerFileInfo.FullName);
-      var directoryName = Path.GetDirectoryName(destinationVisualizerFileInfo.FullName);
-      if (directoryName != null)
-      {
-        var baseDirectory = Path.GetDirectoryName(AppDomain.CurrentDomain.BaseDirectory);
-        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-          if (!assembly.IsDynamic)
-            {
-              var sourceFileName = assembly.Location;
-              var sourceFileNameDirectory = Path.GetDirectoryName(sourceFileName);
-              if (sourceFileNameDirectory == baseDirectory && sourceFileName != null)
-                File.Copy(sourceFileName, Path.Combine(directoryName, Path.GetFileName(sourceFileName)), overwrite);
-            }
-      }
+      var baseDirectory = Path.GetDirectoryName(Application.ExecutablePath);
+      var loaded = AppDomain.CurrentDomain.GetAssemblies().Where(a => !a.IsDynamic && a.Location != "").Select(a => a.Location)
+        .Where(l => string.Equals(Path.GetDirectoryName(l), baseDirectory, StringComparison.OrdinalIgnoreCase));
+      // Isn't loaded by FormDebuggerVisualizerInstaller_Shown, but the query runner needs it
+      var scriptLibrary = Path.Combine(baseDirectory, "CSScriptLibrary.dll");
+      return loaded.Concat(new[] {scriptLibrary}.Where(File.Exists)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
     private void buttonInstallAllUsers_Click(object sender, EventArgs e)
     {
       try
       {
-        _destinationVisualizerFileInfoAll = CopyVisualizer(SourceVisualizerFileInfo, _destinationVisualizerFileInfoAll, labelStatusAll);
+        _destinationVisualizerFileInfoAll = CopyVisualizer(_destinationVisualizerFileInfoAll, labelStatusAll);
       }
       catch (UnauthorizedAccessException ex)
       {
@@ -166,7 +159,7 @@ namespace AW.Winforms.Helpers.Forms
       }
       catch (IOException ex)
       {
-        labelStatusUser.Text = ex.Message;
+        labelStatusAll.Text = ex.Message;
       }
     }
 
@@ -174,7 +167,7 @@ namespace AW.Winforms.Helpers.Forms
     {
       try
       {
-        _destinationVisualizerFileInfoUser = CopyVisualizer(SourceVisualizerFileInfo, _destinationVisualizerFileInfoUser, labelStatusUser);
+        _destinationVisualizerFileInfoUser = CopyVisualizer(_destinationVisualizerFileInfoUser, labelStatusUser);
       }
       catch (IOException ex)
       {

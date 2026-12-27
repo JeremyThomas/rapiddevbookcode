@@ -255,28 +255,45 @@ namespace AW.Helper
       var debuggerVisualizersDir = GetVisualStudioDebuggerVisualizersDir(visualStudioVersion);
       if (Directory.Exists(debuggerVisualizersDir) && Directory.Exists(debuggerVisualizerSourceDir))
       {
-        var target = Path.Combine(debuggerVisualizersDir, debuggerVisualizerFileName);
         var source = Path.Combine(debuggerVisualizerSourceDir, debuggerVisualizerFileName);
-
-        var sourceVisualizerFileInfo = new FileInfo(source);
-        var targetVisualizerFileInfo = new FileInfo(target);
-
-        if (sourceVisualizerFileInfo.Exists)
-          if (targetVisualizerFileInfo.Exists)
-          {
-            if (sourceVisualizerFileInfo.LastWriteTime != targetVisualizerFileInfo.LastWriteTime)
-              File.Copy(source, target, true);
-          }
-          else
-            File.Copy(source, target);
+        if (File.Exists(source))
+          CopyDebuggerVisualizer(new[] {source}, debuggerVisualizersDir);
         else
-          result = sourceVisualizerFileInfo.FullName + " does not exist";
+          result = source + " does not exist";
       }
       else
         result = String.Format("{0} or {1} does not exist", debuggerVisualizersDir, debuggerVisualizerSourceDir);
       if (result != null)
         Trace.WriteLine(result);
       return result;
+    }
+
+    /// <summary>
+    ///   Copies a visualizer and its dependencies to a Visualizers directory, overwriting files that are different.
+    /// </summary>
+    /// <remarks>
+    ///   Since VS 2019 the debugger side is loaded from the directory itself, but the side that runs in the .NET Framework
+    ///   program being debugged is loaded from its net2.0 sub directory. Our visualizers have both sides in one assembly.
+    /// </remarks>
+    /// <see cref="https://learn.microsoft.com/visualstudio/debugger/how-to-install-a-visualizer" />
+    /// <exception cref="DirectoryNotFoundException">visualizersDir does not exist.</exception>
+    public static void CopyDebuggerVisualizer(IEnumerable<string> fileNames, string visualizersDir)
+    {
+      if (!Directory.Exists(visualizersDir))
+        throw new DirectoryNotFoundException(visualizersDir + " does not exist");
+      // Visual Studio supplies its own version of this assembly
+      var sources = fileNames.Where(f => !MicrosoftVisualstudioDebuggerVisualizersAssemblyName.Equals(Path.GetFileNameWithoutExtension(f), StringComparison.OrdinalIgnoreCase)).ToList();
+      foreach (var targetDir in new[] {visualizersDir, Path.Combine(visualizersDir, "net2.0")})
+      {
+        Directory.CreateDirectory(targetDir);
+        foreach (var source in sources)
+        {
+          var target = Path.Combine(targetDir, Path.GetFileName(source));
+          // The dates are the same if it was copied from this source
+          if (!File.Exists(target) || File.GetLastWriteTimeUtc(source) != File.GetLastWriteTimeUtc(target))
+            File.Copy(source, target, true);
+        }
+      }
     }
 
     public static string GetDebuggerVisualizerSourceDir(Assembly assembly)
