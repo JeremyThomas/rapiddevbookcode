@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -613,7 +613,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.EmployeeCollection GetMultiManages(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedManages || forceFetch || _alwaysFetchManages) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedManages && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchManages) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_manages);
 				_manages.SuppressClearInGetMulti=!forceFetch;
@@ -668,7 +668,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.EmployeeAddressCollection GetMultiEmployeeAddresses(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedEmployeeAddresses || forceFetch || _alwaysFetchEmployeeAddresses) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedEmployeeAddresses && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchEmployeeAddresses) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_employeeAddresses);
 				_employeeAddresses.SuppressClearInGetMulti=!forceFetch;
@@ -723,7 +723,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.EmployeeDepartmentHistoryCollection GetMultiEmployeeDepartmentHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedEmployeeDepartmentHistories || forceFetch || _alwaysFetchEmployeeDepartmentHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedEmployeeDepartmentHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchEmployeeDepartmentHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_employeeDepartmentHistories);
 				_employeeDepartmentHistories.SuppressClearInGetMulti=!forceFetch;
@@ -778,7 +778,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.EmployeePayHistoryCollection GetMultiEmployeePayHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedEmployeePayHistories || forceFetch || _alwaysFetchEmployeePayHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedEmployeePayHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchEmployeePayHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_employeePayHistories);
 				_employeePayHistories.SuppressClearInGetMulti=!forceFetch;
@@ -833,7 +833,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.JobCandidateCollection GetMultiJobCandidates(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedJobCandidates || forceFetch || _alwaysFetchJobCandidates) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedJobCandidates && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchJobCandidates) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_jobCandidates);
 				_jobCandidates.SuppressClearInGetMulti=!forceFetch;
@@ -888,7 +888,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.PurchaseOrderHeaderCollection GetMultiPurchaseOrderHeaders(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedPurchaseOrderHeaders || forceFetch || _alwaysFetchPurchaseOrderHeaders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedPurchaseOrderHeaders && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchPurchaseOrderHeaders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_purchaseOrderHeaders);
 				_purchaseOrderHeaders.SuppressClearInGetMulti=!forceFetch;
@@ -922,9 +922,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'EmployeeEntity' which is related to this entity.</returns>
 		public virtual EmployeeEntity GetSingleManager(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedManager || forceFetch || _alwaysFetchManager) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedManager || forceFetch || _alwaysFetchManager) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.EmployeeEntityUsingEmployeeIDManagerID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.EmployeeEntityUsingEmployeeIDManagerID) && (EntityBase.EnableLazyLoading || forceFetch);
 				EmployeeEntity newEntity = (EmployeeEntity)GeneralEntityFactory.Create(AW.Data.EntityType.EmployeeEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -963,9 +963,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ContactEntity' which is related to this entity.</returns>
 		public virtual ContactEntity GetSingleContact(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedContact || forceFetch || _alwaysFetchContact) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedContact || forceFetch || _alwaysFetchContact) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ContactEntityUsingContactID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ContactEntityUsingContactID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ContactEntity newEntity = new ContactEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

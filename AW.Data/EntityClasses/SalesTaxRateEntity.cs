@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -331,9 +331,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'StateProvinceEntity' which is related to this entity.</returns>
 		public virtual StateProvinceEntity GetSingleStateProvince(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedStateProvince || forceFetch || _alwaysFetchStateProvince) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedStateProvince || forceFetch || _alwaysFetchStateProvince) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.StateProvinceEntityUsingStateProvinceID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.StateProvinceEntityUsingStateProvinceID) && (EntityBase.EnableLazyLoading || forceFetch);
 				StateProvinceEntity newEntity = new StateProvinceEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

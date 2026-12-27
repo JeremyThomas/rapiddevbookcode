@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -406,7 +406,7 @@ namespace AW.Data.TypedListClasses
 
 		// __LLBLGENPRO_USER_CODE_REGION_START AdditionalColumnProperties
 		// __LLBLGENPRO_USER_CODE_REGION_END
- 		#endregion
+		#endregion
 		
 		#region Custom TypedList code
 		
@@ -452,7 +452,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field AddressLine1 to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetAddressLine1Null() 
+		public void SetAddressLine1Null() 
 		{
 			this[_parent.AddressLine1Column] = System.Convert.DBNull;
 		}
@@ -472,7 +472,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field AddressLine2 to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetAddressLine2Null() 
+		public void SetAddressLine2Null() 
 		{
 			this[_parent.AddressLine2Column] = System.Convert.DBNull;
 		}
@@ -492,7 +492,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field AddressType to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetAddressTypeNull() 
+		public void SetAddressTypeNull() 
 		{
 			this[_parent.AddressTypeColumn] = System.Convert.DBNull;
 		}
@@ -512,7 +512,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field City to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetCityNull() 
+		public void SetCityNull() 
 		{
 			this[_parent.CityColumn] = System.Convert.DBNull;
 		}
@@ -532,7 +532,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field CountryRegionName to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetCountryRegionNameNull() 
+		public void SetCountryRegionNameNull() 
 		{
 			this[_parent.CountryRegionNameColumn] = System.Convert.DBNull;
 		}
@@ -552,7 +552,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field CustomerId to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetCustomerIdNull() 
+		public void SetCustomerIdNull() 
 		{
 			this[_parent.CustomerIdColumn] = System.Convert.DBNull;
 		}
@@ -572,7 +572,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field Demographics to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetDemographicsNull() 
+		public void SetDemographicsNull() 
 		{
 			this[_parent.DemographicsColumn] = System.Convert.DBNull;
 		}
@@ -592,7 +592,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field EmailAddress to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetEmailAddressNull() 
+		public void SetEmailAddressNull() 
 		{
 			this[_parent.EmailAddressColumn] = System.Convert.DBNull;
 		}
@@ -612,7 +612,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field EmailPromotion to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetEmailPromotionNull() 
+		public void SetEmailPromotionNull() 
 		{
 			this[_parent.EmailPromotionColumn] = System.Convert.DBNull;
 		}
@@ -632,7 +632,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field FirstName to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetFirstNameNull() 
+		public void SetFirstNameNull() 
 		{
 			this[_parent.FirstNameColumn] = System.Convert.DBNull;
 		}
@@ -652,7 +652,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field LastName to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetLastNameNull() 
+		public void SetLastNameNull() 
 		{
 			this[_parent.LastNameColumn] = System.Convert.DBNull;
 		}
@@ -672,7 +672,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field MiddleName to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetMiddleNameNull() 
+		public void SetMiddleNameNull() 
 		{
 			this[_parent.MiddleNameColumn] = System.Convert.DBNull;
 		}
@@ -692,7 +692,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field Phone to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetPhoneNull() 
+		public void SetPhoneNull() 
 		{
 			this[_parent.PhoneColumn] = System.Convert.DBNull;
 		}
@@ -712,7 +712,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field PostalCode to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetPostalCodeNull() 
+		public void SetPostalCodeNull() 
 		{
 			this[_parent.PostalCodeColumn] = System.Convert.DBNull;
 		}
@@ -732,7 +732,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field StateProvinceName to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetStateProvinceNameNull() 
+		public void SetStateProvinceNameNull() 
 		{
 			this[_parent.StateProvinceNameColumn] = System.Convert.DBNull;
 		}
@@ -752,7 +752,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field Suffix to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetSuffixNull() 
+		public void SetSuffixNull() 
 		{
 			this[_parent.SuffixColumn] = System.Convert.DBNull;
 		}
@@ -772,7 +772,7 @@ namespace AW.Data.TypedListClasses
 		}
 
 		/// <summary>Sets the TypedList field Title to NULL. Not recommended; a typed list should be used as a readonly object.</summary>
-    	public void SetTitleNull() 
+		public void SetTitleNull() 
 		{
 			this[_parent.TitleColumn] = System.Convert.DBNull;
 		}

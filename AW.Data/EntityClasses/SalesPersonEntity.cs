@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -493,7 +493,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesOrderHeaderCollection GetMultiSalesOrderHeaders(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesOrderHeaders || forceFetch || _alwaysFetchSalesOrderHeaders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrderHeaders && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrderHeaders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrderHeaders);
 				_salesOrderHeaders.SuppressClearInGetMulti=!forceFetch;
@@ -548,7 +548,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesPersonQuotaHistoryCollection GetMultiSalesPersonQuotaHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesPersonQuotaHistories || forceFetch || _alwaysFetchSalesPersonQuotaHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesPersonQuotaHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesPersonQuotaHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesPersonQuotaHistories);
 				_salesPersonQuotaHistories.SuppressClearInGetMulti=!forceFetch;
@@ -603,7 +603,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesTerritoryHistoryCollection GetMultiSalesTerritoryHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesTerritoryHistories || forceFetch || _alwaysFetchSalesTerritoryHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesTerritoryHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesTerritoryHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesTerritoryHistories);
 				_salesTerritoryHistories.SuppressClearInGetMulti=!forceFetch;
@@ -658,7 +658,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.StoreCollection GetMultiStores(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedStores || forceFetch || _alwaysFetchStores) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedStores && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchStores) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_stores);
 				_stores.SuppressClearInGetMulti=!forceFetch;
@@ -692,9 +692,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesTerritoryEntity' which is related to this entity.</returns>
 		public virtual SalesTerritoryEntity GetSingleSalesTerritory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesTerritoryEntity newEntity = new SalesTerritoryEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

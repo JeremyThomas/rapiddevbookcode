@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -358,7 +358,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductInventoryCollection GetMultiProductInventories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductInventories || forceFetch || _alwaysFetchProductInventories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductInventories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductInventories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productInventories);
 				_productInventories.SuppressClearInGetMulti=!forceFetch;
@@ -413,7 +413,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.WorkOrderRoutingCollection GetMultiWorkOrderRoutings(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedWorkOrderRoutings || forceFetch || _alwaysFetchWorkOrderRoutings) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedWorkOrderRoutings && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchWorkOrderRoutings) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_workOrderRoutings);
 				_workOrderRoutings.SuppressClearInGetMulti=!forceFetch;

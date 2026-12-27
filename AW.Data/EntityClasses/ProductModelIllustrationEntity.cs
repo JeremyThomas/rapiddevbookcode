@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -377,9 +377,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'IllustrationEntity' which is related to this entity.</returns>
 		public virtual IllustrationEntity GetSingleIllustration(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedIllustration || forceFetch || _alwaysFetchIllustration) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedIllustration || forceFetch || _alwaysFetchIllustration) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.IllustrationEntityUsingIllustrationID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.IllustrationEntityUsingIllustrationID) && (EntityBase.EnableLazyLoading || forceFetch);
 				IllustrationEntity newEntity = new IllustrationEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -418,9 +418,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductModelEntity' which is related to this entity.</returns>
 		public virtual ProductModelEntity GetSingleProductModel(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProductModel || forceFetch || _alwaysFetchProductModel) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProductModel || forceFetch || _alwaysFetchProductModel) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductModelEntityUsingProductModelID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductModelEntityUsingProductModelID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductModelEntity newEntity = new ProductModelEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -416,9 +416,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesOrderHeaderEntity' which is related to this entity.</returns>
 		public virtual SalesOrderHeaderEntity GetSingleSalesOrderHeader(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesOrderHeader || forceFetch || _alwaysFetchSalesOrderHeader) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesOrderHeader || forceFetch || _alwaysFetchSalesOrderHeader) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesOrderHeaderEntityUsingSalesOrderID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesOrderHeaderEntityUsingSalesOrderID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesOrderHeaderEntity newEntity = new SalesOrderHeaderEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -457,9 +457,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SpecialOfferProductEntity' which is related to this entity.</returns>
 		public virtual SpecialOfferProductEntity GetSingleSpecialOfferProduct(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSpecialOfferProduct || forceFetch || _alwaysFetchSpecialOfferProduct) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSpecialOfferProduct || forceFetch || _alwaysFetchSpecialOfferProduct) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SpecialOfferProductEntityUsingProductIDSpecialOfferID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SpecialOfferProductEntityUsingProductIDSpecialOfferID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SpecialOfferProductEntity newEntity = new SpecialOfferProductEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -497,9 +497,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesOrderHistoryEntity' which is related to this entity.</returns>
 		public virtual SalesOrderHistoryEntity GetSingleSalesOrderHistory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesOrderHistory || forceFetch || _alwaysFetchSalesOrderHistory) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode )
+			if((!_alreadyFetchedSalesOrderHistory || forceFetch || _alwaysFetchSalesOrderHistory) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode )
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesOrderHistoryEntityUsingReferenceOrderLineIDReferenceOrderID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesOrderHistoryEntityUsingReferenceOrderLineIDReferenceOrderID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesOrderHistoryEntity newEntity = (SalesOrderHistoryEntity)GeneralEntityFactory.Create(AW.Data.EntityType.SalesOrderHistoryEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)

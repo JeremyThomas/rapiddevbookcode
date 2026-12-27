@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -416,9 +416,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductEntity' which is related to this entity.</returns>
 		public virtual ProductEntity GetSingleProduct(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProduct || forceFetch || _alwaysFetchProduct) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProduct || forceFetch || _alwaysFetchProduct) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductEntityUsingProductID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductEntityUsingProductID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductEntity newEntity = new ProductEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -457,9 +457,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'UnitMeasureEntity' which is related to this entity.</returns>
 		public virtual UnitMeasureEntity GetSingleUnitMeasure(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedUnitMeasure || forceFetch || _alwaysFetchUnitMeasure) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedUnitMeasure || forceFetch || _alwaysFetchUnitMeasure) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.UnitMeasureEntityUsingUnitMeasureCode);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.UnitMeasureEntityUsingUnitMeasureCode) && (EntityBase.EnableLazyLoading || forceFetch);
 				UnitMeasureEntity newEntity = new UnitMeasureEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -498,9 +498,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'VendorEntity' which is related to this entity.</returns>
 		public virtual VendorEntity GetSingleVendor(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedVendor || forceFetch || _alwaysFetchVendor) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedVendor || forceFetch || _alwaysFetchVendor) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.VendorEntityUsingVendorID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.VendorEntityUsingVendorID) && (EntityBase.EnableLazyLoading || forceFetch);
 				VendorEntity newEntity = new VendorEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -401,7 +401,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductCollection GetMultiProducts(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProducts || forceFetch || _alwaysFetchProducts) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProducts && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProducts) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_products);
 				_products.SuppressClearInGetMulti=!forceFetch;
@@ -437,7 +437,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.ProductModelCollection GetMultiModels(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedModels || forceFetch || _alwaysFetchModels) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedModels && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchModels) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_models);
 				IPredicateExpression filter = new PredicateExpression();
@@ -473,9 +473,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductCategoryEntity' which is related to this entity.</returns>
 		public virtual ProductCategoryEntity GetSingleProductCategory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProductCategory || forceFetch || _alwaysFetchProductCategory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProductCategory || forceFetch || _alwaysFetchProductCategory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductCategoryEntityUsingProductCategoryID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductCategoryEntityUsingProductCategoryID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductCategoryEntity newEntity = new ProductCategoryEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

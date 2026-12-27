@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -423,9 +423,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CultureEntity' which is related to this entity.</returns>
 		public virtual CultureEntity GetSingleCulture(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCulture || forceFetch || _alwaysFetchCulture) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCulture || forceFetch || _alwaysFetchCulture) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CultureEntityUsingCultureID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CultureEntityUsingCultureID) && (EntityBase.EnableLazyLoading || forceFetch);
 				CultureEntity newEntity = new CultureEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -464,9 +464,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductDescriptionEntity' which is related to this entity.</returns>
 		public virtual ProductDescriptionEntity GetSingleProductDescription(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProductDescription || forceFetch || _alwaysFetchProductDescription) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProductDescription || forceFetch || _alwaysFetchProductDescription) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductDescriptionEntityUsingProductDescriptionID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductDescriptionEntityUsingProductDescriptionID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductDescriptionEntity newEntity = new ProductDescriptionEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -505,9 +505,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductModelEntity' which is related to this entity.</returns>
 		public virtual ProductModelEntity GetSingleProductModel(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProductModel || forceFetch || _alwaysFetchProductModel) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProductModel || forceFetch || _alwaysFetchProductModel) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductModelEntityUsingProductModelID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductModelEntityUsingProductModelID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductModelEntity newEntity = new ProductModelEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -412,9 +412,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductEntity' which is related to this entity.</returns>
 		public virtual ProductEntity GetSingleProduct(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProduct || forceFetch || _alwaysFetchProduct) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProduct || forceFetch || _alwaysFetchProduct) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductEntityUsingProductID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductEntityUsingProductID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductEntity newEntity = new ProductEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -453,9 +453,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'PurchaseOrderHeaderEntity' which is related to this entity.</returns>
 		public virtual PurchaseOrderHeaderEntity GetSinglePurchaseOrderHeader(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedPurchaseOrderHeader || forceFetch || _alwaysFetchPurchaseOrderHeader) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedPurchaseOrderHeader || forceFetch || _alwaysFetchPurchaseOrderHeader) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.PurchaseOrderHeaderEntityUsingPurchaseOrderID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.PurchaseOrderHeaderEntityUsingPurchaseOrderID) && (EntityBase.EnableLazyLoading || forceFetch);
 				PurchaseOrderHeaderEntity newEntity = new PurchaseOrderHeaderEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -493,9 +493,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'PurchaseOrderHistoryEntity' which is related to this entity.</returns>
 		public virtual PurchaseOrderHistoryEntity GetSinglePurchaseOrderHistory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedPurchaseOrderHistory || forceFetch || _alwaysFetchPurchaseOrderHistory) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode )
+			if((!_alreadyFetchedPurchaseOrderHistory || forceFetch || _alwaysFetchPurchaseOrderHistory) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode )
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.PurchaseOrderHistoryEntityUsingReferenceOrderLineIDReferenceOrderID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.PurchaseOrderHistoryEntityUsingReferenceOrderLineIDReferenceOrderID) && (EntityBase.EnableLazyLoading || forceFetch);
 				PurchaseOrderHistoryEntity newEntity = (PurchaseOrderHistoryEntity)GeneralEntityFactory.Create(AW.Data.EntityType.PurchaseOrderHistoryEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)

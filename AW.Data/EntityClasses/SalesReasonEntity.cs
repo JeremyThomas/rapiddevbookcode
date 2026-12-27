@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -351,7 +351,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesOrderHeaderSalesReasonCollection GetMultiSalesOrderHeaderSalesReasons(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesOrderHeaderSalesReasons || forceFetch || _alwaysFetchSalesOrderHeaderSalesReasons) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrderHeaderSalesReasons && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrderHeaderSalesReasons) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrderHeaderSalesReasons);
 				_salesOrderHeaderSalesReasons.SuppressClearInGetMulti=!forceFetch;
@@ -387,7 +387,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.SalesOrderHeaderCollection GetMultiSalesOrders(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedSalesOrders || forceFetch || _alwaysFetchSalesOrders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrders && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrders);
 				IPredicateExpression filter = new PredicateExpression();

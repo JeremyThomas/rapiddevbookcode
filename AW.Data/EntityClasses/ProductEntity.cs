@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -919,7 +919,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.BillOfMaterialCollection GetMultiBillOfAssemblyMaterials(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedBillOfAssemblyMaterials || forceFetch || _alwaysFetchBillOfAssemblyMaterials) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedBillOfAssemblyMaterials && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchBillOfAssemblyMaterials) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_billOfAssemblyMaterials);
 				_billOfAssemblyMaterials.SuppressClearInGetMulti=!forceFetch;
@@ -974,7 +974,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.BillOfMaterialCollection GetMultiBillOfComponentMaterials(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedBillOfComponentMaterials || forceFetch || _alwaysFetchBillOfComponentMaterials) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedBillOfComponentMaterials && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchBillOfComponentMaterials) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_billOfComponentMaterials);
 				_billOfComponentMaterials.SuppressClearInGetMulti=!forceFetch;
@@ -1029,7 +1029,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductCostHistoryCollection GetMultiProductCostHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductCostHistories || forceFetch || _alwaysFetchProductCostHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductCostHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductCostHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productCostHistories);
 				_productCostHistories.SuppressClearInGetMulti=!forceFetch;
@@ -1084,7 +1084,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductDocumentCollection GetMultiProductDocuments(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductDocuments || forceFetch || _alwaysFetchProductDocuments) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductDocuments && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductDocuments) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productDocuments);
 				_productDocuments.SuppressClearInGetMulti=!forceFetch;
@@ -1139,7 +1139,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductInventoryCollection GetMultiProductInventories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductInventories || forceFetch || _alwaysFetchProductInventories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductInventories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductInventories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productInventories);
 				_productInventories.SuppressClearInGetMulti=!forceFetch;
@@ -1194,7 +1194,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductListPriceHistoryCollection GetMultiProductListPriceHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductListPriceHistories || forceFetch || _alwaysFetchProductListPriceHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductListPriceHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductListPriceHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productListPriceHistories);
 				_productListPriceHistories.SuppressClearInGetMulti=!forceFetch;
@@ -1249,7 +1249,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductProductPhotoCollection GetMultiProductProductPhotos(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductProductPhotos || forceFetch || _alwaysFetchProductProductPhotos) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductProductPhotos && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductProductPhotos) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productProductPhotos);
 				_productProductPhotos.SuppressClearInGetMulti=!forceFetch;
@@ -1304,7 +1304,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductReviewCollection GetMultiProductReviews(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductReviews || forceFetch || _alwaysFetchProductReviews) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductReviews && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductReviews) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productReviews);
 				_productReviews.SuppressClearInGetMulti=!forceFetch;
@@ -1359,7 +1359,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.TransactionHistoryCollection GetMultiTransactionHistories(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedTransactionHistories || forceFetch || _alwaysFetchTransactionHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedTransactionHistories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchTransactionHistories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_transactionHistories);
 				_transactionHistories.SuppressClearInGetMulti=!forceFetch;
@@ -1414,7 +1414,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.WorkOrderCollection GetMultiWorkOrders(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedWorkOrders || forceFetch || _alwaysFetchWorkOrders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedWorkOrders && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchWorkOrders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_workOrders);
 				_workOrders.SuppressClearInGetMulti=!forceFetch;
@@ -1469,7 +1469,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductVendorCollection GetMultiProductVendors(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductVendors || forceFetch || _alwaysFetchProductVendors) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductVendors && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductVendors) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productVendors);
 				_productVendors.SuppressClearInGetMulti=!forceFetch;
@@ -1524,7 +1524,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.PurchaseOrderDetailCollection GetMultiPurchaseOrderDetails(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedPurchaseOrderDetails || forceFetch || _alwaysFetchPurchaseOrderDetails) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedPurchaseOrderDetails && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchPurchaseOrderDetails) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_purchaseOrderDetails);
 				_purchaseOrderDetails.SuppressClearInGetMulti=!forceFetch;
@@ -1579,7 +1579,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ShoppingCartItemCollection GetMultiShoppingCartItems(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedShoppingCartItems || forceFetch || _alwaysFetchShoppingCartItems) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedShoppingCartItems && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchShoppingCartItems) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_shoppingCartItems);
 				_shoppingCartItems.SuppressClearInGetMulti=!forceFetch;
@@ -1634,7 +1634,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SpecialOfferProductCollection GetMultiSpecialOfferProducts(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSpecialOfferProducts || forceFetch || _alwaysFetchSpecialOfferProducts) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSpecialOfferProducts && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSpecialOfferProducts) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_specialOfferProducts);
 				_specialOfferProducts.SuppressClearInGetMulti=!forceFetch;
@@ -1670,7 +1670,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.ProductPhotoCollection GetMultiPhotos(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedPhotos || forceFetch || _alwaysFetchPhotos) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedPhotos && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchPhotos) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_photos);
 				IPredicateExpression filter = new PredicateExpression();
@@ -1708,7 +1708,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.SpecialOfferCollection GetMultiSpecialOffers(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedSpecialOffers || forceFetch || _alwaysFetchSpecialOffers) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSpecialOffers && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSpecialOffers) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_specialOffers);
 				IPredicateExpression filter = new PredicateExpression();
@@ -1744,9 +1744,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductModelEntity' which is related to this entity.</returns>
 		public virtual ProductModelEntity GetSingleProductModel(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProductModel || forceFetch || _alwaysFetchProductModel) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProductModel || forceFetch || _alwaysFetchProductModel) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductModelEntityUsingProductModelID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductModelEntityUsingProductModelID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductModelEntity newEntity = new ProductModelEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1785,9 +1785,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ProductSubcategoryEntity' which is related to this entity.</returns>
 		public virtual ProductSubcategoryEntity GetSingleProductSubcategory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedProductSubcategory || forceFetch || _alwaysFetchProductSubcategory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedProductSubcategory || forceFetch || _alwaysFetchProductSubcategory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductSubcategoryEntityUsingProductSubcategoryID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ProductSubcategoryEntityUsingProductSubcategoryID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ProductSubcategoryEntity newEntity = new ProductSubcategoryEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1826,9 +1826,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'UnitMeasureEntity' which is related to this entity.</returns>
 		public virtual UnitMeasureEntity GetSingleSizeUnitMeasure(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSizeUnitMeasure || forceFetch || _alwaysFetchSizeUnitMeasure) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSizeUnitMeasure || forceFetch || _alwaysFetchSizeUnitMeasure) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.UnitMeasureEntityUsingSizeUnitMeasureCode);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.UnitMeasureEntityUsingSizeUnitMeasureCode) && (EntityBase.EnableLazyLoading || forceFetch);
 				UnitMeasureEntity newEntity = new UnitMeasureEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1867,9 +1867,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'UnitMeasureEntity' which is related to this entity.</returns>
 		public virtual UnitMeasureEntity GetSingleWeightUnitMeasure(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedWeightUnitMeasure || forceFetch || _alwaysFetchWeightUnitMeasure) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedWeightUnitMeasure || forceFetch || _alwaysFetchWeightUnitMeasure) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.UnitMeasureEntityUsingWeightUnitMeasureCode);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.UnitMeasureEntityUsingWeightUnitMeasureCode) && (EntityBase.EnableLazyLoading || forceFetch);
 				UnitMeasureEntity newEntity = new UnitMeasureEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

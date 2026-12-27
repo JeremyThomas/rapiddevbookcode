@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -374,7 +374,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductModelProductDescriptionCultureCollection GetMultiProductModelProductDescriptionCultures(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductModelProductDescriptionCultures || forceFetch || _alwaysFetchProductModelProductDescriptionCultures) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductModelProductDescriptionCultures && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductModelProductDescriptionCultures) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productModelProductDescriptionCultures);
 				_productModelProductDescriptionCultures.SuppressClearInGetMulti=!forceFetch;
@@ -410,7 +410,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.CultureCollection GetMultiCultureCollectionViaProductModelProductDescriptionCulture(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedCultureCollectionViaProductModelProductDescriptionCulture || forceFetch || _alwaysFetchCultureCollectionViaProductModelProductDescriptionCulture) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedCultureCollectionViaProductModelProductDescriptionCulture && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchCultureCollectionViaProductModelProductDescriptionCulture) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_cultureCollectionViaProductModelProductDescriptionCulture);
 				IPredicateExpression filter = new PredicateExpression();
@@ -448,7 +448,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.ProductModelCollection GetMultiModels(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedModels || forceFetch || _alwaysFetchModels) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedModels && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchModels) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_models);
 				IPredicateExpression filter = new PredicateExpression();

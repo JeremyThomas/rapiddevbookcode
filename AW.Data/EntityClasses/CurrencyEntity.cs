@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -409,7 +409,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.CountryRegionCurrencyCollection GetMultiCountryRegionCurrencies(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedCountryRegionCurrencies || forceFetch || _alwaysFetchCountryRegionCurrencies) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedCountryRegionCurrencies && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchCountryRegionCurrencies) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_countryRegionCurrencies);
 				_countryRegionCurrencies.SuppressClearInGetMulti=!forceFetch;
@@ -464,7 +464,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.CurrencyRateCollection GetMultiCurrencyRates(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedCurrencyRates || forceFetch || _alwaysFetchCurrencyRates) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedCurrencyRates && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchCurrencyRates) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_currencyRates);
 				_currencyRates.SuppressClearInGetMulti=!forceFetch;
@@ -519,7 +519,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.CurrencyRateCollection GetMultiCurrencyRates_(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedCurrencyRates_ || forceFetch || _alwaysFetchCurrencyRates_) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedCurrencyRates_ && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchCurrencyRates_) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_currencyRates_);
 				_currencyRates_.SuppressClearInGetMulti=!forceFetch;
@@ -555,7 +555,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.CountryRegionCollection GetMultiCountryRegions(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedCountryRegions || forceFetch || _alwaysFetchCountryRegions) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedCountryRegions && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchCountryRegions) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_countryRegions);
 				IPredicateExpression filter = new PredicateExpression();

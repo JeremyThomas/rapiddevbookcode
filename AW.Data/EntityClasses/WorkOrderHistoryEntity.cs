@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -406,9 +406,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'WorkOrderEntity' which is related to this entity.</returns>
 		public virtual WorkOrderEntity GetSingleWorkOrder(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedWorkOrder || forceFetch || _alwaysFetchWorkOrder) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode )
+			if((!_alreadyFetchedWorkOrder || forceFetch || _alwaysFetchWorkOrder) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode )
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.WorkOrderEntityUsingReferenceOrderID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.WorkOrderEntityUsingReferenceOrderID) && (EntityBase.EnableLazyLoading || forceFetch);
 				WorkOrderEntity newEntity = new WorkOrderEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

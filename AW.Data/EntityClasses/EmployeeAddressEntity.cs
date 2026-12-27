@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -377,9 +377,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'EmployeeEntity' which is related to this entity.</returns>
 		public virtual EmployeeEntity GetSingleEmployee(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedEmployee || forceFetch || _alwaysFetchEmployee) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedEmployee || forceFetch || _alwaysFetchEmployee) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.EmployeeEntityUsingEmployeeID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.EmployeeEntityUsingEmployeeID) && (EntityBase.EnableLazyLoading || forceFetch);
 				EmployeeEntity newEntity = (EmployeeEntity)GeneralEntityFactory.Create(AW.Data.EntityType.EmployeeEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -418,9 +418,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'AddressEntity' which is related to this entity.</returns>
 		public virtual AddressEntity GetSingleAddress(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedAddress || forceFetch || _alwaysFetchAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedAddress || forceFetch || _alwaysFetchAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingAddressID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingAddressID) && (EntityBase.EnableLazyLoading || forceFetch);
 				AddressEntity newEntity = new AddressEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

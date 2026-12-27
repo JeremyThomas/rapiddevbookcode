@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -384,9 +384,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesPersonEntity' which is related to this entity.</returns>
 		public virtual SalesPersonEntity GetSingleSalesPerson(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesPerson || forceFetch || _alwaysFetchSalesPerson) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesPerson || forceFetch || _alwaysFetchSalesPerson) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesPersonEntityUsingSalesPersonID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesPersonEntityUsingSalesPersonID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesPersonEntity newEntity = (SalesPersonEntity)GeneralEntityFactory.Create(AW.Data.EntityType.SalesPersonEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -425,9 +425,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesTerritoryEntity' which is related to this entity.</returns>
 		public virtual SalesTerritoryEntity GetSingleSalesTerritory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesTerritoryEntity newEntity = new SalesTerritoryEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

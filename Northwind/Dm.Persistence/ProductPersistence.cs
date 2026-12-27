@@ -30,7 +30,6 @@ namespace Dm.Persistence
 			return baseQuery.Select(_projectorExpression);
 		}
 		
-		
 		/// <summary>Extension method which produces a projection to Dm.DtoClasses.Product which instances are projected from the
 		/// Northwind.DAL.EntityClasses.ProductEntity entity instance specified, the root entity of the derived element returned by this method.</summary>
 		/// <param name="entity">The entity to project from.</param>
@@ -40,7 +39,6 @@ namespace Dm.Persistence
 			return _compiledProjector(entity);
 		}
 
-		
 		private static System.Linq.Expressions.Expression<Func<Northwind.DAL.EntityClasses.ProductEntity, Dm.DtoClasses.Product>> CreateProjectionFunc()
 		{
 			return p__0 => new Dm.DtoClasses.Product()
@@ -59,8 +57,6 @@ namespace Dm.Persistence
 				UnitsOnOrder = p__0.UnitsOnOrder,
 			};
 		}
-		
-		
 
 		/// <summary>Creates a primary key predicate to be used in a Where() clause in a Linq query which is executed on the database to fetch the original entity instance
 		/// the specified <see cref="dto"/> object was projected from.</summary>
@@ -96,7 +92,7 @@ namespace Dm.Persistence
 		/// <remarks>The PK field of toUpdate is set only if it's not marked as readonly.</remarks>
 		public static void UpdateFromProduct(this Northwind.DAL.EntityClasses.ProductEntity toUpdate, Dm.DtoClasses.Product dto)
 		{
-			if((toUpdate == null) || (dto==null))
+			if((toUpdate == null) || (dto == null))
 			{
 				return;
 			}
@@ -112,6 +108,5 @@ namespace Dm.Persistence
 		}
 	}
 }
-
 
  

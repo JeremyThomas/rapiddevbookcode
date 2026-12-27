@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -418,7 +418,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesOrderHeaderCollection GetMultiSalesOrderHeaders(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesOrderHeaders || forceFetch || _alwaysFetchSalesOrderHeaders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrderHeaders && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrderHeaders) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrderHeaders);
 				_salesOrderHeaders.SuppressClearInGetMulti=!forceFetch;
@@ -452,9 +452,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CurrencyEntity' which is related to this entity.</returns>
 		public virtual CurrencyEntity GetSingleCurrency(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCurrency || forceFetch || _alwaysFetchCurrency) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCurrency || forceFetch || _alwaysFetchCurrency) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CurrencyEntityUsingFromCurrencyCode);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CurrencyEntityUsingFromCurrencyCode) && (EntityBase.EnableLazyLoading || forceFetch);
 				CurrencyEntity newEntity = new CurrencyEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -493,9 +493,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CurrencyEntity' which is related to this entity.</returns>
 		public virtual CurrencyEntity GetSingleCurrency_(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCurrency_ || forceFetch || _alwaysFetchCurrency_) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCurrency_ || forceFetch || _alwaysFetchCurrency_) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CurrencyEntityUsingToCurrencyCode);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CurrencyEntityUsingToCurrencyCode) && (EntityBase.EnableLazyLoading || forceFetch);
 				CurrencyEntity newEntity = new CurrencyEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

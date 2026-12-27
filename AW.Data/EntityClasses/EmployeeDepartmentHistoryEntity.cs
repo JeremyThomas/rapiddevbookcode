@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -430,9 +430,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'DepartmentEntity' which is related to this entity.</returns>
 		public virtual DepartmentEntity GetSingleDepartment(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedDepartment || forceFetch || _alwaysFetchDepartment) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedDepartment || forceFetch || _alwaysFetchDepartment) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.DepartmentEntityUsingDepartmentID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.DepartmentEntityUsingDepartmentID) && (EntityBase.EnableLazyLoading || forceFetch);
 				DepartmentEntity newEntity = new DepartmentEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -471,9 +471,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'EmployeeEntity' which is related to this entity.</returns>
 		public virtual EmployeeEntity GetSingleEmployee(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedEmployee || forceFetch || _alwaysFetchEmployee) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedEmployee || forceFetch || _alwaysFetchEmployee) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.EmployeeEntityUsingEmployeeID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.EmployeeEntityUsingEmployeeID) && (EntityBase.EnableLazyLoading || forceFetch);
 				EmployeeEntity newEntity = (EmployeeEntity)GeneralEntityFactory.Create(AW.Data.EntityType.EmployeeEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -512,9 +512,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ShiftEntity' which is related to this entity.</returns>
 		public virtual ShiftEntity GetSingleShift(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedShift || forceFetch || _alwaysFetchShift) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedShift || forceFetch || _alwaysFetchShift) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ShiftEntityUsingShiftID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ShiftEntityUsingShiftID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ShiftEntity newEntity = new ShiftEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

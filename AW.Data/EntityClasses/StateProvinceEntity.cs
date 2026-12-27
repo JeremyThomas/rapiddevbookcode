@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -448,7 +448,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.AddressCollection GetMultiAddresses(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedAddresses || forceFetch || _alwaysFetchAddresses) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedAddresses && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchAddresses) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_addresses);
 				_addresses.SuppressClearInGetMulti=!forceFetch;
@@ -503,7 +503,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesTaxRateCollection GetMultiSalesTaxRates(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesTaxRates || forceFetch || _alwaysFetchSalesTaxRates) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesTaxRates && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesTaxRates) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesTaxRates);
 				_salesTaxRates.SuppressClearInGetMulti=!forceFetch;
@@ -537,9 +537,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CountryRegionEntity' which is related to this entity.</returns>
 		public virtual CountryRegionEntity GetSingleCountryRegion(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCountryRegion || forceFetch || _alwaysFetchCountryRegion) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCountryRegion || forceFetch || _alwaysFetchCountryRegion) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CountryRegionEntityUsingCountryRegionCode);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CountryRegionEntityUsingCountryRegionCode) && (EntityBase.EnableLazyLoading || forceFetch);
 				CountryRegionEntity newEntity = new CountryRegionEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -578,9 +578,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesTerritoryEntity' which is related to this entity.</returns>
 		public virtual SalesTerritoryEntity GetSingleSalesTerritory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesTerritoryEntity newEntity = new SalesTerritoryEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

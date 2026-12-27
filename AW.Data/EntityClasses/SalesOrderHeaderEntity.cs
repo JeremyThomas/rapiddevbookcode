@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -832,7 +832,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesOrderHistoryCollection GetMultiSalesOrderHistory(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesOrderHistory || forceFetch || _alwaysFetchSalesOrderHistory) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrderHistory && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrderHistory) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrderHistory);
 				_salesOrderHistory.SuppressClearInGetMulti=!forceFetch;
@@ -887,7 +887,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesOrderDetailCollection GetMultiSalesOrderDetails(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesOrderDetails || forceFetch || _alwaysFetchSalesOrderDetails) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrderDetails && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrderDetails) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrderDetails);
 				_salesOrderDetails.SuppressClearInGetMulti=!forceFetch;
@@ -942,7 +942,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.SalesOrderHeaderSalesReasonCollection GetMultiSalesOrderHeaderSalesReasons(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedSalesOrderHeaderSalesReasons || forceFetch || _alwaysFetchSalesOrderHeaderSalesReasons) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesOrderHeaderSalesReasons && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesOrderHeaderSalesReasons) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesOrderHeaderSalesReasons);
 				_salesOrderHeaderSalesReasons.SuppressClearInGetMulti=!forceFetch;
@@ -978,7 +978,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.SalesReasonCollection GetMultiSalesReasons(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedSalesReasons || forceFetch || _alwaysFetchSalesReasons) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSalesReasons && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSalesReasons) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_salesReasons);
 				IPredicateExpression filter = new PredicateExpression();
@@ -1016,7 +1016,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.SpecialOfferProductCollection GetMultiSpecialOffers(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedSpecialOffers || forceFetch || _alwaysFetchSpecialOffers) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSpecialOffers && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSpecialOffers) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_specialOffers);
 				IPredicateExpression filter = new PredicateExpression();
@@ -1052,9 +1052,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'AddressEntity' which is related to this entity.</returns>
 		public virtual AddressEntity GetSingleBillingAddress(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedBillingAddress || forceFetch || _alwaysFetchBillingAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedBillingAddress || forceFetch || _alwaysFetchBillingAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingBillToAddressID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingBillToAddressID) && (EntityBase.EnableLazyLoading || forceFetch);
 				AddressEntity newEntity = new AddressEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1093,9 +1093,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'AddressEntity' which is related to this entity.</returns>
 		public virtual AddressEntity GetSingleShippingAddress(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedShippingAddress || forceFetch || _alwaysFetchShippingAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedShippingAddress || forceFetch || _alwaysFetchShippingAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingShipToAddressID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingShipToAddressID) && (EntityBase.EnableLazyLoading || forceFetch);
 				AddressEntity newEntity = new AddressEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1134,9 +1134,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ContactEntity' which is related to this entity.</returns>
 		public virtual ContactEntity GetSingleContact(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedContact || forceFetch || _alwaysFetchContact) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedContact || forceFetch || _alwaysFetchContact) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ContactEntityUsingContactID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ContactEntityUsingContactID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ContactEntity newEntity = new ContactEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1175,9 +1175,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'ShipMethodEntity' which is related to this entity.</returns>
 		public virtual ShipMethodEntity GetSingleShipMethod(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedShipMethod || forceFetch || _alwaysFetchShipMethod) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedShipMethod || forceFetch || _alwaysFetchShipMethod) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ShipMethodEntityUsingShipMethodID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.ShipMethodEntityUsingShipMethodID) && (EntityBase.EnableLazyLoading || forceFetch);
 				ShipMethodEntity newEntity = new ShipMethodEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1216,9 +1216,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CreditCardEntity' which is related to this entity.</returns>
 		public virtual CreditCardEntity GetSingleCreditCard(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCreditCard || forceFetch || _alwaysFetchCreditCard) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCreditCard || forceFetch || _alwaysFetchCreditCard) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CreditCardEntityUsingCreditCardID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CreditCardEntityUsingCreditCardID) && (EntityBase.EnableLazyLoading || forceFetch);
 				CreditCardEntity newEntity = new CreditCardEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1257,9 +1257,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CurrencyRateEntity' which is related to this entity.</returns>
 		public virtual CurrencyRateEntity GetSingleCurrencyRate(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCurrencyRate || forceFetch || _alwaysFetchCurrencyRate) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCurrencyRate || forceFetch || _alwaysFetchCurrencyRate) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CurrencyRateEntityUsingCurrencyRateID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CurrencyRateEntityUsingCurrencyRateID) && (EntityBase.EnableLazyLoading || forceFetch);
 				CurrencyRateEntity newEntity = new CurrencyRateEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1298,9 +1298,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CustomerEntity' which is related to this entity.</returns>
 		public virtual CustomerEntity GetSingleCustomer(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCustomer || forceFetch || _alwaysFetchCustomer) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCustomer || forceFetch || _alwaysFetchCustomer) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CustomerEntityUsingCustomerID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CustomerEntityUsingCustomerID) && (EntityBase.EnableLazyLoading || forceFetch);
 				CustomerEntity newEntity = (CustomerEntity)GeneralEntityFactory.Create(AW.Data.EntityType.CustomerEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1339,9 +1339,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CustomerViewRelatedEntity' which is related to this entity.</returns>
 		public virtual CustomerViewRelatedEntity GetSingleCustomerViewRelated(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCustomerViewRelated || forceFetch || _alwaysFetchCustomerViewRelated) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCustomerViewRelated || forceFetch || _alwaysFetchCustomerViewRelated) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CustomerViewRelatedEntityUsingCustomerID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CustomerViewRelatedEntityUsingCustomerID) && (EntityBase.EnableLazyLoading || forceFetch);
 				CustomerViewRelatedEntity newEntity = new CustomerViewRelatedEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1380,9 +1380,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesPersonEntity' which is related to this entity.</returns>
 		public virtual SalesPersonEntity GetSingleSalesPerson(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesPerson || forceFetch || _alwaysFetchSalesPerson) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesPerson || forceFetch || _alwaysFetchSalesPerson) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesPersonEntityUsingSalesPersonID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesPersonEntityUsingSalesPersonID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesPersonEntity newEntity = (SalesPersonEntity)GeneralEntityFactory.Create(AW.Data.EntityType.SalesPersonEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -1421,9 +1421,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesTerritoryEntity' which is related to this entity.</returns>
 		public virtual SalesTerritoryEntity GetSingleSalesTerritory(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesTerritory || forceFetch || _alwaysFetchSalesTerritory) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesTerritoryEntityUsingTerritoryID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesTerritoryEntity newEntity = new SalesTerritoryEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

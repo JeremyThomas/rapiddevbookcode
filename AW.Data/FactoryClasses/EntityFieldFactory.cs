@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -31,9 +31,9 @@ namespace AW.Data.FactoryClasses
 		/// <param name="objectName">the name of the object the field belongs to, like CustomerEntity or OrdersTypedView</param>
 		/// <param name="fieldName">the name of the field to create</param>
 		public static IEntityField Create(string objectName, string fieldName)
-        {
+		{
 			return new EntityField(FieldInfoProviderSingleton.GetInstance().GetFieldInfo(objectName, fieldName), PersistenceInfoProviderSingleton.GetInstance().GetFieldPersistenceInfo(objectName, fieldName));
-        }
+		}
 
 		#region Included Code
 

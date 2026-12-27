@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -377,9 +377,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesOrderHeaderEntity' which is related to this entity.</returns>
 		public virtual SalesOrderHeaderEntity GetSingleSalesOrderHeader(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesOrderHeader || forceFetch || _alwaysFetchSalesOrderHeader) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesOrderHeader || forceFetch || _alwaysFetchSalesOrderHeader) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesOrderHeaderEntityUsingSalesOrderID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesOrderHeaderEntityUsingSalesOrderID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesOrderHeaderEntity newEntity = new SalesOrderHeaderEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -418,9 +418,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'SalesReasonEntity' which is related to this entity.</returns>
 		public virtual SalesReasonEntity GetSingleSalesReason(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedSalesReason || forceFetch || _alwaysFetchSalesReason) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedSalesReason || forceFetch || _alwaysFetchSalesReason) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesReasonEntityUsingSalesReasonID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.SalesReasonEntityUsingSalesReasonID) && (EntityBase.EnableLazyLoading || forceFetch);
 				SalesReasonEntity newEntity = new SalesReasonEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)

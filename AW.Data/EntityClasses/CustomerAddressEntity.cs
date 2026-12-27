@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -416,9 +416,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'AddressEntity' which is related to this entity.</returns>
 		public virtual AddressEntity GetSingleAddress(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedAddress || forceFetch || _alwaysFetchAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedAddress || forceFetch || _alwaysFetchAddress) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingAddressID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressEntityUsingAddressID) && (EntityBase.EnableLazyLoading || forceFetch);
 				AddressEntity newEntity = new AddressEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -457,9 +457,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'AddressTypeEntity' which is related to this entity.</returns>
 		public virtual AddressTypeEntity GetSingleAddressType(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedAddressType || forceFetch || _alwaysFetchAddressType) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedAddressType || forceFetch || _alwaysFetchAddressType) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressTypeEntityUsingAddressTypeID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.AddressTypeEntityUsingAddressTypeID) && (EntityBase.EnableLazyLoading || forceFetch);
 				AddressTypeEntity newEntity = new AddressTypeEntity();
 				bool fetchResult = false;
 				if(performLazyLoading)
@@ -498,9 +498,9 @@ namespace AW.Data.EntityClasses
 		/// <returns>A fetched entity of type 'CustomerEntity' which is related to this entity.</returns>
 		public virtual CustomerEntity GetSingleCustomer(bool forceFetch)
 		{
-			if( ( !_alreadyFetchedCustomer || forceFetch || _alwaysFetchCustomer) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)			
+			if((!_alreadyFetchedCustomer || forceFetch || _alwaysFetchCustomer) && !this.IsSerializing && !this.IsDeserializing  && !this.InDesignMode)
 			{
-				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CustomerEntityUsingCustomerID);
+				bool performLazyLoading = this.CheckIfLazyLoadingShouldOccur(Relations.CustomerEntityUsingCustomerID) && (EntityBase.EnableLazyLoading || forceFetch);
 				CustomerEntity newEntity = (CustomerEntity)GeneralEntityFactory.Create(AW.Data.EntityType.CustomerEntity);
 				bool fetchResult = false;
 				if(performLazyLoading)

@@ -1,7 +1,7 @@
 ﻿///////////////////////////////////////////////////////////////
 // This is generated code. 
 //////////////////////////////////////////////////////////////
-// Code is generated using LLBLGen Pro version: 5.1
+// Code is generated using LLBLGen Pro version: 5.2
 // Code is generated on: 
 // Code is generated using templates: SD.TemplateBindings.SharedTemplates
 // Templates vendor: Solutions Design.
@@ -455,7 +455,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductCollection GetMultiProducts(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProducts || forceFetch || _alwaysFetchProducts) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProducts && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProducts) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_products);
 				_products.SuppressClearInGetMulti=!forceFetch;
@@ -510,7 +510,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductModelIllustrationCollection GetMultiProductModelIllustrations(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductModelIllustrations || forceFetch || _alwaysFetchProductModelIllustrations) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductModelIllustrations && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductModelIllustrations) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productModelIllustrations);
 				_productModelIllustrations.SuppressClearInGetMulti=!forceFetch;
@@ -565,7 +565,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public virtual AW.Data.CollectionClasses.ProductModelProductDescriptionCultureCollection GetMultiProductModelProductDescriptionCultures(bool forceFetch, IEntityFactory entityFactoryToUse, IPredicateExpression filter)
 		{
- 			if( ( !_alreadyFetchedProductModelProductDescriptionCultures || forceFetch || _alwaysFetchProductModelProductDescriptionCultures) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedProductModelProductDescriptionCultures && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchProductModelProductDescriptionCultures) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_productModelProductDescriptionCultures);
 				_productModelProductDescriptionCultures.SuppressClearInGetMulti=!forceFetch;
@@ -601,7 +601,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.IllustrationCollection GetMultiIllustrations(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedIllustrations || forceFetch || _alwaysFetchIllustrations) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedIllustrations && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchIllustrations) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_illustrations);
 				IPredicateExpression filter = new PredicateExpression();
@@ -639,7 +639,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.ProductDescriptionCollection GetMultiDescriptions(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedDescriptions || forceFetch || _alwaysFetchDescriptions) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedDescriptions && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchDescriptions) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_descriptions);
 				IPredicateExpression filter = new PredicateExpression();
@@ -677,7 +677,7 @@ namespace AW.Data.EntityClasses
 		/// <returns>Filled collection with all related entities of the type constructed by the passed in entity factory</returns>
 		public AW.Data.CollectionClasses.ProductSubcategoryCollection GetMultiSubcategories(bool forceFetch, IEntityFactory entityFactoryToUse)
 		{
- 			if( ( !_alreadyFetchedSubcategories || forceFetch || _alwaysFetchSubcategories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
+			if( ( (!_alreadyFetchedSubcategories && EntityBase.EnableLazyLoading) || forceFetch || _alwaysFetchSubcategories) && !this.IsSerializing && !this.IsDeserializing && !this.InDesignMode)
 			{
 				AddToTransactionIfNecessary(_subcategories);
 				IPredicateExpression filter = new PredicateExpression();
