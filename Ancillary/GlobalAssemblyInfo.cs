@@ -12,14 +12,14 @@ using System.Reflection;
 internal static class AssemblyInfoConstants
 {
   /// <summary>
-  ///   5.1
+  ///   5.2
   /// </summary>
-  public const string AssemblyInformationalVersion = "5.1";
+  public const string AssemblyInformationalVersion = "5.2";
 
   private const string AssemblyRevision = "0";
 
   /// <summary>
-  ///   5.1.0.0
+  ///   5.2.0.0
   /// </summary>
   public const string AssemblyVersion = AssemblyInformationalVersion + ".0." + AssemblyRevision;
 
