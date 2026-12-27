@@ -105,7 +105,7 @@ namespace AW.Tests
         {
           CustomerId = "ALFKI",
           EmployeeId = 4,
-          Freight = 61.0200m,
+          Freight = (float?)61.0200m,
           OrderDate = new DateTime(1997, 10, 3),
           OrderId = 10692,
           RequiredDate = new DateTime(1997, 10, 31),
@@ -148,7 +148,7 @@ namespace AW.Tests
             {
               CustomerId = "ALFKI",
               EmployeeId = 6,
-              Freight = 29.4600m,
+              Freight = (float?)29.4600m,
               OrderDate = new DateTime(1997, 8, 25),
               OrderId = 10643,
               RequiredDate = new DateTime(1997, 9, 22),
@@ -165,7 +165,7 @@ namespace AW.Tests
             {
               CustomerId = "ALFKI",
               EmployeeId = 4,
-              Freight = 61.0200m,
+              Freight = (float?)61.0200m,
               OrderDate = new DateTime(1997, 10, 3),
               OrderId = 10692,
               RequiredDate = new DateTime(1997, 10, 31),
@@ -199,7 +199,7 @@ namespace AW.Tests
             {
               CustomerId = "ANATR",
               EmployeeId = 7,
-              Freight = 1.6100m,
+              Freight = (float?)1.6100m,
               OrderDate = new DateTime(1996, 9, 18),
               OrderId = 10308,
               RequiredDate = new DateTime(1996, 10, 16),
@@ -216,7 +216,7 @@ namespace AW.Tests
             {
               CustomerId = "ANATR",
               EmployeeId = 3,
-              Freight = 43.9000m,
+              Freight = (float?)43.9000m,
               OrderDate = new DateTime(1997, 8, 8),
               OrderId = 10625,
               RequiredDate = new DateTime(1997, 9, 5),
@@ -250,7 +250,7 @@ namespace AW.Tests
             {
               CustomerId = "ANTON",
               EmployeeId = 3,
-              Freight = 22.0000m,
+              Freight = (float?)22.0000m,
               OrderDate = new DateTime(1996, 11, 27),
               OrderId = 10365,
               RequiredDate = new DateTime(1996, 12, 25),
@@ -267,7 +267,7 @@ namespace AW.Tests
             {
               CustomerId = "ANTON",
               EmployeeId = 7,
-              Freight = 47.4500m,
+              Freight = (float?)47.4500m,
               OrderDate = new DateTime(1997, 4, 15),
               OrderId = 10507,
               RequiredDate = new DateTime(1997, 5, 13),

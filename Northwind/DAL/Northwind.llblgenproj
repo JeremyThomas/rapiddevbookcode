@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!--LLBLGen Pro v5.0 project file. Do not manually edit this file. Incorrect references could lead to an unloadable project file.-->
-<Project Version="5.0" TargetFrameworkName="LLBLGen Pro Runtime Framework">
+<!--LLBLGen Pro v5.2 project file. Do not manually edit this file. Incorrect references could lead to an unloadable project file.-->
+<Project Version="5.2" TargetFrameworkName="LLBLGen Pro Runtime Framework">
   <Properties>
     <Abbreviations />
     <Property Name="AdditionalTaskPerformerFolder" Value="" />
@@ -84,9 +84,15 @@
     <Property Name="UseCustomFieldOrderingOnNewElements" Value="false" />
   </Properties>
   <TypeShortcuts>
-    <TypeShortcut Shortcut="Category" Type="Northwind.DAL.Category, Northwind.DAL, Version=5.1.0.0, Culture=neutral, PublicKeyToken=30e1e0e3428e39e5" />
+    <TypeShortcut Shortcut="Category" Type="Northwind.DAL.Category, Northwind.DAL, Version=5.2.0.0, Culture=neutral, PublicKeyToken=30e1e0e3428e39e5" />
   </TypeShortcuts>
-  <IgnoredWarnings />
+  <IgnoredWarnings>
+    <IgnoredWarning ID="DZ0007" />
+    <IgnoredWarning ID="DZ0009" />
+    <IgnoredWarning ID="DZ0011" />
+    <IgnoredWarning ID="DZ0040" />
+    <IgnoredWarning ID="LP0001" />
+  </IgnoredWarnings>
   <SavedSearchQueries>
     <SavedQuery ElementType="1" Language="C#" Name="SetDataServiceKeyAttribute"><![CDATA[foreach (EntityDefinition e in p.EntityModel.Vertices)
 {
@@ -484,7 +490,7 @@ return schemaOracle.Views;]]></SavedQuery>
               </CustomProperties>
             </OutputSettingValues>
           </Field>
-          <Field Name="Freight" Type="decimal" IsOptional="true" Precision="19" Scale="4" />
+          <Field Name="Freight" Type="single" IsOptional="true" />
           <Field Name="OrderDate" Type="datetime" IsOptional="true" />
           <Field Name="OrderId" Type="int" IsReadOnly="true" Precision="10" IsPrimaryKey="true">
             <OutputSettingValues>
@@ -551,7 +557,7 @@ return schemaOracle.Views;]]></SavedQuery>
             </OutputSettingValues>
           </Field>
           <Field Name="Quantity" Type="short" Precision="5" />
-          <Field Name="UnitPrice" Type="decimal" Precision="19" Scale="4" />
+          <Field Name="UnitPrice" Type="double" />
         </Fields>
         <OutputSettingValues>
           <Attributes>
@@ -975,7 +981,7 @@ return schemaOracle.Views;]]></SavedQuery>
   <TargetDatabases>
     <TargetDatabase Type="2D18D138-1DD2-467E-86CC-4838250611AE" SyncSource="2">
       <ConnectionElements>
-        <ConnectionElement Name="ServerName" Value="(local)\SQLEXPRESS" />
+        <ConnectionElement Name="ServerName" Value="(localdb)\MSSQLLocalDB" />
         <ConnectionElement Name="CatalogName" Value="master" />
         <ConnectionElement Name="UseWindowsAuthentication" Value="true" />
         <ConnectionElement Name="UserID" Value="" />
@@ -2042,7 +2048,7 @@ return schemaOracle.Views;]]></SavedQuery>
           <FieldMappings>
             <FieldMapping FieldName="CustomerId" TargetFieldName="CustomerID" />
             <FieldMapping FieldName="EmployeeId" TargetFieldName="EmployeeID" />
-            <FieldMapping FieldName="Freight" TargetFieldName="Freight" />
+            <FieldMapping FieldName="Freight" TargetFieldName="Freight" TypeConverterToUse="AW.Helper.TypeConverters.SingleNumericConverter" />
             <FieldMapping FieldName="OrderDate" TargetFieldName="OrderDate" />
             <FieldMapping FieldName="OrderId" TargetFieldName="OrderID" SequenceToUse="SCOPE_IDENTITY()" />
             <FieldMapping FieldName="RequiredDate" TargetFieldName="RequiredDate" />
@@ -2062,7 +2068,7 @@ return schemaOracle.Views;]]></SavedQuery>
             <FieldMapping FieldName="OrderId" TargetFieldName="OrderID" />
             <FieldMapping FieldName="ProductId" TargetFieldName="ProductID" />
             <FieldMapping FieldName="Quantity" TargetFieldName="Quantity" />
-            <FieldMapping FieldName="UnitPrice" TargetFieldName="UnitPrice" />
+            <FieldMapping FieldName="UnitPrice" TargetFieldName="UnitPrice" TypeConverterToUse="SD.LLBLGen.Pro.TypeConverters.DoubleDecimalConverter" />
           </FieldMappings>
         </EntityMapping>
         <EntityMapping EntityName=":Product" TargetName="Northwind:dbo:Products">
@@ -2357,7 +2363,7 @@ return schemaOracle.Views;]]></SavedQuery>
           <FieldMappings>
             <FieldMapping FieldName="CustomerId" TargetFieldName="CUSTOMERID" />
             <FieldMapping FieldName="EmployeeId" TargetFieldName="EMPLOYEEID" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNumericConverter" />
-            <FieldMapping FieldName="Freight" TargetFieldName="FREIGHT" />
+            <FieldMapping FieldName="Freight" TargetFieldName="FREIGHT" TypeConverterToUse="AW.Helper.TypeConverters.SingleNumericConverter" />
             <FieldMapping FieldName="OrderDate" TargetFieldName="ORDERDATE" />
             <FieldMapping FieldName="OrderId" TargetFieldName="ORDERID" SequenceToUse="//localhost/xe:DBO_NORTHWIND:ORDERS_ORDERID_SEQ" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNonNullNumericConverter" />
             <FieldMapping FieldName="RequiredDate" TargetFieldName="REQUIREDDATE" />
@@ -2377,7 +2383,7 @@ return schemaOracle.Views;]]></SavedQuery>
             <FieldMapping FieldName="OrderId" TargetFieldName="ORDERID" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNonNullNumericConverter" />
             <FieldMapping FieldName="ProductId" TargetFieldName="PRODUCTID" TypeConverterToUse="AW.Helper.TypeConverters.IntegerNumericConverter" />
             <FieldMapping FieldName="Quantity" TargetFieldName="QUANTITY" TypeConverterToUse="AW.Helper.TypeConverters.SmallIntegerNumericConverter" />
-            <FieldMapping FieldName="UnitPrice" TargetFieldName="UNITPRICE" />
+            <FieldMapping FieldName="UnitPrice" TargetFieldName="UNITPRICE" TypeConverterToUse="SD.LLBLGen.Pro.TypeConverters.DoubleDecimalConverter" />
           </FieldMappings>
         </EntityMapping>
         <EntityMapping EntityName=":Product" TargetName="//localhost/xe:DBO_NORTHWIND:PRODUCTS">
@@ -2607,4 +2613,109 @@ return schemaOracle.Views;]]></SavedQuery>
     </MappingStore>
   </MappingStores>
   <ModelViews />
+  <DerivedModels>
+    <DerivedModel Name="Dm" ObjectID="e80c592d-7359-4a6a-82da-8f5294dba6c6" TargetFrameworkName="DTO Class Model" UseLegacyDefaults="false">
+      <CodeGenerationMetaDataDefaults>
+        <TargetElement Type="32768">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="Serializable" />
+              <Attribute Value="DataContract" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="65536">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="Serializable" />
+              <Attribute Value="DataContract" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="131072">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="DataMember" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="262144">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="DataMember" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+        <TargetElement Type="524288">
+          <Defaults>
+            <Attributes>
+              <Attribute Value="DataMember" />
+            </Attributes>
+          </Defaults>
+        </TargetElement>
+      </CodeGenerationMetaDataDefaults>
+      <Settings>
+        <Property Name="DerivedElementClassNameSuffix" Value="" />
+        <Property Name="PrefixDenormalizedFieldsWithNavigatorName" Value="true" />
+      </Settings>
+      <CodeGenerationCyclePreferences OutputType="3">
+        <LastUsedPreferences>
+          <DestinationRootFolder Value="..\" />
+          <FrameworkName Value="DTO Class Model" />
+          <LanguageName Value="C#" />
+          <PlatformName Value=".NET 4.5.2" />
+          <PresetName Value="SD.DTOClasses.ReadWriteDTOs" />
+          <RootNamespace Value="Dm" />
+          <TemplateGroup Value="General" />
+          <TemplateBindings>
+            <Binding Name="SD.DTOClassModel" />
+            <Binding Name="SD.TemplateBindings.General" />
+          </TemplateBindings>
+        </LastUsedPreferences>
+      </CodeGenerationCyclePreferences>
+      <Documents>
+        <Document Name="Product">
+          <RootEntity Entity=":Product" />
+          <Fields>
+            <Field Name="CategoryCategoryName">
+              <EntityField Name="CategoryName" Entity=":Category" NavigatorPath="Category" />
+            </Field>
+            <Field Name="CategoryId">
+              <EntityField Name="CategoryId" />
+            </Field>
+            <Field Name="Discontinued">
+              <EntityField Name="Discontinued" />
+            </Field>
+            <Field Name="ProductId">
+              <EntityField Name="ProductId" />
+            </Field>
+            <Field Name="ProductName">
+              <EntityField Name="ProductName" />
+            </Field>
+            <Field Name="QuantityPerUnit">
+              <EntityField Name="QuantityPerUnit" />
+            </Field>
+            <Field Name="ReorderLevel">
+              <EntityField Name="ReorderLevel" />
+            </Field>
+            <Field Name="SupplierCompanyName">
+              <EntityField Name="CompanyName" Entity=":Supplier" NavigatorPath="Supplier" />
+            </Field>
+            <Field Name="SupplierId">
+              <EntityField Name="SupplierId" />
+            </Field>
+            <Field Name="UnitPrice">
+              <EntityField Name="UnitPrice" />
+            </Field>
+            <Field Name="UnitsInStock">
+              <EntityField Name="UnitsInStock" />
+            </Field>
+            <Field Name="UnitsOnOrder">
+              <EntityField Name="UnitsOnOrder" />
+            </Field>
+          </Fields>
+        </Document>
+      </Documents>
+    </DerivedModel>
+  </DerivedModels>
 </Project>

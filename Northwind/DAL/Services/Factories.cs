@@ -1,5 +1,6 @@
 ﻿using System.Data.OleDb;
 using AW.Helper;
+using Dm.Persistence;
 using Northwind.DAL.Linq;
 using Northwind.DAL.SqlServer;
 using SD.LLBLGen.Pro.ORMSupportClasses;
@@ -41,5 +42,12 @@ namespace Northwind.DAL.Services
     {
       return new LinqMetaData(CreateDataAccessAdapter(connectionString));
     }
+
+    public static void UpdateFromProduct(Northwind.DAL.EntityClasses.ProductEntity toUpdate, Dm.DtoClasses.Product dto)
+    {
+      ProductPersistence.UpdateFromProduct(toUpdate, dto);
+    }
+
+    
   }
 }

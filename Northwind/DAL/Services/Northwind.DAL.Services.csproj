@@ -92,6 +92,14 @@
       <Project>{FFC5B55E-9157-4CE6-81BD-E593E4C08422}</Project>
       <Name>AW.Helper</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\Dm.Persistence\Dm.Persistence.csproj">
+      <Project>{3CEACAB5-02F5-42C5-8929-A318E8C5B0B8}</Project>
+      <Name>Dm.Persistence</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Dm\Dm.csproj">
+      <Project>{625D2CF1-3929-4987-A069-6CCA00561AE7}</Project>
+      <Name>Dm</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Northwind.DAL.csproj">
       <Project>{24fa312c-06e0-462d-97fa-709ac20d09ef}</Project>
       <Name>Northwind.DAL</Name>
