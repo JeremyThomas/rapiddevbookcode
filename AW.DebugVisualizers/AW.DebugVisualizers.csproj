@@ -149,11 +149,8 @@
     <None Include="AW.DebugVisualizers.2013.ilproj" />
     <None Include="AW.DebugVisualizers.ilproj" />
     <None Include="AW.EnumerableVisualizer.glm" />
-    <None Include="DebugDeploy2015.bat" />
     <None Include="DebugDeploy.bat" />
-    <None Include="MergeAndDeploy2017.Bat" />
     <None Include="MergeAndDeployDebug.Bat" />
-    <None Include="MergeAndDeploy2013.Bat" />
     <None Include="MergeAndDeploy.Bat" />
     <None Include="packages.config" />
   </ItemGroup>
