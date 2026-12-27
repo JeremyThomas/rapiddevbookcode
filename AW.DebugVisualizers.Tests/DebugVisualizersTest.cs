@@ -862,6 +862,14 @@ namespace AW.DebugVisualizers.Tests
       get { return false; }
     }
 
+    /// <summary>
+    ///   Required by the VS 2022 17.x and later debugger assemblies. True because GetObject hands back the object itself.
+    /// </summary>
+    public bool IsBinaryFormatterSupported
+    {
+      get { return true; }
+    }
+
     #endregion
   }
 }
