@@ -344,7 +344,7 @@ namespace AW.DebugVisualizers.Tests
       TestShowTransported(new HashSet<AddressTypeEntity>(AddressTypeEntityCollection), TestData.BrowseableAddressTypeProperties);
       TestShowTransported(SerializableBaseClass.GenerateList(), 2);
       TestShowTransported(((IEntity) addressTypeEntityCollection.First()).CustomPropertiesOfType, 2);
-      TestShowTransported(SerializableBaseClass2.GenerateListWithBothSerializableClasses(), 2);
+      TestShowTransported(SerializableBaseClass2.GenerateListWithBothSerializableClasses(), 4); // Includes the columns of the derived class
       TestShowTransported(SerializableClass.GenerateList(), 8);
     }
 
@@ -774,12 +774,17 @@ namespace AW.DebugVisualizers.Tests
 
     public static object SerializeDeserialize(object enumerableToVisualize)
     {
-      var enumerableVisualizerObjectSource = new EnumerableVisualizerObjectSource();
+      var stream = Serialize(enumerableToVisualize);
+      Assert.AreNotEqual(0, stream.Length);
+      return DataTableTransport.Read(stream);
+    }
+
+    private static Stream Serialize(object enumerableToVisualize)
+    {
       var memoryStream = new MemoryStream();
-      enumerableVisualizerObjectSource.GetData(enumerableToVisualize, memoryStream);
+      new EnumerableVisualizerObjectSource().GetData(enumerableToVisualize, memoryStream);
       memoryStream.Position = 0;
-      Assert.AreNotEqual(0, memoryStream.Length);
-      return VisualizerObjectSource.Deserialize(memoryStream);
+      return memoryStream;
     }
 
     #region Implementation of IVisualizerObjectProvider
@@ -793,7 +798,7 @@ namespace AW.DebugVisualizers.Tests
     /// </returns>
     public Stream GetData()
     {
-      return null;
+      return Serialize(_enumerableOrDataTableToVisualize);
     }
 
     /// <returns>

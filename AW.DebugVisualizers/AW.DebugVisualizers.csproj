@@ -120,6 +120,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataTableTransport.cs" />
     <Compile Include="EnumerableVisualizer.cs" />
     <Compile Include="LaunchHelper.cs" />
     <Compile Include="Program.cs" />
