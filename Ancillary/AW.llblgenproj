@@ -5154,7 +5154,7 @@
         <Field FieldAlias="AddressLine2" TargetField="Person.Address.AddressLine2" />
         <Field FieldAlias="AddressType" Caption="Name" TargetField="Person.AddressType.Name" />
         <Field FieldAlias="City" TargetField="Person.Address.City" />
-        <Field FieldAlias="CountryRegionName" TargetField="Person.StateProvince.Name" />
+        <Field FieldAlias="CountryRegionName" TargetField="Person.CountryRegion.Name" />
         <Field FieldAlias="CustomerId" Caption="CustomerID" TargetField="Sales.Individual.CustomerID" />
         <Field FieldAlias="Demographics" TargetField="Sales.Individual.Demographics" />
         <Field FieldAlias="EmailAddress" TargetField="Person.Contact.EmailAddress" />
@@ -5164,7 +5164,7 @@
         <Field FieldAlias="MiddleName" TargetField="Person.Contact.MiddleName" />
         <Field FieldAlias="Phone" TargetField="Person.Contact.Phone" />
         <Field FieldAlias="PostalCode" TargetField="Person.Address.PostalCode" />
-        <Field FieldAlias="StateProvinceName" TargetField="Person.CountryRegion.Name" />
+        <Field FieldAlias="StateProvinceName" TargetField="Person.StateProvince.Name" />
         <Field FieldAlias="Suffix" TargetField="Person.Contact.Suffix" />
         <Field FieldAlias="Title" TargetField="Person.Contact.Title" />
       </Fields>
@@ -5193,7 +5193,7 @@
         <Field FieldAlias="AddressLine2" TargetField="Person.Address.AddressLine2" />
         <Field FieldAlias="AddressType" Caption="Name" TargetField="Person.AddressType.Name" />
         <Field FieldAlias="City" TargetField="Person.Address.City" />
-        <Field FieldAlias="CountryRegionName" TargetField="Person.StateProvince.Name" />
+        <Field FieldAlias="CountryRegionName" TargetField="Person.CountryRegion.Name" />
         <Field FieldAlias="CustomerId" Caption="CustomerID" TargetField="Sales.Individual.CustomerID" />
         <Field FieldAlias="Demographics" TargetField="Sales.Individual.Demographics" />
         <Field FieldAlias="EmailAddress" TargetField="Person.Contact.EmailAddress" />
@@ -5203,7 +5203,7 @@
         <Field FieldAlias="MiddleName" TargetField="Person.Contact.MiddleName" />
         <Field FieldAlias="Phone" TargetField="Person.Contact.Phone" />
         <Field FieldAlias="PostalCode" TargetField="Person.Address.PostalCode" />
-        <Field FieldAlias="StateProvinceName" TargetField="Person.CountryRegion.Name" />
+        <Field FieldAlias="StateProvinceName" TargetField="Person.StateProvince.Name" />
         <Field FieldAlias="Suffix" TargetField="Person.Contact.Suffix" />
         <Field FieldAlias="Title" TargetField="Person.Contact.Title" />
       </Fields>
@@ -5240,7 +5240,7 @@
         <Field FieldAlias="AddressLine2" TargetField="Person.Address.AddressLine2" />
         <Field FieldAlias="AddressType" Caption="Name" TargetField="Person.AddressType.Name" />
         <Field FieldAlias="City" TargetField="Person.Address.City" />
-        <Field FieldAlias="CountryRegionName" TargetField="Person.StateProvince.Name" />
+        <Field FieldAlias="CountryRegionName" TargetField="Person.CountryRegion.Name" />
         <Field FieldAlias="CustomerId" Caption="CustomerID" TargetField="Sales.Individual.CustomerID" />
         <Field FieldAlias="Demographics" TargetField="Sales.Individual.Demographics" />
         <Field FieldAlias="EmailAddress" TargetField="Person.Contact.EmailAddress" />
@@ -5250,7 +5250,7 @@
         <Field FieldAlias="MiddleName" TargetField="Person.Contact.MiddleName" />
         <Field FieldAlias="Phone" TargetField="Person.Contact.Phone" />
         <Field FieldAlias="PostalCode" TargetField="Person.Address.PostalCode" />
-        <Field FieldAlias="StateProvinceName" TargetField="Person.CountryRegion.Name" />
+        <Field FieldAlias="StateProvinceName" TargetField="Person.StateProvince.Name" />
         <Field FieldAlias="Suffix" TargetField="Person.Contact.Suffix" />
         <Field FieldAlias="Title" TargetField="Person.Contact.Title" />
       </Fields>
