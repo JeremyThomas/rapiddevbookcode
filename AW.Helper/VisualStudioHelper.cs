@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -18,6 +19,9 @@ namespace AW.Helper
   public enum VisualStudioVersion
   {
     // ReSharper disable InconsistentNaming
+    VS2026 = 180,
+    VS2022 = 170,
+    VS2019 = 160,
     VS2017 = 150,
     VS2015 = 140,
     VS2013 = 120,
@@ -35,7 +39,8 @@ namespace AW.Helper
   /// <summary>
   ///   Gets the installation path of a given VS version.
   ///   http://pascoal.net/2011/04/getting-visual-studio-installation-directory/
-  ///   Supported versions 2005, 2008 and 2010, .Net 2003 and .Net 2002
+  ///   Versions before 2017 are found through the registry or the VSxxxCOMNTOOLS environment variable, 2017 and later
+  ///   through the Visual Studio setup API because they no longer register an InstallDir.
   /// </summary>
   public static class VisualStudioHelper
   {
@@ -48,6 +53,15 @@ namespace AW.Helper
     /// <returns>Null if not installed the installation directory otherwise</returns>
     public static string GetVisualStudioInstallationCommonDir(VisualStudioVersion version)
     {
+      return GetVisualStudioInstallationCommonDirs(version).FirstOrDefault();
+    }
+
+    /// <summary>
+    ///   Gets the Common7 directory of every installed instance of a given Visual Studio version. Since 2017 several
+    ///   editions of the same version can be installed side by side.
+    /// </summary>
+    private static IEnumerable<string> GetVisualStudioInstallationCommonDirs(VisualStudioVersion version)
+    {
       var registryKeyString = GetRegistryKeyString(version, Environment.Is64BitProcess);
 
       using (var localMachineKey = Registry.LocalMachine.OpenSubKey(registryKeyString))
@@ -56,31 +70,42 @@ namespace AW.Helper
           var installDirIde = Convert.ToString(localMachineKey.GetValue("InstallDir"));
           var ideLength = @"/IDE".Length;
           if (installDirIde.Length > ideLength)
-            return installDirIde.Remove(installDirIde.Length - ideLength, ideLength); //Remove /IDE
+            return new[] {installDirIde.Remove(installDirIde.Length - ideLength, ideLength)}; //Remove /IDE
         }
-      var vscomntoolsDir = Environment.GetEnvironmentVariable("VS" + (int) version + "COMNTOOLS");
 
-      if (vscomntoolsDir == null)
+      var vscomntoolsDir = Environment.GetEnvironmentVariable("VS" + (int) version + "COMNTOOLS");
+      if (vscomntoolsDir != null)
       {
-        var query = GetQuery();
-        var query2 = (ISetupConfiguration2)query;
-        var e = query2.EnumAllInstances();
-        int fetched;
-        var instances = new ISetupInstance[1];
-        do
-        {
-          e.Next(1, instances, out fetched);
-          if (fetched > 0)
-          {
-            var instance2 = (ISetupInstance2)instances[0];
-            return Path.Combine(instance2.GetInstallationPath(), "Common7");
-          }
-        }
-        while (fetched > 0);
-        return null;
+        var toolsLength = @"/Tools".Length;
+        return new[] {vscomntoolsDir.Remove(vscomntoolsDir.Length - toolsLength, toolsLength)};
       }
-      var toolsLength = @"/Tools".Length;
-      return vscomntoolsDir.Remove(vscomntoolsDir.Length - toolsLength, toolsLength);
+
+      return version < VisualStudioVersion.VS2017
+        ? Enumerable.Empty<string>()
+        : GetSetupInstances()
+          .Where(instance => IsVersion(instance.GetInstallationVersion(), version))
+          .Select(instance => Path.Combine(instance.GetInstallationPath(), "Common7"))
+          .Where(Directory.Exists)
+          .ToList();
+    }
+
+    private static bool IsVersion(string installationVersion, VisualStudioVersion version)
+    {
+      Version parsedVersion;
+      return Version.TryParse(installationVersion, out parsedVersion) && parsedVersion.Major == GetMajorVersion(version);
+    }
+
+    private static IEnumerable<ISetupInstance> GetSetupInstances()
+    {
+      var enumInstances = ((ISetupConfiguration2) GetQuery()).EnumAllInstances();
+      var instances = new ISetupInstance[1];
+      int fetched;
+      enumInstances.Next(1, instances, out fetched);
+      while (fetched > 0)
+      {
+        yield return instances[0];
+        enumInstances.Next(1, instances, out fetched);
+      }
     }
 
     // ReSharper disable once InconsistentNaming
@@ -123,9 +148,28 @@ namespace AW.Helper
       return registryKeyString;
     }
 
+    /// <summary>
+    ///   Gets the all users visualizers directory of a given Visual Studio version, preferring an installation where that
+    ///   directory exists.
+    /// </summary>
+    /// <returns>Null if that version is not installed</returns>
     public static string GetVisualStudioDebuggerVisualizersDir(VisualStudioVersion version)
     {
-      return Path.Combine(GetVisualStudioInstallationCommonDir(version), @"Packages\Debugger\Visualizers");
+      var visualizersDirs = GetVisualStudioInstallationCommonDirs(version)
+        .Select(commonDir => Path.Combine(commonDir, @"Packages\Debugger\Visualizers"))
+        .ToList();
+      return visualizersDirs.FirstOrDefault(Directory.Exists) ?? visualizersDirs.FirstOrDefault();
+    }
+
+    /// <summary>
+    ///   Gets the name of the Visual Studio folder in the user's documents, eg: "Visual Studio 2022".
+    ///   From 2026 the folder is named after the internal version instead of the year, eg: "Visual Studio 18".
+    /// </summary>
+    public static string GetVisualStudioUserDirName(VisualStudioVersion version)
+    {
+      return version >= VisualStudioVersion.VS2026
+        ? "Visual Studio " + GetMajorVersion(version)
+        : version.EnumToString().Replace("VS", "Visual Studio");
     }
 
     internal static string GetVisualStudioUserDir(VisualStudioVersion version)
@@ -142,7 +186,7 @@ namespace AW.Helper
           if (Directory.Exists(visualStudioUserDir))
             return visualStudioUserDir;
         }
-      visualStudioUserDir = String.Format("{0}\\{1}", Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), version.EnumToString().Replace("VS", "Visual Studio"));
+      visualStudioUserDir = String.Format("{0}\\{1}", Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), GetVisualStudioUserDirName(version));
       return Directory.Exists(visualStudioUserDir) ? visualStudioUserDir : null;
     }
 
@@ -167,7 +211,12 @@ namespace AW.Helper
     {
       if (version == VisualStudioVersion.Other)
         throw new Exception("Not supported version");
-      return ((int) version / 10).ToString("00.0", CultureInfo.InvariantCulture);
+      return GetMajorVersion(version).ToString("00.0", CultureInfo.InvariantCulture);
+    }
+
+    private static int GetMajorVersion(VisualStudioVersion version)
+    {
+      return (int) version / 10;
     }
 
     public static VisualStudioVersion GetVisualStudioVersion(Assembly microsoftVisualStudioDebuggerVisualizersAssembly)
