@@ -1909,11 +1909,77 @@
             A <see cref="T:System.Collections.Generic.IEnumerator`1"></see> that can be used to iterate through the collection.
             </returns>
         </member>
+        <member name="T:JesseJohnston.DataTableTransport">
+            <summary>
+              Moves DataTables between the debuggee and the debugger as XML with an inline schema. Used by the debugger visualizers.
+            </summary>
+            <remarks>
+              Since VS 2022 17.11 visualizers cannot use the BinaryFormatter (FormatterPolicy.Legacy).
+              Only simple column types are sent; any other type is sent as a string. That way the debugger side never has to load
+              types from the program being debugged, and DataTable.ReadXml's restriction on the allowed column types is not hit.
+            </remarks>
+            <see cref="!:https://learn.microsoft.com/visualstudio/debugger/create-custom-visualizers-of-data" />
+        </member>
+        <member name="M:JesseJohnston.DataTableTransport.Write(System.Data.DataTable,System.IO.Stream,System.Func{System.Object,System.String})">
+            <param name="source">The table to send.</param>
+            <param name="stream">The stream to write to.</param>
+            <param name="toText">Converts values that can't be sent as they are. Defaults to Convert.ToString.</param>
+        </member>
+        <member name="M:JesseJohnston.DataTableTransport.Write(System.Data.DataSet,System.IO.Stream)">
+            <param name="source">Must come from <see cref="M:JesseJohnston.DataTableTransport.ToTransportable(System.Collections.Generic.IEnumerable{System.Data.DataTable},System.Func{System.Object,System.String})" />.</param>
+            <param name="stream">The stream to write to.</param>
+        </member>
+        <member name="M:JesseJohnston.DataTableTransport.Read(System.IO.Stream)">
+            <returns>The table, or null if the stream is empty, i.e. there was nothing to visualize.</returns>
+        </member>
+        <member name="M:JesseJohnston.DataTableTransport.ReadDataSet(System.IO.Stream)">
+            <returns>The tables, or null if the stream is empty, i.e. there was nothing to visualize.</returns>
+        </member>
+        <member name="M:JesseJohnston.DataTableTransport.ToTransportable(System.Data.DataTable,System.Func{System.Object,System.String})">
+            <summary>
+              Copies to a standalone table, without the relations, constraints and expressions of the source.
+            </summary>
+        </member>
+        <member name="M:JesseJohnston.DataTableTransport.ReplaceUnpairedSurrogates(System.String)">
+            <summary>
+              Unpaired surrogates are legal in .NET strings but cannot be encoded, not even as XML character entities.
+            </summary>
+        </member>
+        <member name="T:JesseJohnston.ObjectListViewSnapshot">
+            <summary>
+            What the visualizer shows of an ObjectListView or ObjectListView&lt;T&gt;. It is a copy that doesn't need the types of the program
+            being debugged, so that it can be sent to the debugger.
+            </summary>
+        </member>
+        <member name="P:JesseJohnston.ObjectListViewSnapshot.ViewItems">
+            <summary>The items sorted and filtered by the view.</summary>
+        </member>
+        <member name="P:JesseJohnston.ObjectListViewSnapshot.ListItems">
+            <summary>All the items of the underlying list.</summary>
+        </member>
+        <member name="P:JesseJohnston.ObjectListViewSnapshot.Sorts">
+            <summary>Property names and directions.</summary>
+        </member>
+        <member name="P:JesseJohnston.ObjectListViewSnapshot.NotifyingProperties">
+            <summary>The names, comma separated, of the item properties that have a changed event.</summary>
+        </member>
+        <member name="M:JesseJohnston.ObjectListViewSnapshot.Create(System.Object)">
+            <returns>Null if data is not an ObjectListView or an ObjectListView&lt;T&gt;.</returns>
+        </member>
+        <member name="M:JesseJohnston.ObjectListViewSnapshot.Read(System.IO.Stream)">
+            <returns>Null if the stream is empty, i.e. there was nothing to visualize.</returns>
+        </member>
         <member name="T:JesseJohnston.ObjectListViewVisualizer">
             <summary>
             A debugger visualizer for ObjectListView.
             </summary>
             <remarks>This class is used by Visual Studio, and is not intended to be called from your code.</remarks>
+        </member>
+        <member name="M:JesseJohnston.ObjectListViewVisualizer.#ctor">
+            <summary>
+            The data is sent as XML, so the policy isn't used to serialize, but the default, FormatterPolicy.Legacy, isn't supported
+            since VS 2022 17.11.
+            </summary>
         </member>
         <member name="M:JesseJohnston.ObjectListViewVisualizer.Show(Microsoft.VisualStudio.DebuggerVisualizers.IDialogVisualizerService,Microsoft.VisualStudio.DebuggerVisualizers.IVisualizerObjectProvider)">
             <summary>
@@ -1930,6 +1996,19 @@
             <remarks>This method is not intended to be called from your code.</remarks>
             <param name="objectToVisualize">The object to display in the visualizer.</param>
         </member>
+        <member name="T:JesseJohnston.ObjectListViewVisualizerObjectSource">
+            <summary>
+            Runs in the program being debugged and sends what the visualizer shows.
+            </summary>
+            <remarks>This class is used by Visual Studio, and is not intended to be called from your code.</remarks>
+        </member>
+        <member name="M:JesseJohnston.ObjectListViewVisualizerObjectSource.GetData(System.Object,System.IO.Stream)">
+            <summary>
+            Writes a snapshot of the view to the stream.
+            </summary>
+            <param name="target">The ObjectListView being visualized.</param>
+            <param name="outgoingData">The stream that is sent to the debugger.</param>
+        </member>
         <member name="F:JesseJohnston.VisualizerForm.components">
             <summary>
             Required designer variable.
@@ -1942,23 +2021,6 @@
             <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         </member>
         <member name="M:JesseJohnston.VisualizerForm.InitializeComponent">
-            <summary>
-            Required method for Designer support - do not modify
-            the contents of this method with the code editor.
-            </summary>
-        </member>
-        <member name="F:JesseJohnston.VisualizerTForm`1.components">
-            <summary>
-            Required designer variable.
-            </summary>
-        </member>
-        <member name="M:JesseJohnston.VisualizerTForm`1.Dispose(System.Boolean)">
-            <summary>
-            Clean up any resources being used.
-            </summary>
-            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        </member>
-        <member name="M:JesseJohnston.VisualizerTForm`1.InitializeComponent">
             <summary>
             Required method for Designer support - do not modify
             the contents of this method with the code editor.
