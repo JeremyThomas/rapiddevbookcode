@@ -215,7 +215,8 @@ namespace Northwind.DAL.SqlServer
       set
       {
         base.ConnectionString = value;
-        if (!ConnectionOpen())
+        // LLBLGen 5.3 and later throw when getting a connection without a connection string
+        if (!string.IsNullOrEmpty(value) && !ConnectionOpen())
           GetActiveConnection().ConnectionString = value;
       }
     }
