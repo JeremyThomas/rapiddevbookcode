@@ -1,0 +1,35 @@
+# Testing
+
+The commands, databases and test DLLs are in `AGENTS.md`. AdventureWorks is case-sensitive.
+
+## AW.Tests
+
+Expected on 5.0 to 5.3: 201 passed, 14 failed, 3 skipped. Compare the names, not only the numbers.
+
+Known failures:
+
+- `BiDirectionalManyToMany`
+- `CheckAWEntitiesCanBeFetchedTest`
+- `EmployeeAddressesEmployeeContactIndividualsTest`
+- `GeneralEntityCollectionDataScopeDeleteTargetPerEntityTest`
+- `GeneralEntityCollectionDataScopeDeleteTest`
+- `GeneralEntityCollectionDataScopeDeleteViaSaveTest`
+- `GeneralEntityCollectionDataScopeDeleteViaSaveWithTransactionTest`
+- `GetCustomerListLinqedTypedListTest`
+- `GetPropertiesToSerializeXmlElementTest`
+- `NestedQueryOnTotheSameEntityTwiceTest`
+- `NestedQueryUsingFirst`
+- `ResultPropertyCollectionTest` (needs LDAP)
+- `TestCrossJoinWithInterfaceQuery`
+- `TestLetProjectionOrdering`
+
+Skipped: `LoadConfigurationTest`, `SerializeSettingsToCSharpTest`, `VisualStudioDataConnectionDialogTest`.
+
+When you fix one, remove it from this list on the same branch.
+
+## LINQPad driver
+
+`LPRunTest` runs the `.linq` files in `LPRun` through LINQPad 5's `LPRun.exe`, so it tests the driver in the real host. Expect 15 passed and 1 skipped.
+
+- Each file compares its results with expected values. Some differ by LLBLGen version: see the constants in `LPRunTest.cs`. They conflict when you merge 5.1 into 5.2; keep the 5.2 values.
+- Don't put the model DLLs in the same folder as another `LINQPad.exe`. `LPRun` then exits with 0 without running the query.
