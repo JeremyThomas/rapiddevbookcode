@@ -8,16 +8,20 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Ancillary\Adventure Works Cycle company logo.gif = Ancillary\Adventure Works Cycle company logo.gif
 		Ancillary\AdventureWorks.snk = Ancillary\AdventureWorks.snk
 		Ancillary\AdventureWorksAssemblyInfo.cs = Ancillary\AdventureWorksAssemblyInfo.cs
+		AGENTS.md = AGENTS.md
 		AW with Everything Tests.bat = AW with Everything Tests.bat
 		AW with Everything.sln.DotSettings = AW with Everything.sln.DotSettings
 		AW with Everything.vsmdi = AW with Everything.vsmdi
 		Ancillary\AW.llblgenproj = Ancillary\AW.llblgenproj
 		Ancillary\AW.llblgenproj.layout = Ancillary\AW.llblgenproj.layout
+		CLAUDE.md = CLAUDE.md
 		Ancillary\GlobalAssemblyInfo.cs = Ancillary\GlobalAssemblyInfo.cs
 		Ancillary\GlobalAssemblyVersion.cs = Ancillary\GlobalAssemblyVersion.cs
+		license.md = license.md
 		LocalTestRun.testrunconfig = LocalTestRun.testrunconfig
 		Northwind\DAL\Northwind.llblgenproj = Northwind\DAL\Northwind.llblgenproj
 		Northwind\NorthwindAssemblyInfo.cs = Northwind\NorthwindAssemblyInfo.cs
+		README.md = README.md
 		Ancillary\SignAdvancedDataGridView.ps1 = Ancillary\SignAdvancedDataGridView.ps1
 		Ancillary\ToolsAssemblyInfo.cs = Ancillary\ToolsAssemblyInfo.cs
 	EndProjectSection
@@ -196,6 +200,16 @@ Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "AW.WebDbEditor", "AW.WebDbE
 		Release.AspNetCompiler.Debug = "False"
 		VWDPort = "54069"
 		SlnRelativePath = "AW.WebDbEditor\"
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "llblgen skill", "llblgen skill", "{6C0B7D0E-3B5A-4E0B-9C55-2B1D7A4F9E31}"
+	ProjectSection(SolutionItems) = preProject
+		.claude\skills\llblgen\scripts\Invoke-LLBLGen.ps1 = .claude\skills\llblgen\scripts\Invoke-LLBLGen.ps1
+		.claude\skills\llblgen\queries.md = .claude\skills\llblgen\queries.md
+		.claude\skills\llblgen\regenerating.md = .claude\skills\llblgen\regenerating.md
+		.claude\skills\llblgen\SKILL.md = .claude\skills\llblgen\SKILL.md
+		.claude\skills\llblgen\testing.md = .claude\skills\llblgen\testing.md
+		.claude\skills\llblgen\upgrading.md = .claude\skills\llblgen\upgrading.md
 	EndProjectSection
 EndProject
 Global
@@ -1091,6 +1105,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{6C0B7D0E-3B5A-4E0B-9C55-2B1D7A4F9E31} = {109114F1-DE48-4B10-AF10-A18D9AF68E8B}
 		{A951B179-B81E-42E2-81CD-242D8E1D278D} = {BDC4C511-A2CA-4CCC-9960-748D511B5BAC}
 		{23799F0F-BB39-4943-92D9-5356321F4A53} = {BDC4C511-A2CA-4CCC-9960-748D511B5BAC}
 		{FFC5B55E-9157-4CE6-81BD-E593E4C08422} = {0A1DF75C-9F0C-4B2E-BD03-316671ED8146}
