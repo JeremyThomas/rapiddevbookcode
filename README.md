@@ -8,8 +8,8 @@ The book builds a database-driven WinForms application on the AdventureWorks sam
 
 | | Code | User guide |
 |---|---|---|
-| **LINQPad driver**: use LLBLGen Pro entities in LINQPad 5 | `AW.LLBLGen.DataContextDriver` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LLBL4linqpad) |
-| **LINQPad visualizers**: show the controls below in LINQPad's output | `AW.LinqPadExtensions` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LINQPadCustomVisualizer) |
+| **LINQPad driver**: use LLBLGen Pro entities in LINQPad 5 | [`AW.LLBLGen.DataContextDriver`](AW.LLBLGen.DataContextDriver/README.md) | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LLBL4linqpad) |
+| **LINQPad visualizers**: show the controls below in LINQPad's output | [`AW.LinqPadExtensions`](AW.LinqPadExtensions/README.md) | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LINQPadCustomVisualizer) |
 | **Enumerable visualizer**: view a collection in a grid while debugging | [`AW.DebugVisualizers`](AW.DebugVisualizers/README.md) | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/EnumerableDebugVisualizer) |
 | **Object source visualizer**: view an object as C# code while debugging | `Tools/ObjectSourceVisualizer` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/ObjectAsSourceCodeDebuggerVisualizer) |
 | **WinForms controls**: data grid editor, hierarchy editor, entity explorer | [`AW.Winforms.Helpers`](AW.Winforms.Helpers/README.md) | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/Controls) |
@@ -18,6 +18,7 @@ The book builds a database-driven WinForms application on the AdventureWorks sam
 | **The book's application** | `AW.Win` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/BookSourceCode) |
 | **AdventureWorks model**: SelfServicing | [`AW.Data`](AW.Data/README.md) | |
 | **Northwind model and samples**: Adapter | [`Northwind`](Northwind/README.md) | |
+| **Sample queries**: for LINQPad and the `QueryRunner` control | [`SampleQueryFiles`](SampleQueryFiles/README.md) | |
 
 The wiki was written for older versions, and some of its downloads and links were on CodePlex, which has closed.
 

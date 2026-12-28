@@ -35,6 +35,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lib", "Lib", "{BDC4C511-A2C
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SampleQueryFiles", "SampleQueryFiles", "{2FB4C735-0EB2-47B5-8D3D-5AAE437AA294}"
 	ProjectSection(SolutionItems) = preProject
+		SampleQueryFiles\README.md = SampleQueryFiles\README.md
 		SampleQueryFiles\Alberts.cs = SampleQueryFiles\Alberts.cs
 		SampleQueryFiles\EditInDataGridView - Northwind - Contacts.linq = SampleQueryFiles\EditInDataGridView - Northwind - Contacts.linq
 		SampleQueryFiles\EditInDataGridView - NutShell - Customers.linq = SampleQueryFiles\EditInDataGridView - NutShell - Customers.linq

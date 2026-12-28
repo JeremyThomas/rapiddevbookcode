@@ -143,6 +143,7 @@
     <None Include="DevDeploy4.bat">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="README.md" />
     <None Include="packages.config">
       <SubType>Designer</SubType>
     </None>
