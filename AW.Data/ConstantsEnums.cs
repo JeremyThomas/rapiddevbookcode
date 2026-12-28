@@ -1789,6 +1789,26 @@ namespace AW.Data
 		/// <summary></summary>
 		AmountOfFields
 	}
+	/// <summary>Index enum to fast-access TypedList Fields in the Columns collection of the Typed List: SalesOrder</summary>
+	public enum SalesOrderTypedListFieldIndex
+	{
+		///<summary>BillingAddressLine1</summary>
+		BillingAddressLine1,
+		///<summary>BillToAddressID</summary>
+		BillToAddressID,
+		///<summary>Comment</summary>
+		Comment,
+		///<summary>SalesOrderID</summary>
+		SalesOrderID,
+		///<summary>SalesOrderNumber</summary>
+		SalesOrderNumber,
+		///<summary>ShippingAddressLine1</summary>
+		ShippingAddressLine1,
+		///<summary>ShipToAddressID</summary>
+		ShipToAddressID,
+		/// <summary></summary>
+		AmountOfFields
+	}
 
 	/// <summary>Enum definition for all the entity types defined in this namespace. Used by the entityfields factory.</summary>
 	public enum EntityType

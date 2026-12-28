@@ -5272,6 +5272,32 @@
         </Interfaces>
       </OutputSettingValues>
     </TypedListDefinition>
+    <TypedListDefinition Name="SalesOrder" GroupName="Sales">
+      <EntityAliases>
+        <EntityAlias Entity="Person:Address" Alias="billingAddress" />
+        <EntityAlias Entity="Person:Address" Alias="shipping" />
+        <EntityAlias Entity="Sales:SalesOrderHeader" />
+      </EntityAliases>
+      <Fields>
+        <Field FieldAlias="BillingAddressLine1" Caption="AddressLine1" TargetField="billingAddress.AddressLine1" />
+        <Field FieldAlias="BillToAddressID" TargetField="Sales.SalesOrderHeader.BillToAddressID" />
+        <Field FieldAlias="Comment" TargetField="Sales.SalesOrderHeader.Comment" />
+        <Field FieldAlias="SalesOrderID" TargetField="Sales.SalesOrderHeader.SalesOrderID" />
+        <Field FieldAlias="SalesOrderNumber" TargetField="Sales.SalesOrderHeader.SalesOrderNumber" />
+        <Field FieldAlias="ShippingAddressLine1" Caption="AddressLine1" TargetField="shipping.AddressLine1" />
+        <Field FieldAlias="ShipToAddressID" TargetField="Sales.SalesOrderHeader.ShipToAddressID" />
+      </Fields>
+      <Relationships>
+        <Relationship Name="Sales.SalesOrderHeader.BillingAddress-Person.Address.SalesOrderHeaders" StartAlias="billingAddress" EndAlias="Sales.SalesOrderHeader" JoinHint="1" />
+        <Relationship Name="Sales.SalesOrderHeader.ShippingAddress-Person.Address.SalesOrderHeadersShipped" StartAlias="shipping" EndAlias="Sales.SalesOrderHeader" JoinHint="1" />
+      </Relationships>
+      <OutputSettingValues>
+        <SettingValues>
+          <SettingValue Name="8:OutputType" Value="PocoWithLinqQuery" Type="18" />
+          <SettingValue Name="8:TypedListRowBaseClassName" Value="PocoBase" Type="18" />
+        </SettingValues>
+      </OutputSettingValues>
+    </TypedListDefinition>
   </TypedListDefinitions>
   <TypedViewDefinitions>
     <TypedViewDefinition Name="CustomerView" GroupName="Sales" ObjectID="7b928ef0-35b4-45da-8f27-aa8f9a32045d">
