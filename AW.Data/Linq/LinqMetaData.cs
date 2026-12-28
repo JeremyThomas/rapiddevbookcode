@@ -695,6 +695,18 @@ namespace AW.Data.Linq
 			return current1.Select(v=>new AW.Data.TypedListClasses.CustomerListLinqRow() { AddressLine1 = v.person_Address.AddressLine1, AddressLine2 = v.person_Address.AddressLine2, AddressType = v.person_AddressType.Name, City = v.person_Address.City, CountryRegionName = v.person_CountryRegion.Name, CustomerId = v.sales_Individual.CustomerID, Demographics = v.sales_Individual.Demographics, EmailAddress = v.person_Contact.EmailAddress, EmailPromotion = v.person_Contact.EmailPromotion, FirstName = v.person_Contact.FirstName, LastName = v.person_Contact.LastName, MiddleName = v.person_Contact.MiddleName, Phone = v.person_Contact.Phone, PostalCode = v.person_Address.PostalCode, StateProvinceName = v.person_StateProvince.Name, Suffix = v.person_Contact.Suffix, Title = v.person_Contact.Title });
 		}
 
+		/// <summary>Gets the query to fetch the typed list Sales.SalesOrder</summary>
+		/// <returns>IQueryable</returns>
+		public IQueryable<AW.Data.TypedListClasses.SalesOrderRow> GetSalesOrderTypedList()
+		{
+			var current0 = this.SalesOrderHeader;
+			var current1 = from sales_SalesOrderHeader in current0
+						   join billingAddress in this.Address on sales_SalesOrderHeader.BillToAddressID equals billingAddress.AddressID
+						   join shipping in this.Address on sales_SalesOrderHeader.ShipToAddressID equals shipping.AddressID
+						   select new {billingAddress, sales_SalesOrderHeader, shipping };
+			return current1.Select(v=>new AW.Data.TypedListClasses.SalesOrderRow() { BillingAddressLine1 = v.billingAddress.AddressLine1, BillToAddressID = v.sales_SalesOrderHeader.BillToAddressID, Comment = v.sales_SalesOrderHeader.Comment, SalesOrderID = v.sales_SalesOrderHeader.SalesOrderID, SalesOrderNumber = v.sales_SalesOrderHeader.SalesOrderNumber, ShippingAddressLine1 = v.shipping.AddressLine1, ShipToAddressID = v.sales_SalesOrderHeader.ShipToAddressID });
+		}
+
 		#region Class Property Declarations
 		/// <summary> Gets / sets the ITransaction to use for the queries created with this meta data object.</summary>
 		/// <remarks> Be aware that the ITransaction object set via this property is kept alive by the LLBLGenProQuery objects created with this meta data

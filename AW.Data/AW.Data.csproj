@@ -1135,6 +1135,9 @@
       <GeneratedBy>LLBLGen Pro</GeneratedBy>
     </Compile>
     <None Include="packages.config" />
+    <Compile Include="TypedListClasses\SalesOrderRow.cs">
+      <GeneratedBy>LLBLGen Pro</GeneratedBy>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AW.Helper.LLBL\AW.Helper.LLBL.csproj">

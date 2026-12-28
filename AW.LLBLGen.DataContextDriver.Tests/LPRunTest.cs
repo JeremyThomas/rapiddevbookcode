@@ -24,8 +24,15 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     /// <summary>
     ///   LLBLGen 5.0 and 5.1 return "Rowguid of SalesOrderHeader", the wrong field, when a join is projected twice, one of
     ///   the joined entities is a target-per-entity supertype and both have a field with the same name.
+    ///   See https://www.llblgen.com/tinyforum/Thread/24546, also for the next two.
     /// </summary>
     private const string WrappedJoinResult = "Rowguid of Customer";
+
+    /// <summary>The same for a subtype, which LLBLGen fixed in 5.2.6.</summary>
+    private const string WrappedSubtypeJoinResult = "Rowguid of Store";
+
+    /// <summary>The same for joining an entity twice, which LLBLGen 5.0 and 5.1 return as "Wrong shipping address".</summary>
+    private const string TypedListWithTwoJoinsResult = "Right addresses";
 
     private static readonly string OutputFolder = AppDomain.CurrentDomain.BaseDirectory;
 
@@ -92,6 +99,8 @@ namespace AW.LLBLGen.DataContextDriver.Tests
         "Any on subtype with Contains,True",
         "Join gives the same as navigator,True",
         "Wrapped join with target-per-entity," + WrappedJoinResult,
+        "Wrapped join with subtype," + WrappedSubtypeJoinResult,
+        "Typed list with two joins to an entity," + TypedListWithTwoJoinsResult,
         "Left join with DefaultIfEmpty,True",
         "Nested query on the same entity,5",
         "Projection over many navigators,5",
