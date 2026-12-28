@@ -1,0 +1,48 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- The LLBLGen Pro version of this branch -->
+    <LLBLGenVersion>5.0.10</LLBLGenVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="SD.LLBLGen.Pro.DQE.OracleODPNET" Version="$(LLBLGenVersion)" />
+    <PackageVersion Include="SD.LLBLGen.Pro.DQE.SqlServer" Version="$(LLBLGenVersion)" />
+    <PackageVersion Include="SD.LLBLGen.Pro.ORMSupportClasses" Version="$(LLBLGenVersion)" />
+    <PackageVersion Include="SD.LLBLGen.Pro.ORMSupportClasses.Web" Version="$(LLBLGenVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppLauncher" Version="1.0.6354.408" />
+    <PackageVersion Include="CS-Script.bin" Version="3.27.2.0" />
+    <PackageVersion Include="DataConnectionDialog" Version="1.2" />
+    <PackageVersion Include="DynamicQuery" Version="1.0" />
+    <PackageVersion Include="fasterflect" Version="2.1.3" />
+    <PackageVersion Include="FCTB" Version="2.16.24" />
+    <PackageVersion Include="FluentAssertions" Version="5.5.3" />
+    <PackageVersion Include="Humanizer.Core" Version="2.5.16" />
+    <PackageVersion Include="IIS.Microsoft.Web.Administration" Version="8.5.9600.17042" />
+    <PackageVersion Include="ILMerge" Version="3.0.21" />
+    <PackageVersion Include="LINQPad" Version="5.26.1" />
+    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.2.7" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="2.0.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="2.0.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="2.0.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Scripting.Common" Version="2.0.0" />
+    <PackageVersion Include="Microsoft.Data.Services" Version="5.8.4" />
+    <PackageVersion Include="Microsoft.Data.Services.Client" Version="5.8.4" />
+    <PackageVersion Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.900.148" />
+    <PackageVersion Include="Microsoft.SqlServer.Types" Version="14.0.1016.290" />
+    <PackageVersion Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="1.16.30" />
+    <PackageVersion Include="Moq" Version="4.10.1" />
+    <PackageVersion Include="NUnit" Version="3.11.0" />
+    <PackageVersion Include="SD.Tools.Algorithmia" Version="1.3.6" />
+    <PackageVersion Include="SD.Tools.BCLExtensions" Version="1.2.2" />
+    <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NET45" Version="1.5.20150715" />
+    <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NetFull" Version="2.0.0" />
+    <PackageVersion Include="Serilog" Version="2.7.1" />
+    <PackageVersion Include="Serilog.Sinks.Debug" Version="1.0.1" />
+    <PackageVersion Include="Serilog.Sinks.TextWriter" Version="2.1.0" />
+    <PackageVersion Include="Serilog.Sinks.Trace" Version="2.1.0" />
+    <PackageVersion Include="System.Collections.Immutable" Version="1.3.1" />
+    <PackageVersion Include="System.Data.SqlLocalDb" Version="1.15.0" />
+  </ItemGroup>
+</Project>

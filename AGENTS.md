@@ -1,6 +1,6 @@
 # RapidDevBookCode
 
-Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, old-style project files, packages.config, MSTest v1. Supported tools are Visual Studio 2026 and LINQPad 5.
+Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest v1. Supported tools are Visual Studio 2026 and LINQPad 5.
 
 ## Branches
 
@@ -22,6 +22,13 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
 
+The projects in `AW with Everything.sln` are SDK-style, except the web ones:
+
+- `Directory.Build.props` has the shared settings, `Directory.Packages.props` the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
+- New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
+- The web applications use `PackageReference` in an old-style project file. The `AW.WebDbEditor` website still has a `packages.config`.
+- Some projects are old-style and in no solution, or in `Northwind.sln`, which doesn't build: `AW.Business`, `EnumerableVisualizerVSPackage`, `nunitforms`, and `Business`, `Clients` and `DAL/Services.WCF.Host` in `Northwind`.
+
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.
 
 ## Build
@@ -30,10 +37,11 @@ In Git Bash, set `MSYS2_ARG_CONV_EXCL='*'` first. `MSBuild.exe` is the one from 
 
 ```
 MSBuild "AW with Everything.sln" -t:Restore -p:RestorePackagesConfig=true
-MSBuild "AW with Everything.sln" -m -p:PreBuildEvent= -p:PostBuildEvent= -p:DeployPlugin=false
+MSBuild "AW with Everything.sln" -m -p:DeployPlugin=false
 ```
 
-- The empty build events and `DeployPlugin=false` stop the build from installing the driver, visualizers and plug-in on your machine.
+- `DeployPlugin=false` stops the build from installing the LINQPad driver, the LINQPad extensions and the designer plug-in on your machine.
+- `RestorePackagesConfig` is for the `AW.WebDbEditor` website.
 - The `AW.WebDbEditor` website doesn't build from the command line in a fresh clone: MSBuild doesn't restore its ReportViewer package or copy its `.refresh` DLLs.
 
 ## Test

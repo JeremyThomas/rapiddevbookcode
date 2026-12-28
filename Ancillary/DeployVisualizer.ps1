@@ -42,7 +42,7 @@ if (-not $msbuild) { throw 'VS 2026 MSBuild not found' }
 
 # The trailing backslash is doubled so that it doesn't escape the closing quote
 $properties = "-p:Configuration=$Configuration", "-p:SolutionDir=$root\\"
-& $msbuild $Project -restore -p:RestorePackagesConfig=true @properties -v:minimal -nologo
+& $msbuild $Project -restore @properties -v:minimal -nologo
 if ($LASTEXITCODE) { throw "Build failed: $LASTEXITCODE" }
 $target = (& $msbuild $Project -getProperty:TargetPath @properties | Out-String).Trim()
 $outputDir = Split-Path $target
@@ -51,10 +51,11 @@ $dependencyFiles = $dependencies | ForEach-Object { Join-Path $outputDir "$_.dll
 $unmergeableFile = Join-Path $outputDir "$unmergeable.dll"
 if ($MergedName) {
   $merged = Join-Path $outputDir "$MergedName.exe"
-  $ilMerge = Get-ChildItem (Join-Path $root 'packages\ILMerge.*\tools') -Recurse -Filter ILMerge.exe | Select-Object -Last 1
-  if (-not $ilMerge) { throw 'The ILMerge package was not found' }
+  # Defined by the ILMerge package
+  $ilMerge = (& $msbuild $Project -getProperty:ILMergeConsolePath @properties | Out-String).Trim()
+  if (-not $ilMerge -or -not (Test-Path $ilMerge)) { throw 'The ILMerge package was not found' }
   $framework = Join-Path ${env:ProgramFiles(x86)} 'Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8'
-  & $ilMerge.FullName "/out:$merged" "/targetplatform:v4,$framework" "/lib:$outputDir" "/keyfile:$PSScriptRoot\AdventureWorks.snk" $target @dependencyFiles
+  & $ilMerge "/out:$merged" "/targetplatform:v4,$framework" "/lib:$outputDir" "/keyfile:$PSScriptRoot\AdventureWorks.snk" $target @dependencyFiles
   if ($LASTEXITCODE) { throw "ILMerge failed: $LASTEXITCODE" }
   $files = @($merged, $unmergeableFile)
 }

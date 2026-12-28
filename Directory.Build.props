@@ -1,0 +1,15 @@
+<Project>
+  <!-- Only for SDK-style projects. The web projects keep the old format, which the SDK does not replace. -->
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
+    <TargetFramework>net48</TargetFramework>
+    <!-- Other tools and saved LINQPad connections use bin\Debug without a framework folder -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- The attributes are in AssemblyInfo.cs and Ancillary\*Assembly*.cs -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Name a form's resources after its class, not its file. The default is only on for .NET Core -->
+    <EmbeddedResourceUseDependentUponConvention>true</EmbeddedResourceUseDependentUponConvention>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Ancillary\AdventureWorks.snk</AssemblyOriginatorKeyFile>
+    <!-- ILMerge can't read portable symbols -->
+    <DebugType>full</DebugType>
+  </PropertyGroup>
+</Project>
