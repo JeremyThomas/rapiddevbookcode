@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using AW.Helper;
+using AW.Test.Helpers;
 using AW.Winforms.Helpers.ConnectionUI;
 using Microsoft.Data.ConnectionUI;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -71,23 +72,24 @@ namespace AW.Tests
       Assert.AreEqual(systemDataSqlite, dataSource.Providers.First().Name);
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void DataConnectionDialogTest()
     {
       var dcd = new DataConnectionDialog();
       var dcs = new DataConnectionConfiguration(null);
       dcs.LoadConfiguration(dcd);
-      DataConnectionDialog.Show(dcd);
+      ModalFormRunner.ShowAndClose(() => DataConnectionDialog.Show(dcd));
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void SelectDataProviderTest()
     {
       var dcd = new DataConnectionDialog();
       var dcs = new DataConnectionConfiguration(null);
       dcs.LoadConfiguration(dcd);
       DataConnectionConfiguration.SelectDataProvider(dcd, "System.Data.SqlClient");
-      DataConnectionDialog.Show(dcd);
+      ModalFormRunner.ShowAndClose(() => DataConnectionDialog.Show(dcd), form => Assert.AreSame(dcd, form));
+      Assert.AreEqual("System.Data.SqlClient", dcd.SelectedDataProvider.Name);
     }
 
     [TestProperty("Winforms", "Interactive"), TestMethod, Ignore]

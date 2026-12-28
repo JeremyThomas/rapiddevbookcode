@@ -82,6 +82,7 @@
     <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
     </Reference>
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xaml" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq" />
@@ -99,7 +100,11 @@
     <Compile Include="..\Ancillary\GlobalAssemblyVersion.cs">
       <Link>GlobalAssemblyVersion.cs</Link>
     </Compile>
+    <Compile Include="..\AW.Test.Helper\ModalFormRunner.cs">
+      <Link>ModalFormRunner.cs</Link>
+    </Compile>
     <Compile Include="LLBLGenStaticDriverTest.cs" />
+    <Compile Include="LPRunTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -133,6 +138,12 @@
       <Link>AW.LINQPad.LLBLGen.DataContextDriver.snk</Link>
     </None>
     <None Include="app.config" />
+    <None Include="LPRun\AdventureWorksSelfServicing.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="LPRun\NorthwindAdapter.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config">
       <SubType>Designer</SubType>
     </None>
