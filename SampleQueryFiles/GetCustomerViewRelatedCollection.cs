@@ -3,16 +3,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using AW.Business;
+using AW.Data.Queries;
 using AW.Data;
 using AW.Data.Linq;
-using AW.Winforms.Helpers.QueryRunner;
 
-public class Script : MarshalByRefObject, IQueryScript
+public class Script
 {
   public static IEnumerable Query()
   {
-		return CustomerQueries.GetCustomerViewRelatedCollection();
+		return new[] { CustomerQueries.GetCustomerViewRelatedCollection() };
 	}
 
 }

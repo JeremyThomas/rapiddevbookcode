@@ -51,9 +51,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SampleQueryFiles", "SampleQ
 		SampleQueryFiles\SalesOrderHeader_Albert_Perth.cs = SampleQueryFiles\SalesOrderHeader_Albert_Perth.cs
 		SampleQueryFiles\ShowEntitiesAndFields.cs = SampleQueryFiles\ShowEntitiesAndFields.cs
 		SampleQueryFiles\ShowEntitiesAndFields.linq = SampleQueryFiles\ShowEntitiesAndFields.linq
-		SampleQueryFiles\ShowHierarchyInTree - Northwind - Employees - EnumerableVisualizer .linq = SampleQueryFiles\ShowHierarchyInTree - Northwind - Employees - EnumerableVisualizer .linq
-		SampleQueryFiles\ShowInGrid - Northwind - Contacts - EnumerableVisualizer .linq = SampleQueryFiles\ShowInGrid - Northwind - Contacts - EnumerableVisualizer .linq
-		SampleQueryFiles\ShowInGrid - NutShell - Customers - EnumerableVisualizer.linq = SampleQueryFiles\ShowInGrid - NutShell - Customers - EnumerableVisualizer.linq
+		SampleQueryFiles\ShowHierarchyInTree - Northwind - Employees.linq = SampleQueryFiles\ShowHierarchyInTree - Northwind - Employees.linq
+		SampleQueryFiles\ShowInGrid - Northwind - Contacts.linq = SampleQueryFiles\ShowInGrid - Northwind - Contacts.linq
+		SampleQueryFiles\ShowInGrid - NutShell - Customers.linq = SampleQueryFiles\ShowInGrid - NutShell - Customers.linq
 		SampleQueryFiles\ShowLinqMetaData.cs = SampleQueryFiles\ShowLinqMetaData.cs
 		SampleQueryFiles\ViewInDataGridView.cs = SampleQueryFiles\ViewInDataGridView.cs
 	EndProjectSection
