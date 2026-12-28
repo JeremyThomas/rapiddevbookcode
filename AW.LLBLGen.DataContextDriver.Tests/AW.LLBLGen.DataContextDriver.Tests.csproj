@@ -147,6 +147,9 @@
     <None Include="LPRun\NorthwindQueries.linq">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="LPRun\DriverDomain.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="LPRun\Schema.linq">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

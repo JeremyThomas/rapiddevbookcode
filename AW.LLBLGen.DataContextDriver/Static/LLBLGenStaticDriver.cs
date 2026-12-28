@@ -5,6 +5,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using AW.Helper;
 using AW.Helper.LLBL;
@@ -214,22 +215,29 @@ namespace AW.LLBLGen.DataContextDriver.Static
       LLBLGenDriverHelper.MostRecentAdapter = null;
     }
 
-    public override void ClearConnectionPools(IConnectionInfo cxInfo)
-    {
-      if (LLBLGenDriverHelper.MostRecentAdapter != null)
-      {
-        LLBLGenDriverHelper.MostRecentAdapter.Dispose();
-        LLBLGenDriverHelper.MostRecentAdapter = null;
-      }
-      base.ClearConnectionPools(cxInfo);
-    }
-
     public override IDbConnection GetIDbConnection(IConnectionInfo cxInfo)
     {
-      LLBLWinformHelper.ForceInitialization();
+      try
+      {
+        InitializeGrid();
+      }
+      catch (Exception e) when (e.GetBaseException() is FileNotFoundException)
+      {
+        // LINQPad also calls this in an AppDomain without a model, so without the LLBLGen runtime.
+        // Only the grid that shows the results of a query needs it.
+      }
       _howToDisplayInGrid = ConnectionDialog.GetHowToDisplayInGrid(cxInfo).GetValueOrDefault(_howToDisplayInGrid);
       _membersToExclude = ConnectionDialog.GetMembersToExclude(cxInfo);
       return base.GetIDbConnection(cxInfo);
+    }
+
+    /// <summary>
+    ///   Not inlined, as .NET would then look for the LLBLGen runtime before the caller's try block starts.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void InitializeGrid()
+    {
+      LLBLWinformHelper.ForceInitialization();
     }
 
     // Return the objects with which to populate the Schema Explorer by reflecting over customType.
@@ -240,7 +248,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       {
         if (customType == null)
           throw new ArgumentNullException("customType");
-        MetaDataHelper.AddDirectoryAssemblyResolverIfNeeded(customType.Assembly);
+        AddModelAssemblyResolver(Path.GetDirectoryName(customType.Assembly.Location));
         var usefieldsElement = ConnectionDialog.GetDriverDataBooleanValue(cxInfo, ConnectionDialog.ElementNameUseFields);
         return usefieldsElement
           ? LLBLGenDriverHelper.GetSchemaFromEntities(cxInfo, customType,
@@ -257,6 +265,26 @@ namespace AW.LLBLGen.DataContextDriver.Static
           throw;
         throw innerMostException;
       }
+    }
+
+    /// <summary>
+    ///   Uses the LLBLGen runtime of the model, whatever its version, instead of the one the driver was compiled with.
+    /// </summary>
+    /// <remarks>
+    ///   Also needed when the model's folder is the base folder of the AppDomain, as it is for the Schema Explorer,
+    ///   because .NET rejects a DLL with another version there. Not in AW.Helper, as the model can have an older copy of that.
+    /// </remarks>
+    internal static void AddModelAssemblyResolver(string modelFolder)
+    {
+      AppDomain.CurrentDomain.AssemblyResolve += (sender, args) =>
+      {
+        var name = new AssemblyName(args.Name).Name;
+        var loadedAssembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == name);
+        if (loadedAssembly != null)
+          return loadedAssembly;
+        var path = Path.Combine(modelFolder, name + ".dll");
+        return File.Exists(path) ? Assembly.LoadFrom(path) : null;
+      };
     }
 
     #endregion

@@ -18,6 +18,17 @@ Members that differ:
 | `DataAccessAdapterBase.GetFieldPersistenceInfo` | Gone from 5.8 | `EntityHelper.GetFieldPersistenceInfo`, which falls back to private fields |
 | `PrefetchExtensions.With` for `IQueryable` | LLBLGen has its own from 5.7, in the same namespace, so calls are ambiguous | Remove ours in the branches from 5.7 |
 
+LINQPad calls the driver in four kinds of AppDomain, so a query that works doesn't show that the rest does:
+
+| Used for | Base folder | LLBLGen runtime |
+|---|---|---|
+| Queries | LINQPad's | The model's, any version |
+| Schema Explorer and testing a connection | The model's | .NET finds the model's but rejects it if the version differs, so `AddModelAssemblyResolver` returns it |
+| Connection dialog | The driver's | None |
+| LINQPad's main window, such as `GetIDbConnection` | The driver's | None. Don't load the model's, as that locks its DLLs until LINQPad closes |
+
+To test the schema, use LINQPad's `StaticSchemaNode`, as `Schema.linq` does. Calling `GetSchema` directly uses the wrong AppDomain and passes when the Schema Explorer fails.
+
 In the connection dialog, refer to runtime types by name. LINQPad uses that class before a model is loaded.
 
 In a query, LINQPad uses the `AW.Helper` DLLs beside the model, not the driver's. So the driver can't call a helper method that an older model's copy lacks.

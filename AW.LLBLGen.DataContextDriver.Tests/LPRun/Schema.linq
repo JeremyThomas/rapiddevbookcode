@@ -4,14 +4,14 @@
 </Query>
 
 // Counts what the Schema Explorer shows for the connection of another query. LINQPad has no public way to get that,
-// so this calls the internal members that load a driver and read its schema in the AppDomain LINQPad uses for it.
+// so this calls the internal members of the Schema Explorer. They read the schema in an AppDomain of its own, with the
+// folder of the model as its base folder. Calling the driver directly would do it in the AppDomain of this query.
 const BindingFlags anyMember = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+var linqPad = typeof(IConnectionInfo).Assembly;
 var connection = XElement.Load(@"{ConnectionPath}");
-var repository = Activator.CreateInstance(typeof(IConnectionInfo).Assembly.GetType("LINQPad.Repository", true), connection);
-var driverLoader = repository.GetType().GetProperty("DriverLoader", anyMember).GetValue(repository, null);
-var driver = driverLoader.GetType().GetProperty("Driver", anyMember).GetValue(driverLoader, null);
-var getSchema = typeof(StaticDataContextDriver).GetMethod("GetSchema", anyMember, null, new[] { typeof(IConnectionInfo) }, null);
-var tables = (List<ExplorerItem>) getSchema.Invoke(driver, new[] { repository });
+var repository = Activator.CreateInstance(linqPad.GetType("LINQPad.Repository", true), connection);
+var schemaNode = Activator.CreateInstance(linqPad.GetType("LINQPad.UI.SchemaTreeInternal.StaticSchemaNode", true), repository);
+var tables = (List<ExplorerItem>) schemaNode.GetType().GetMethod("GetExplorerItems", anyMember).Invoke(schemaNode, null);
 
 Func<IEnumerable<ExplorerItem>, IEnumerable<ExplorerItem>> flatten = null;
 flatten = items => items == null ? Enumerable.Empty<ExplorerItem>() : items.SelectMany(i => new[] { i }.Concat(flatten(i.Children)));

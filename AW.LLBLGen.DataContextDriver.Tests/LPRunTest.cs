@@ -50,6 +50,11 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     /// </summary>
     private const string LLBLGenRuntimeFileName = "SD.LLBLGen.Pro.ORMSupportClasses.dll";
 
+    /// <summary>
+    ///   The number of tables, links, and fields with a SQL type.
+    /// </summary>
+    private const string SchemaColumns = "Tables,Links,FieldsWithSqlType";
+
     private static string _reasonToSkip;
 
     [ClassInitialize]
@@ -142,20 +147,30 @@ namespace AW.LLBLGen.DataContextDriver.Tests
 
     /// <summary>
     ///   LINQPad reads the schema in another AppDomain than the one that runs queries, and resolves the LLBLGen runtime
-    ///   differently there. With the wrong version the schema is empty, while queries still work.
+    ///   differently there. With the wrong version the schema is empty or gives an error, while queries still work.
     /// </summary>
     [TestMethod, TestCategory("LINQPad")]
     public void SelfServicingSchemaIsComplete()
     {
-      AssertSchemaCounts("AdventureWorksQueries.linq", "AdventureWorks",
-        "74,233,543");
+      AssertConnectionOutput("Schema.linq", "AdventureWorksQueries.linq", "AdventureWorks",
+        SchemaColumns, "74,233,543");
     }
 
     [TestMethod, TestCategory("LINQPad")]
     public void AdapterSchemaIsComplete()
     {
-      AssertSchemaCounts("NorthwindQueries.linq", "Northwind",
-        "13,32,88");
+      AssertConnectionOutput("Schema.linq", "NorthwindQueries.linq", "Northwind",
+        SchemaColumns, "13,32,88");
+    }
+
+    /// <summary>
+    ///   LINQPad's main window uses the driver in an AppDomain without the LLBLGen runtime.
+    /// </summary>
+    [TestMethod, TestCategory("LINQPad")]
+    public void DriverGivesConnectionWithoutRuntime()
+    {
+      AssertConnectionOutput("DriverDomain.linq", "NorthwindQueries.linq", "Northwind",
+        "Connection", "SqlConnection");
     }
 
     /// <summary>
@@ -172,10 +187,11 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       AssertOutput(queryPath, expectedLines);
     }
 
-    /// <param name="connectionQueryFileName">The query with the connection to read the schema of.</param>
+    /// <param name="queryFileName">The query, which is about a connection instead of using it.</param>
+    /// <param name="connectionQueryFileName">The query that has the connection.</param>
     /// <param name="database">The database.</param>
-    /// <param name="expectedCounts">The number of tables, links, and fields with a SQL type.</param>
-    private static void AssertSchemaCounts(string connectionQueryFileName, string database, string expectedCounts)
+    /// <param name="expectedLines">The expected output.</param>
+    private static void AssertConnectionOutput(string queryFileName, string connectionQueryFileName, string database, params string[] expectedLines)
     {
       if (_reasonToSkip != null)
         Assert.Inconclusive(_reasonToSkip);
@@ -185,9 +201,9 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       var header = XElement.Parse(query.Substring(0, query.IndexOf("</Query>", StringComparison.Ordinal) + "</Query>".Length));
       var connectionPath = Path.Combine(LPRunFolder, database + ".connection.xml");
       header.Element("Connection").Save(connectionPath);
-      var queryPath = Path.Combine(LPRunFolder, database + "Schema.linq");
-      File.WriteAllText(queryPath, ReadQuery("Schema.linq").Replace("{ConnectionPath}", connectionPath));
-      AssertOutput(queryPath, "Tables,Links,FieldsWithSqlType", expectedCounts);
+      var queryPath = Path.Combine(LPRunFolder, database + queryFileName);
+      File.WriteAllText(queryPath, ReadQuery(queryFileName).Replace("{ConnectionPath}", connectionPath));
+      AssertOutput(queryPath, expectedLines);
     }
 
     private static string ReadQuery(string queryFileName)

@@ -317,6 +317,39 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     }
 
     /// <summary>
+    ///   As in the Schema Explorer, where the base folder of the AppDomain is the model's folder.
+    /// </summary>
+    [TestMethod]
+    public void AddModelAssemblyResolverInModelFolderTest()
+    {
+      InModelFolder(folder =>
+      {
+        var dependencyPath = Path.Combine(folder, "Dependency.dll");
+        Compile(new CSharpCodeProvider(), dependencyPath, DependencySource("2.0.0.0"));
+        var otherVersion = AssemblyName.GetAssemblyName(dependencyPath).FullName.Replace("2.0.0.0", "1.0.0.0");
+        var domain = AppDomain.CreateDomain("Model folder", null, new AppDomainSetup {ApplicationBase = folder});
+        try
+        {
+          var loader = (ModelDependencyLoader) domain.CreateInstanceFromAndUnwrap(typeof (ModelDependencyLoader).Assembly.Location, typeof (ModelDependencyLoader).FullName);
+          Assert.AreEqual("2.0.0.0", loader.GetLoadedVersion(folder, otherVersion));
+        }
+        finally
+        {
+          AppDomain.Unload(domain);
+        }
+      });
+    }
+
+    private class ModelDependencyLoader : MarshalByRefObject
+    {
+      public string GetLoadedVersion(string modelFolder, string assemblyName)
+      {
+        LLBLGenStaticDriver.AddModelAssemblyResolver(modelFolder);
+        return Assembly.Load(assemblyName).GetName().Version.ToString();
+      }
+    }
+
+    /// <summary>
     ///   Not with GetModelTypes, as that finds the runtime in the folder of the tests.
     /// </summary>
     [TestMethod]
