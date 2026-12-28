@@ -333,10 +333,10 @@ namespace AW.Tests
       }
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void NonComparableTest()
     {
-      ModalFormHandler = NullHandler;
+      ModalFormHandler = AnyColumnsHandler;
       var nonSerializableClassWithSerializableClassProperties = NonSerializableClassWithSerializableClassProperty.GenerateList();
       //  FrmDataEditor.ShowInGrid(nonSerializableClassWithSerializableClassProperties);
       var propertyDescriptors = MetaDataHelper.GetPropertiesToDisplay(typeof(AddressTypeEntity));
@@ -344,13 +344,15 @@ namespace AW.Tests
       //var propertyDescriptorCollection = TypeDescriptor.GetProperties(copyToDataTable.DefaultView);
       //CollectionAssert.AreEquivalent(propertyDescriptors.ToList(), propertyDescriptorCollection);
       FrmDataEditor.ShowInGrid(copyToDataTable.DefaultView);
+      Assert.AreEqual(copyToDataTable.Columns.Count, ActualColumnCount);
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void GetProcessesTest()
     {
-      ModalFormHandler = NullHandler;
+      ModalFormHandler = AnyColumnsHandler;
       FrmDataEditor.ShowInGrid(Process.GetProcesses());
+      Assert.AreNotEqual(0, ActualColumnCount);
     }
     
     [TestCategory("Winforms"), TestMethod]

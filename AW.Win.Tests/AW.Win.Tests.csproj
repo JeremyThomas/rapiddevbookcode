@@ -87,6 +87,10 @@
       <Project>{47F52527-A001-405B-9CEC-FCBF7FA10855}</Project>
       <Name>AW.Data</Name>
     </ProjectReference>
+    <ProjectReference Include="..\AW.Test.Helper\AW.Test.Helpers.csproj">
+      <Project>{0D78311F-EF3D-442D-BB6F-17225EC0892C}</Project>
+      <Name>AW.Test.Helpers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\AW.Winforms.Helpers\AW.Winforms.Helpers.csproj">
       <Project>{D8041984-1823-4672-9B6E-3E99AB6A3A7A}</Project>
       <Name>AW.Winforms.Helpers</Name>

@@ -10,6 +10,7 @@ using AW.Data.Linq;
 using AW.Helper;
 using AW.Helper.LLBL;
 using AW.LLBLGen.DataContextDriver.Static;
+using AW.Test.Helpers;
 using FluentAssertions;
 using LINQPad.Extensibility.DataContext;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -271,13 +272,14 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       Assert.IsFalse(String.IsNullOrEmpty(propertiesToShowInSchema.GetFieldPropertyDescriptor(OrderDetailFieldIndex.Quantity.ToString()).Description));
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void ConnectionDialogTest()
     {
       var mockedIConnectionInfo = MockedIConnectionInfo(true);
       ConnectionDialog.SetDriverDataValue(mockedIConnectionInfo.Object, ConnectionDialog.ElementNameAdapterAssembly, Path.GetFullPath("Northwind.DAL.SqlServer.dll"));
       var connectionDialog = new ConnectionDialog(mockedIConnectionInfo.Object, false);
-      connectionDialog.ChooseAdapterOrFactoryClass("AdapterAssembly");
+      ModalFormRunner.ShowAndClose(() => connectionDialog.ChooseAdapterOrFactoryClass("AdapterAssembly"),
+        form => Assert.AreEqual("Choose AdapterAssembly", form.Text));
     }
 
     [TestMethod]

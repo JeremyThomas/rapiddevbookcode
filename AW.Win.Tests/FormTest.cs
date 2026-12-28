@@ -1,4 +1,5 @@
-﻿using AW.Winforms.Helpers;
+﻿using AW.Test.Helpers;
+using AW.Winforms.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AW.Win.Tests
@@ -48,10 +49,11 @@ namespace AW.Win.Tests
 
 		#endregion
 
-        [TestProperty("Winforms", "Interactive"), TestMethod, Description("A test for FrmOrganizationStructure")]
+        [TestCategory("Winforms"), TestMethod, Description("A test for FrmOrganizationStructure")]
 		public void FrmOrganizationStructureTest()
 		{
-			AWHelper.ShowDialog(typeof (FrmOrganizationStructure));
+			ModalFormRunner.ShowAndClose(() => AWHelper.ShowDialog(typeof (FrmOrganizationStructure)),
+				form => Assert.IsInstanceOfType(form, typeof (FrmOrganizationStructure)));
 		}
 	}
 }
