@@ -1,14 +1,17 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Reflection;
 using System.Windows.Forms;
 using AW.Data;
 using AW.Data.EntityClasses;
 using AW.Data.Linq;
 using AW.Helper;
 using AW.Helper.LLBL;
+using AW.Test.Helpers;
 using AW.Winforms.Helpers;
 using AW.Winforms.Helpers.Controls;
 using Chaliy.Windows.Forms;
@@ -136,22 +139,47 @@ namespace AW.Tests
       Assert.AreEqual("Benshoof, Wanida", treeNodeBradley.Nodes[0].Text);
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void TestShowInTree()
     {
       var employeeEntities = Employees.Value;
       //TestShowInTree(employeeEntities, EmployeeFieldIndex.EmployeeID.ToString(), EmployeeFieldIndex.ManagerID.ToString(), "EmployeeDisplayName");
-      TestShowInTree(employeeEntities, e => e.EmployeeID, e => e.ManagerID, e => e.EmployeeDisplayName);
+      TestShowInTree(employeeEntities, e => e.EmployeeID, e => e.ManagerID, e => e.EmployeeDisplayName,
+        form => AssertEmployeesInTree(GetDataTreeView(form)));
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod]
+    [TestCategory("Winforms"), TestMethod]
     public void CanChangeParentInTree()
     {
-      var employeeEntities = Employees.Value;
+      var employeeEntities = ToWireUpEntityCollection(); // Not the shared Employees, as this changes one of them
       const int danWilsonsID = 128;
       var danWilsonsManagerID = employeeEntities.Single(e => e.EmployeeID == danWilsonsID).ManagerID;
-      var employeeEntitiesWithWilsonManagerChanged = TestShowInTree(employeeEntities, EmployeeFieldIndex.EmployeeID.ToString(), EmployeeFieldIndex.ManagerID.ToString(), "EmployeeDisplayName");
-      Assert.AreNotEqual(danWilsonsManagerID, employeeEntitiesWithWilsonManagerChanged.Single(e => e.EmployeeID == danWilsonsID).ManagerID);
+      var employeeEntitiesWithWilsonManagerChanged = TestShowInTree(employeeEntities, EmployeeFieldIndex.EmployeeID.ToString(), EmployeeFieldIndex.ManagerID.ToString(), "EmployeeDisplayName",
+        form =>
+        {
+          var dataTreeView = GetDataTreeView(form);
+          DropNode(dataTreeView, dataTreeView.Nodes.Find(danWilsonsID.ToString(), true).Single(), dataTreeView.Nodes[0]);
+        });
+      var newManagerID = employeeEntitiesWithWilsonManagerChanged.Single(e => e.EmployeeID == danWilsonsID).ManagerID;
+      Assert.AreNotEqual(danWilsonsManagerID, newManagerID);
+      Assert.AreEqual(employeeEntities.Single(e => e.ManagerID == null).EmployeeID, newManagerID);
+    }
+
+    private static DataTreeView GetDataTreeView(Control form)
+    {
+      return (DataTreeView) form.Controls.Find("dataTreeView", true).Single();
+    }
+
+    /// <summary>
+    ///   Drops one node on another as the mouse would. A real drag needs the mouse, so this raises the DragDrop event instead.
+    /// </summary>
+    private static void DropNode(DataTreeView dataTreeView, TreeNode node, TreeNode newParentNode)
+    {
+      newParentNode.EnsureVisible();
+      var position = dataTreeView.PointToScreen(new Point(newParentNode.Bounds.X + 1, newParentNode.Bounds.Y + newParentNode.Bounds.Height/2));
+      var dragEventArgs = new DragEventArgs(new DataObject(node), 0, position.X, position.Y, DragDropEffects.Move, DragDropEffects.Move);
+      var onDragDrop = typeof (Control).GetMethod("OnDragDrop", BindingFlags.Instance | BindingFlags.NonPublic);
+      onDragDrop.Invoke(dataTreeView, new object[] {dragEventArgs});
     }
 
     public static IEnumerable<T> ShowHierarchyInTree<T>(IEnumerable<T> enumerable, string iDPropertyName, string parentIDPropertyName, string nameColumn, IDataEditorPersister dataEditorPersister = null)
@@ -168,18 +196,20 @@ namespace AW.Tests
       return enumerable;
     }
 
-    private static IEnumerable<T> TestShowInTree<T>(IEnumerable<T> enumerable, string iDPropertyName, string parentIDPropertyName, string nameColumn)
+    private static IEnumerable<T> TestShowInTree<T>(IEnumerable<T> enumerable, string iDPropertyName, string parentIDPropertyName, string nameColumn, Action<Form> whileShown = null)
     {
-      var actual = ShowHierarchyInTree(enumerable, iDPropertyName, parentIDPropertyName, nameColumn);
+      IEnumerable<T> actual = null;
+      ModalFormRunner.ShowAndClose(() => actual = ShowHierarchyInTree(enumerable, iDPropertyName, parentIDPropertyName, nameColumn), whileShown);
       Assert.AreEqual(enumerable, actual);
       CollectionAssert.AreEqual(enumerable.ToList(), actual.ToList());
       return actual;
     }
 
     private static IEnumerable<T> TestShowInTree<T, TId, TParentId, TName>(IEnumerable<T> enumerable, Expression<Func<T, TId>> iDPropertyExpression,
-      Expression<Func<T, TParentId>> parentIDPropertyExpression, Expression<Func<T, TName>> namePropertyExpression)
+      Expression<Func<T, TParentId>> parentIDPropertyExpression, Expression<Func<T, TName>> namePropertyExpression, Action<Form> whileShown = null)
     {
-      var actual = ShowHierarchyInTree(enumerable, iDPropertyExpression, parentIDPropertyExpression, namePropertyExpression);
+      IEnumerable<T> actual = null;
+      ModalFormRunner.ShowAndClose(() => actual = ShowHierarchyInTree(enumerable, iDPropertyExpression, parentIDPropertyExpression, namePropertyExpression), whileShown);
       Assert.AreEqual(enumerable, actual);
       CollectionAssert.AreEqual(enumerable.ToList(), actual.ToList());
       return actual;

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Windows.Forms;
 using AW.Helper;
 using AW.Winforms.Helpers;
@@ -15,6 +16,7 @@ namespace AW.Test.Helpers
 {
   public class GridDataEditorTestBase : NUnitFormMSTest
   {
+    private static readonly TimeSpan BindingTimeout = TimeSpan.FromSeconds(5);
     protected int ExpectedColumnCount;
     protected int ActualColumnCount;
     public const BindingFlags FieldBindingFlags = BindingFlags.Instance | BindingFlags.Public;
@@ -91,34 +93,35 @@ namespace AW.Test.Helpers
 
     protected void Handler(string name, IntPtr hWnd, Form form)
     {
-      //Assert.AreEqual(1, ((FrmDataEditor)form). .ColumnCount);
-      //var dataGridView = new DataGridViewTester("dataGridView", name);
-      //	if (_expectedColumnCount > 0)
-      {
-        var dataGridView = GetDataGridViewFromGridDataEditor(form);
-        ActualColumnCount = dataGridView.ColumnCount;
-        if (ExpectedColumnCount == ActualColumnCount)
-          form.Close();
-        else
-        {
-          Application.DoEvents();
-          ActualColumnCount = dataGridView.ColumnCount;
-          if (ExpectedColumnCount == ActualColumnCount)
-            form.Close();
-          else
-            Debugger.Break();
-        }
-      }
+      CloseWhen(form, columnCount => columnCount == ExpectedColumnCount);
     }
 
     /// <summary>
-    ///   Use this to leave the form showing
+    ///   Use this when the number of columns isn't known
     /// </summary>
     /// <param name="name">The name.</param>
     /// <param name="hWnd">The h WND.</param>
     /// <param name="form">The form.</param>
-    protected void NullHandler(string name, IntPtr hWnd, Form form)
+    protected void AnyColumnsHandler(string name, IntPtr hWnd, Form form)
     {
+      CloseWhen(form, columnCount => columnCount > 0);
+    }
+
+    /// <summary>
+    ///   Waits for the grid to finish binding and then closes the form. It always closes the form, even when the columns
+    ///   are wrong, as the test would hang otherwise. The test checks ActualColumnCount afterwards.
+    /// </summary>
+    private void CloseWhen(Form form, Func<int, bool> columnCountIsRight)
+    {
+      var dataGridView = GetDataGridViewFromGridDataEditor(form);
+      var stopwatch = Stopwatch.StartNew();
+      while (!columnCountIsRight(dataGridView.ColumnCount) && stopwatch.Elapsed < BindingTimeout)
+      {
+        Application.DoEvents();
+        Thread.Sleep(10);
+      }
+      ActualColumnCount = dataGridView.ColumnCount;
+      form.Close();
     }
 
     public static DataGridView GetDataGridViewFromGridDataEditor(Form form)

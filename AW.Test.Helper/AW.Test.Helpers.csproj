@@ -79,6 +79,7 @@
       <DependentUpon>DataGridViewTestForm.cs</DependentUpon>
     </Compile>
     <Compile Include="GridDataEditorTestBase.cs" />
+    <Compile Include="ModalFormRunner.cs" />
     <Compile Include="NUnitFormMSTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestData.cs" />
