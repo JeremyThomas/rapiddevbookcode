@@ -21,3 +21,5 @@ Members that differ:
 In the connection dialog, refer to runtime types by name. LINQPad uses that class before a model is loaded.
 
 In a query, LINQPad uses the `AW.Helper` DLLs beside the model, not the driver's. So the driver can't call a helper method that an older model's copy lacks.
+
+The model's folder must also have the LLBLGen runtime. The output folder of a .NET Standard class library doesn't, so choose the model in the output folder of an application or test project that uses it.

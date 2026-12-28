@@ -1,8 +1,11 @@
 ﻿using System;
+using System.CodeDom.Compiler;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using Microsoft.CSharp;
 using System.Reflection;
 using System.Xml.Linq;
 using AW.Data.FactoryClasses;
@@ -280,6 +283,111 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       var connectionDialog = new ConnectionDialog(mockedIConnectionInfo.Object, false);
       ModalFormRunner.ShowAndClose(() => connectionDialog.ChooseAdapterOrFactoryClass("AdapterAssembly"),
         form => Assert.AreEqual("Choose AdapterAssembly", form.Text));
+    }
+
+    [TestMethod]
+    public void GetModelTypesTest()
+    {
+      AssertModelTypes(Path.GetFullPath("Northwind.DAL.dll"), ConnectionDialog.LinqMetaDataTypeName, typeof (Northwind.DAL.Linq.LinqMetaData).FullName);
+      AssertModelTypes(Path.GetFullPath("AW.Data.dll"), ConnectionDialog.LinqMetaDataTypeName, typeof (LinqMetaData).FullName);
+    }
+
+    /// <summary>
+    ///   A model that targets .NET Standard can reference another version of a DLL than the one beside it, and relies
+    ///   on the application's binding redirects.
+    /// </summary>
+    [TestMethod]
+    public void GetModelTypesWithOtherVersionOfReferenceTest()
+    {
+      InModelFolder(folder =>
+      {
+        var compiler = new CSharpCodeProvider();
+        var dependencyPath = Path.Combine(folder, "Dependency.dll");
+        var modelPath = Path.Combine(folder, "Model.dll");
+        Compile(compiler, dependencyPath, DependencySource("1.0.0.0"));
+        Compile(compiler, modelPath, @"[Dependency.Marker] public class ElementCreator : Northwind.DAL.FactoryClasses.ElementCreator {}
+          public class UsesDependency : Dependency.Base {}", dependencyPath, Path.GetFullPath("Northwind.DAL.dll"), RuntimePath);
+        File.Delete(dependencyPath);
+        Compile(compiler, dependencyPath, DependencySource("2.0.0.0"));
+        File.Copy(RuntimePath, Path.Combine(folder, Path.GetFileName(RuntimePath)));
+        File.Copy("Northwind.DAL.dll", Path.Combine(folder, "Northwind.DAL.dll"));
+
+        AssertModelTypes(modelPath, "SD.LLBLGen.Pro.ORMSupportClasses.IElementCreatorCore", "ElementCreator");
+      });
+    }
+
+    /// <summary>
+    ///   Not with GetModelTypes, as that finds the runtime in the folder of the tests.
+    /// </summary>
+    [TestMethod]
+    public void DescribeLoadErrorsTest()
+    {
+      InModelFolder(folder =>
+      {
+        var modelPath = Path.Combine(folder, "Model.dll");
+        var errors = new[] {new FileNotFoundException("Original message")};
+        StringAssert.Contains(ConnectionDialog.DescribeLoadErrors(modelPath, errors), "The LLBLGen runtime, SD.LLBLGen.Pro.ORMSupportClasses.dll, is not in " + folder);
+
+        File.Copy(RuntimePath, Path.Combine(folder, Path.GetFileName(RuntimePath)));
+        Assert.AreEqual("Original message", ConnectionDialog.DescribeLoadErrors(modelPath, errors));
+      });
+    }
+
+    private static readonly string RuntimePath = Path.GetFullPath("SD.LLBLGen.Pro.ORMSupportClasses.dll");
+
+    private static string DependencySource(string version)
+    {
+      return "[assembly: System.Reflection.AssemblyVersion(\"" + version + "\")] namespace Dependency { public class Base {} public class MarkerAttribute : System.Attribute {} }";
+    }
+
+    /// <summary>
+    ///   Signed, as .NET Framework only checks the version of a strong-named DLL.
+    /// </summary>
+    private static void Compile(CodeDomProvider compiler, string path, string source, params string[] references)
+    {
+      var keyPath = path + ".snk";
+      File.WriteAllBytes(keyPath, StrongNameKey);
+      var parameters = new CompilerParameters(references.Concat(new[] {"System.dll", "System.Xml.dll", "System.Core.dll", "System.Data.dll", "System.Runtime.Serialization.dll"}).ToArray(), path)
+      {
+        CompilerOptions = "/keyfile:\"" + keyPath + "\""
+      };
+      var results = compiler.CompileAssemblyFromSource(parameters, source);
+      Assert.IsFalse(results.Errors.HasErrors, string.Join(Environment.NewLine, results.Errors.Cast<CompilerError>()));
+    }
+
+    private static readonly byte[] StrongNameKey = CreateStrongNameKey();
+
+    private static byte[] CreateStrongNameKey()
+    {
+      using (var provider = new RSACryptoServiceProvider(1024, new CspParameters {KeyNumber = (int) KeyNumber.Signature}) {PersistKeyInCsp = false})
+        return provider.ExportCspBlob(true);
+    }
+
+    private static void InModelFolder(Action<string> test)
+    {
+      var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+      Directory.CreateDirectory(folder);
+      try
+      {
+        test(folder);
+      }
+      finally
+      {
+        Directory.Delete(folder, true);
+      }
+    }
+
+    private static void AssertModelTypes(string modelPath, string runtimeTypeName, params string[] expectedTypes)
+    {
+      CollectionAssert.AreEqual(expectedTypes, GetModelTypes(modelPath, runtimeTypeName));
+    }
+
+    private static string[] GetModelTypes(string modelPath, string runtimeTypeName)
+    {
+      var mockedIConnectionInfo = MockedIConnectionInfo(true);
+      ConnectionDialog.SetDriverDataValue(mockedIConnectionInfo.Object, ConnectionDialog.ElementNameAdapterAssembly, "");
+      Mock.Get(mockedIConnectionInfo.Object.CustomTypeInfo).Setup(info => info.CustomAssemblyPath).Returns(modelPath);
+      return new ConnectionDialog(mockedIConnectionInfo.Object, false).GetModelTypes(runtimeTypeName);
     }
 
     [TestMethod]

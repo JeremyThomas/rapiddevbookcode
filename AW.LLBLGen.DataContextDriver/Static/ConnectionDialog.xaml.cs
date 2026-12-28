@@ -110,7 +110,8 @@ namespace AW.LLBLGen.DataContextDriver.Static
     private const string DataAccessAdapterTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.IDataAccessAdapter";
     private const string ElementCreatorCoreTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.IElementCreatorCore";
     private const string FunctionMappingStoreTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.FunctionMappingStore";
-    private const string LinqMetaDataTypeName = DomainIsolator.LlblgenProNameSpace + ".LinqSupportClasses.ILinqMetaData";
+    private const string SelfServicingEntityTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.EntityBase";
+    internal const string LinqMetaDataTypeName = DomainIsolator.LlblgenProNameSpace + ".LinqSupportClasses.ILinqMetaData";
 
     private static readonly string ORMProfilerPath;
 
@@ -563,21 +564,74 @@ namespace AW.LLBLGen.DataContextDriver.Static
         CxInfo.AppConfigPath = dialog.FileName;
     }
 
-    private static void CheckCustomTypeCanBeLoaded()
+    /// <summary>
+    ///   Gets the public types in the model that implement or derive from a type of the LLBLGen runtime.
+    /// </summary>
+    /// <remarks>
+    ///   Not with LINQPad's own GetCustomTypesInAssembly, as that needs the exact version of everything the model
+    ///   references. Models rely on binding redirects for some, such as those that target .NET Standard.
+    /// </remarks>
+    /// <exception cref="ApplicationException">The types of the model can't be loaded.</exception>
+    internal string[] GetModelTypes(string runtimeTypeName)
     {
-      var customType = (string) AppDomain.CurrentDomain.GetData("customType");
+      using (var domainIsolator = CreateDomainIsolator())
+      {
+        domainIsolator.Domain.SetData("CustomAssemblyPath", CxInfo.CustomTypeInfo.CustomAssemblyPath);
+        domainIsolator.Domain.SetData("runtimeTypeName", runtimeTypeName);
+        domainIsolator.Domain.DoCallBack(FindModelTypes);
+        var types = (string[]) domainIsolator.Domain.GetData("types");
+        var errorMessage = (string) domainIsolator.Domain.GetData("errorMessage");
+        if (types.Length == 0 && !String.IsNullOrEmpty(errorMessage))
+          throw new ApplicationException(errorMessage);
+        return types;
+      }
+    }
+
+    private static void FindModelTypes()
+    {
+      var modelPath = (string) AppDomain.CurrentDomain.GetData("CustomAssemblyPath");
+      var runtimeTypeName = (string) AppDomain.CurrentDomain.GetData("runtimeTypeName");
+      var loadedTypes = new Type[0];
+      var errors = new Exception[0];
       try
       {
-        var customAssembly = LoadAssembly((string) AppDomain.CurrentDomain.GetData("CustomAssemblyPath"));
-        customAssembly.GetType(customType, true);
+        loadedTypes = LoadAssembly(modelPath).GetTypes();
       }
-      catch (IOException e)
+      catch (ReflectionTypeLoadException e)
       {
-        // FileNotFoundException or FileLoadException, such as when the LLBLGen runtime isn't beside the model
-        AppDomain.CurrentDomain.SetData("errorMessage", String.Format("{0} was found, but it can't be loaded: {1}", customType, e.Message));
-        AppDomain.CurrentDomain.SetData("customType", "");
-        e.LogException();
+        // Go on with the types that did load, as the ones that didn't may not matter
+        loadedTypes = e.Types.Where(t => t != null).ToArray();
+        errors = e.LoaderExceptions;
       }
+      catch (Exception e)
+      {
+        errors = new[] {e};
+      }
+      AppDomain.CurrentDomain.SetData("types", loadedTypes
+        .Where(t => t.IsVisible && t.IsClass && !t.IsAbstract && (t.Implements(runtimeTypeName) || HasBaseType(t, runtimeTypeName)))
+        .Select(t => t.FullName).OrderBy(name => name).ToArray());
+      if (errors.Any())
+        AppDomain.CurrentDomain.SetData("errorMessage", DescribeLoadErrors(modelPath, errors));
+    }
+
+    private static bool HasBaseType(Type type, string baseTypeName)
+    {
+      for (var baseType = type.BaseType; baseType != null; baseType = baseType.BaseType)
+        if (baseType.FullName == baseTypeName)
+          return true;
+      return false;
+    }
+
+    internal static string DescribeLoadErrors(string modelPath, IEnumerable<Exception> errors)
+    {
+      const string runtimeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses";
+      var folder = Path.GetDirectoryName(modelPath);
+      if (!File.Exists(MetaDataHelper.GetAssemblyLocation(folder, runtimeName)))
+        return String.Format("The LLBLGen runtime, {0}.dll, is not in {1}.{2}{2}" +
+                             "The output folder of a class library often doesn't have the packages it uses. " +
+                             "Choose the model in the output folder of an application or test project that uses it instead.",
+          runtimeName, folder, Environment.NewLine);
+      return errors.Select(e => e.Message).Distinct().JoinAsString(Environment.NewLine);
     }
 
     private void BrowseAssembly(object sender, RoutedEventArgs e)
@@ -596,7 +650,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       if (dialog.ShowDialog() == true)
       {
         CxInfo.CustomTypeInfo.CustomAssemblyPath = dialog.FileName;
-        var customTypes = GetLinqMetaDataTypes();
+        var customTypes = GetLinqMetaDataTypes() ?? new string[0];
 
         switch (customTypes.Length)
         {
@@ -616,7 +670,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       if (String.IsNullOrEmpty(CxInfo.CustomTypeInfo.CustomTypeName))
         LLBLConnectionType = LLBLConnectionType.Unknown;
       else
-        LLBLConnectionType = IsSelfServicing(CxInfo)
+        LLBLConnectionType = IsAdapterModel()
           ? LLBLConnectionType == LLBLConnectionType.AdapterFactory
             ? LLBLConnectionType
             : LLBLConnectionType.Adapter
@@ -624,11 +678,9 @@ namespace AW.LLBLGen.DataContextDriver.Static
       OnPropertyChanged("ConnectionTypeVisibility");
     }
 
-    private static bool IsSelfServicing(IConnectionInfo connectionInfo)
+    private bool IsAdapterModel()
     {
-      var selfServicingEntities =
-        connectionInfo.CustomTypeInfo.GetCustomTypesInAssembly(DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.EntityBase");
-      return selfServicingEntities.IsNullOrEmpty();
+      return !GetModelTypes(SelfServicingEntityTypeName).Any();
     }
 
     private void ChooseType(object sender, RoutedEventArgs e)
@@ -646,7 +698,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       }
       var result = (string) Dialogs.PickFromList(TitleChooseCustomType, customTypes);
       if (result != null)
-        SetCustomTypeName(CxInfo.CustomTypeInfo.CustomTypeName);
+        SetCustomTypeName(result);
     }
 
     private string[] GetLinqMetaDataTypes()
@@ -662,11 +714,13 @@ namespace AW.LLBLGen.DataContextDriver.Static
         MessageBox.Show("File '" + CxInfo.CustomTypeInfo.CustomAssemblyPath + "' does not exist.");
         return null;
       }
-      var interfaceTypeName = LinqMetaDataTypeName;
       string[] customTypes;
       try
       {
-        customTypes = CxInfo.CustomTypeInfo.GetCustomTypesInAssembly(interfaceTypeName);
+        customTypes = GetModelTypes(LinqMetaDataTypeName);
+        if (customTypes.Length > 0)
+          return customTypes;
+        customTypes = GetModelTypes(ElementCreatorCoreTypeName);
       }
       catch (Exception ex)
       {
@@ -674,33 +728,10 @@ namespace AW.LLBLGen.DataContextDriver.Static
         return null;
       }
       if (customTypes.Length == 0)
-      {
-        interfaceTypeName = ElementCreatorCoreTypeName;
-        customTypes = CxInfo.CustomTypeInfo.GetCustomTypesInAssembly(interfaceTypeName);
-        if (customTypes.Length == 0)
-          MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData or IElementCreatorCore.",
-            "Wrong Assembly chosen");
-        else
-        {
-          MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData but there is an implementation of IElementCreatorCore.");
-        }
-      }
-      if (customTypes.Length == 1)
-      {
-        using (var domainIsolator = CreateDomainIsolator())
-        {
-          //domainIsolator.Domain.AssemblyResolve += CurrentDomainAssemblyResolve;
-          domainIsolator.Domain.SetData("customType", customTypes[0]);
-          domainIsolator.Domain.SetData("CustomAssemblyPath", CxInfo.CustomTypeInfo.CustomAssemblyPath);
-          domainIsolator.Domain.DoCallBack(CheckCustomTypeCanBeLoaded);
-          var errorMessage = (string) domainIsolator.Domain.GetData("errorMessage");
-          customTypes[0] = (string) domainIsolator.Domain.GetData("customType");
-          if (!String.IsNullOrEmpty(errorMessage))
-          {
-            MessageBox.Show(errorMessage);
-          }
-        }
-      }
+        MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData or IElementCreatorCore.",
+          "Wrong Assembly chosen");
+      else
+        MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData but there is an implementation of IElementCreatorCore.");
       return customTypes;
     }
 
