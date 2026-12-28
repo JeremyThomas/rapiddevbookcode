@@ -66,6 +66,26 @@ check("Wrapped join with target-per-entity", () =>
 	return first.Rowguid == new CustomerEntity(676).Rowguid ? "Rowguid of Customer" : first.Rowguid == first.SohRowguid ? "Rowguid of SalesOrderHeader" : "Unknown Rowguid";
 });
 
+// Store is a target-per-entity subtype of Customer, which LLBLGen fixed separately
+check("Wrapped join with subtype", () =>
+{
+	var joined = from s in Store
+		join soh in SalesOrderHeader on s.CustomerID equals soh.CustomerID
+		where s.CustomerID == 676
+		select new { s, soh };
+	var first = joined.Select(x => new { x.s.Rowguid, SohRowguid = x.soh.Rowguid }).ToList().First();
+	return first.Rowguid == new StoreEntity(676).Rowguid ? "Rowguid of Store" : first.Rowguid == first.SohRowguid ? "Rowguid of SalesOrderHeader" : "Unknown Rowguid";
+});
+
+check("Typed list with two joins to an entity", () =>
+{
+	var orders = GetSalesOrderTypedList().Where(s => s.BillToAddressID != s.ShipToAddressID).ToList();
+	var addressLines = Address.ToDictionary(a => a.AddressID, a => a.AddressLine1);
+	if (orders.Any(s => s.BillingAddressLine1 != addressLines[s.BillToAddressID]))
+		return "Wrong billing address";
+	return orders.Any(s => s.ShippingAddressLine1 != addressLines[s.ShipToAddressID]) ? "Wrong shipping address" : "Right addresses";
+});
+
 check("Left join with DefaultIfEmpty", () =>
 {
 	var differentAddresses = SalesOrderHeader.Where(s => s.BillToAddressID != s.ShipToAddressID);
