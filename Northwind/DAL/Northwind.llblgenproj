@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!--LLBLGen Pro v5.2 project file. Do not manually edit this file. Incorrect references could lead to an unloadable project file.-->
-<Project Version="5.2" TargetFrameworkName="LLBLGen Pro Runtime Framework">
+<!--LLBLGen Pro v5.3 project file. Do not manually edit this file. Incorrect references could lead to an unloadable project file.-->
+<Project Version="5.3" TargetFrameworkName="LLBLGen Pro Runtime Framework">
   <Properties>
     <Abbreviations />
     <Property Name="AdditionalTaskPerformerFolder" Value="" />
@@ -67,6 +67,7 @@
     <Property Name="SingularizeElementNames" Value="true" />
     <Property Name="StoredProcNameStripPattern" Value="{pr_, sp_}{}" />
     <Property Name="StoreTimeLastGeneratedIntoProject" Value="false" />
+    <Property Name="StoreTimeLastSyncIntoProject" Value="true" />
     <Property Name="SyncMappedElementNamesAfterRefresh_v5" Value="false" />
     <Property Name="SyncMappedElementNamesAfterRelationalModelDataSync_v5" Value="false" />
     <Property Name="SyncRelationalModelDataElementNameWithModelElementName_v5" Value="false" />
@@ -86,13 +87,7 @@
   <TypeShortcuts>
     <TypeShortcut Shortcut="Category" Type="Northwind.DAL.Category, Northwind.DAL, Version=5.2.0.0, Culture=neutral, PublicKeyToken=30e1e0e3428e39e5" />
   </TypeShortcuts>
-  <IgnoredWarnings>
-    <IgnoredWarning ID="DZ0007" />
-    <IgnoredWarning ID="DZ0009" />
-    <IgnoredWarning ID="DZ0011" />
-    <IgnoredWarning ID="DZ0040" />
-    <IgnoredWarning ID="LP0001" />
-  </IgnoredWarnings>
+  <IgnoredWarnings />
   <SavedSearchQueries>
     <SavedQuery ElementType="1" Language="C#" Name="SetDataServiceKeyAttribute"><![CDATA[foreach (EntityDefinition e in p.EntityModel.Vertices)
 {
@@ -172,13 +167,13 @@ return schemaOracle.Views;]]></SavedQuery>
         <DestinationRootFolder Value="." />
         <FrameworkName Value="LLBLGen Pro Runtime Framework" />
         <LanguageName Value="C#" />
-        <PlatformName Value=".NET 4.0" />
+        <PlatformName Value=".NET 4.5.2" />
         <PresetName Value="SD.Presets.Adapter.General" />
         <RootNamespace Value="Northwind.DAL" />
         <TemplateGroup Value="Adapter" />
         <TemplateBindings>
+          <Binding Name="SD.TemplateBindings.SharedTemplates.NET45x" />
           <Binding Name="SD.TemplateBindings.SharedTemplates.Deprecated" />
-          <Binding Name="SD.TemplateBindings.SharedTemplates.NET40" />
           <Binding Name="SD.TemplateBindings.SharedTemplates" />
           <Binding Name="SD.TemplateBindings.SqlServerSpecific" />
           <Binding Name="SD.TemplateBindings.OracleODPNetSpecific" />
@@ -981,7 +976,7 @@ return schemaOracle.Views;]]></SavedQuery>
   <TargetDatabases>
     <TargetDatabase Type="2D18D138-1DD2-467E-86CC-4838250611AE" SyncSource="2">
       <ConnectionElements>
-        <ConnectionElement Name="ServerName" Value="(localdb)\MSSQLLocalDB" />
+        <ConnectionElement Name="ServerName" Value="(local)\SQLEXPRESS" />
         <ConnectionElement Name="CatalogName" Value="master" />
         <ConnectionElement Name="UseWindowsAuthentication" Value="true" />
         <ConnectionElement Name="UserID" Value="" />
@@ -2674,6 +2669,29 @@ return schemaOracle.Views;]]></SavedQuery>
         </LastUsedPreferences>
       </CodeGenerationCyclePreferences>
       <Documents>
+        <Document Name="OrderDetail">
+          <RootEntity Entity=":OrderDetail" />
+          <Fields>
+            <Field Name="Discount">
+              <EntityField Name="Discount" />
+            </Field>
+            <Field Name="OrderId">
+              <EntityField Name="OrderId" />
+            </Field>
+            <Field Name="OrderOrderDate">
+              <EntityField Name="OrderDate" Entity=":Order" NavigatorPath="Order" />
+            </Field>
+            <Field Name="ProductId">
+              <EntityField Name="ProductId" />
+            </Field>
+            <Field Name="Quantity">
+              <EntityField Name="Quantity" />
+            </Field>
+            <Field Name="UnitPrice">
+              <EntityField Name="UnitPrice" />
+            </Field>
+          </Fields>
+        </Document>
         <Document Name="Product">
           <RootEntity Entity=":Product" />
           <Fields>
