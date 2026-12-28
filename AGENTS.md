@@ -1,0 +1,59 @@
+# RapidDevBookCode
+
+Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, old-style project files, packages.config, MSTest v1. Supported tools are Visual Studio 2026 and LINQPad 5.
+
+## Branches
+
+- There is one long-lived branch per LLBLGen Pro version, such as `LLBL_Pro_v5.2`. They differ only in what the LLBLGen version requires.
+- Make a fix on the oldest branch it applies to, then merge upwards one version at a time (5.0 into 5.1, 5.1 into 5.2, and so on). Never merge a newer branch into an older one.
+- When a merge conflicts on version numbers or generated code, keep the newer branch's side.
+- Keep this file and `.claude/skills` the same on every branch. Say which versions a fact applies to instead of writing it for one branch.
+
+## Projects
+
+| Folder | Contents |
+|---|---|
+| `AW.Data` | AdventureWorks model, SelfServicing. Mostly generated |
+| `Northwind/DAL` | Northwind model, Adapter. Mostly generated |
+| `AW.Helper`, `AW.Helper.LLBL` | General and LLBLGen helpers |
+| `AW.Winforms.Helpers`, `AW.Winforms.Helpers.LLBL` | Controls, grid editor, entity browser |
+| `AW.LLBLGen.DataContextDriver` | LINQPad 5 driver |
+| `AW.LLBLGen.Plugins` | LLBLGen designer plug-in |
+| `AW.DebugVisualizers` | Visual Studio debugger visualizers |
+| `AW.Win` | The book's application |
+
+Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.
+
+## Build
+
+In Git Bash, set `MSYS2_ARG_CONV_EXCL='*'` first. `MSBuild.exe` is the one from Visual Studio 2026.
+
+```
+MSBuild "AW with Everything.sln" -t:Restore -p:RestorePackagesConfig=true
+MSBuild "AW with Everything.sln" -m -p:PreBuildEvent= -p:PostBuildEvent= -p:DeployPlugin=false
+```
+
+- The empty build events and `DeployPlugin=false` stop the build from installing the driver, visualizers and plug-in on your machine.
+- The `AW.WebDbEditor` website doesn't build from the command line in a fresh clone: MSBuild doesn't restore its ReportViewer package or copy its `.refresh` DLLs.
+
+## Test
+
+Run the test DLLs in `bin\Debug` with `vstest.console.exe`:
+
+| Project | DLL | Needs |
+|---|---|---|
+| `AW.Test` | `AW.Tests.dll` | AdventureWorks |
+| `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
+| `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
+| `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | |
+
+- The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
+- 14 tests in `AW.Tests` are known to fail. Compare with the list in `.claude/skills/llblgen/testing.md` before you look into a failure.
+- Tests must not wait for a person. Show dialogs through `ModalFormRunner` in `AW.Test.Helper`.
+
+## Files
+
+- `/Ancillary` is ignored by Git, but files in it are tracked. Add a new one with `git add -f`.
+- `Lib/AdvancedDataGridView.dll` is a custom signed build. Don't replace it with the NuGet package.
+- Keep a file's line endings. Some project files have mixed ones, so use `sed -b` on Windows.
+- This repository is public: no passwords, private server names or code from an employer.
