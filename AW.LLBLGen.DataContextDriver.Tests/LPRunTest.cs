@@ -20,6 +20,13 @@ namespace AW.LLBLGen.DataContextDriver.Tests
   public class LPRunTest
   {
     private const int TimeoutMilliseconds = 60000;
+
+    /// <summary>
+    ///   LLBLGen 5.0 and 5.1 return "Rowguid of SalesOrderHeader", the wrong field, when a join is projected twice, one of
+    ///   the joined entities is a target-per-entity supertype and both have a field with the same name.
+    /// </summary>
+    private const string WrappedJoinResult = "Rowguid of Customer";
+
     private static readonly string OutputFolder = AppDomain.CurrentDomain.BaseDirectory;
 
     /// <summary>
@@ -73,6 +80,46 @@ namespace AW.LLBLGen.DataContextDriver.Tests
         "CompanyName,City",
         "Around the Horn,London",
         "B's Beverages,London");
+    }
+
+    [TestMethod, TestCategory("LINQPad")]
+    public void SelfServicingQueriesReturnExpectedResults()
+    {
+      AssertQueryOutput("AdventureWorksQueries.linq", "AdventureWorks",
+        "Check,Result",
+        "Filter on related entity,England",
+        "Prefetch related entity,5",
+        "Any on subtype with Contains,True",
+        "Join gives the same as navigator,True",
+        "Wrapped join with target-per-entity," + WrappedJoinResult,
+        "Left join with DefaultIfEmpty,True",
+        "Nested query on the same entity,5",
+        "Projection over many navigators,5",
+        "Include fields,True",
+        "QuerySpec,3",
+        "Nested Any,True",
+        "Classic SelfServicing fetch,True");
+    }
+
+    [TestMethod, TestCategory("LINQPad")]
+    public void AdapterQueriesReturnExpectedResults()
+    {
+      AssertQueryOutput("NorthwindQueries.linq", "Northwind",
+        "Check,Result",
+        "Count per entity,True",
+        "Nested aggregates,True",
+        "Group by part of a date,True",
+        "Intersect of the same entity,0",
+        "Intersect and Except,True",
+        "Distinct on primary keys,True",
+        "Prefetch many to many,True",
+        "Prefetch self join,True",
+        "Page of view models,10",
+        "Fetch excluded fields,True",
+        "Same entity in two predicates,True",
+        "Left join finds missing rows,True",
+        "Projection to ValueTuple,True",
+        "Conditional date arithmetic,True");
     }
 
     /// <summary>
