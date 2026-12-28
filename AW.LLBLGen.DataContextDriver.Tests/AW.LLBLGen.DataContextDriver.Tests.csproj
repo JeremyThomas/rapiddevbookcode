@@ -138,7 +138,13 @@
       <Link>AW.LINQPad.LLBLGen.DataContextDriver.snk</Link>
     </None>
     <None Include="app.config" />
+    <None Include="LPRun\AdventureWorksQueries.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="LPRun\AdventureWorksSelfServicing.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="LPRun\NorthwindQueries.linq">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="LPRun\NorthwindAdapter.linq">
