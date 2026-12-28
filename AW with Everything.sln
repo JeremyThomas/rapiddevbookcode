@@ -92,6 +92,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "packages", "packages", "{E0
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NorthWind", "NorthWind", "{EB83CFB5-9FB1-45BC-B391-DE9E215A02C9}"
 	ProjectSection(SolutionItems) = preProject
+		Northwind\README.md = Northwind\README.md
 		Northwind\Northwind form icon.ico = Northwind\Northwind form icon.ico
 		Northwind\Northwind Traders company logo.jpg = Northwind\Northwind Traders company logo.jpg
 	EndProjectSection

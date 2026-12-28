@@ -1135,6 +1135,7 @@
       <GeneratedBy>LLBLGen Pro</GeneratedBy>
     </Compile>
     <None Include="packages.config" />
+    <None Include="README.md" />
     <Compile Include="TypedListClasses\SalesOrderRow.cs">
       <GeneratedBy>LLBLGen Pro</GeneratedBy>
     </Compile>

@@ -152,6 +152,7 @@
     <None Include="MergeAndDeployDebug.Bat" />
     <None Include="MergeAndDeploy.Bat" />
     <None Include="packages.config" />
+    <None Include="README.md" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Adventure Works Cycle Icon.ico" />

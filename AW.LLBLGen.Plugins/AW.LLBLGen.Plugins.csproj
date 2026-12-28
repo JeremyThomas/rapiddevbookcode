@@ -145,6 +145,7 @@
     </None>
     <None Include="app.config" />
     <None Include="packages.config" />
+    <None Include="README.md" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AW.Helper\AW.Helper.csproj">

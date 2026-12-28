@@ -1,37 +1,61 @@
-Code for Rapid C# Windows Development eBook + LINQPad and Data Tools
+# RapidDevBookCode
 
-The worked example in [Joseph Chancellor](http://www.lulu.com/josephchancellor)’s book [Rapid C# Windows Development](http://www.lulu.com/product/paperback/rapid-c%23-windows-development-visual-studio-2005-sql-server-2005-and-llblgen-pro/408111) which uses [LLBLGen Pro](http://www.llblgen.com) to connect to the [Adventure Works sample database](http://msftdbprodsamples.codeplex.com/).  
-It also contains this [Enumerable Debugger Visualizer for Visual Studio](../../wiki/EnumerableDebugVisualizer), an [**LLBLGen Entity Browser**](../../wiki/LLBLGen%20Entity%20Browser) and some [LINQPad Extensions and Tools](../../wiki/LINQPad) and a few [Winform Controls](../../wiki/Controls).
+Example code for Joseph Chancellor's book *Rapid C# Windows Development* (2006), grown into a test bed for [LLBLGen Pro](https://www.llblgen.com), with a LINQPad driver, debugger visualizers and WinForms data controls.
 
-The [book](http://www.lulu.com/product/paperback/rapid-c%23-windows-development-visual-studio-2005-sql-server-2005-and-llblgen-pro/408111), published in February 2006 about 'Quickly Build Robust, Database-Driven Applications', along with the code is a great introduction into performing common tasks in Database-Driven Applications, however it was written with version 1.X of [LLBLGen Pro](http://www.llblgen.com) so I have updated it to work with the later versions (2.6, 3.x and 4.x). At the same time I wanted to use this code as a starting point for evaluating LINQ To LLBLGen so I have converted all of the queries to use LINQ (but kept the originals for comparison).  
+The book builds a database-driven WinForms application on the AdventureWorks sample database, using version 1 of LLBLGen Pro. The code here has been moved to later versions, and its queries rewritten in LINQ with the originals kept for comparison.
 
-**[Book source code details](../../wiki/BookSourceCode)**
+## What's here
 
-### Additional controls and tools contained in this project
+| | Code | User guide |
+|---|---|---|
+| **LINQPad driver**: use LLBLGen Pro entities in LINQPad 5 | `AW.LLBLGen.DataContextDriver` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LLBL4linqpad) |
+| **LINQPad visualizers**: show the controls below in LINQPad's output | `AW.LinqPadExtensions` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LINQPadCustomVisualizer) |
+| **Enumerable visualizer**: view a collection in a grid while debugging | [`AW.DebugVisualizers`](AW.DebugVisualizers/README.md) | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/EnumerableDebugVisualizer) |
+| **Object source visualizer**: view an object as C# code while debugging | `Tools/ObjectSourceVisualizer` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/ObjectAsSourceCodeDebuggerVisualizer) |
+| **WinForms controls**: data grid editor, hierarchy editor, entity explorer | [`AW.Winforms.Helpers`](AW.Winforms.Helpers/README.md) | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/Controls) |
+| **LLBLGen Entity Browser**: browse and edit a database through its entities | `Tools/LLBLGen.EntityBrowser` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/LLBLGen-Entity-Browser) |
+| **Designer plug-in**: reset navigator names | [`AW.LLBLGen.Plugins`](AW.LLBLGen.Plugins/README.md) | |
+| **The book's application** | `AW.Win` | [wiki](https://github.com/JeremyThomas/rapiddevbookcode/wiki/BookSourceCode) |
+| **AdventureWorks model**: SelfServicing | [`AW.Data`](AW.Data/README.md) | |
+| **Northwind model and samples**: Adapter | [`Northwind`](Northwind/README.md) | |
 
-*   [**Enumerable Debugger Visualizer for Visual Studio**](../../wiki/EnumerableDebugVisualizer) that displays any registered (currently 575 mainly BCL) IEnumerable object such as a lists, collections, dictionaries and Linq enumerables in a [GridDataEditor](../../wiki/GridDataEditor).
-*   [**LLBLGen Entity Browser**](../../wiki/LLBLGen%20Entity%20Browser) is an application that lets you browse, view and edit the data in a database via the mapped [LLBLGen Pro](http://www.llblgen.com/) entities.
-*   [**Object as Source Code Debugger Visualizer**](../../wiki/ObjectAsSourceCodeDebuggerVisualizer) is a Debugger Visualizer that displays C# source code the will generate the .Net object chosen in the debugger.
-*   [List IIS Apps](../../wiki/ListIISApps) is a web app which provides a clickable list of all the web applications on an IIS instance along with metadata such as connection strings and app settings (Think web-based read only IIS Manger).
-*   [LINQPad Extensions and Tools](../../wiki/LINQPad)
-    *   **[LLBLGen Pro Driver](../../wiki/LLBL4linqpad)** to show [LLBLGen Pro](http://www.llblgen.com) generated entities in the Schema Explorer.
-    *   [Custom Visualizers](../../wiki/LINQPadCustomVisualizer) that expose some of the [Winform Controls](../../wiki/Controls) below to be displayed in the [LINQPad](http://www.linqpad.net) output panel.
-*   [Winform Controls](../../wiki/Controls)
-    *   **[DataTreeView](https://github.com/JeremyThomas/rapiddevbookcode/blob/LLBL_Pro_v4.2/AW.Winforms.Helpers/Controls/DataTreeView.cs)**. An enhanced version of this [Databound TreeView control](http://www.codeproject.com/KB/tree/bindablehierarchicaltree.aspx) for displaying [Adjacency List](http://articles.sitepoint.com/article/hierarchical-data-database) (self referencing) data.
-    *   [HierarchyEditor](../../wiki/LINQPadHierarchyEditor), based on the DataTreeView, for displaying and editing [Adjacency List](http://articles.sitepoint.com/article/hierarchical-data-database) (self referencing) data. ([Available in LINQPad](../../wiki/LINQPadCustomVisualizer) )
-    *   [GridDataEditor](../../wiki/GridDataEditor). Essentially a paged [DataGridView](http://msdn.microsoft.com/en-us/library/system.windows.forms.datagridview.aspx), implemented as a [UserControl](http://msdn.microsoft.com/en-us/library/system.windows.forms.usercontrol.aspx) containing an [ADGV.AdvancedDataGridView](https://adgv.codeplex.com/) and two [BindingNavigator](http://msdn.microsoft.com/en-us/library/b9y7cz6d.aspx)’s, one for the data and one for the pages. ([Available in LINQPad](../../wiki/LINQPadCustomVisualizer) )
-    *   [Entity Browser](../../wiki/EntityDataBrowser) to browse and edit [LLBLGen Pro](http://www.llblgen.com) entities from a database. ([Available in LINQPad](../../wiki/LINQPadCustomVisualizer) )
-    *   [Object Inspector](../../wiki/ObjectInspector) for browsing the properties of an object and any objects it references. ([Available in LINQPad](../../wiki/LINQPadCustomVisualizer) )
-    *   **[QueryRunner](https://github.com/JeremyThomas/rapiddevbookcode/blob/LLBL_Pro_v4.2/AW.Winforms.Helpers/QueryRunner/QueryRunner.cs)**. A query runner user control (poor man's version of [LINQPad](http://www.linqpad.net)).
+The wiki was written for older versions, and some of its downloads and links were on CodePlex, which has closed.
 
-[Background](../../wiki/Notes)  
-[Acknowledgements, credits and attributions](../../wiki/Attributions)
+## Branches
 
-### Links
+There is one branch for each LLBLGen Pro version, such as `LLBL_Pro_v5.0`. Use the one that matches your version. A fix is made on the oldest branch it applies to and merged into the newer ones.
 
-[http://www.lulu.com/josephchancellor](http://www.lulu.com/josephchancellor)  
-[http://josephchancellor.wordpress.com](http://josephchancellor.wordpress.com)  
-[http://www.llblgen.com](http://www.llblgen.com)  
-[http://www.linqpad.net](http://www.linqpad.net)  
+The branches from 5.0 up are being brought up to date for Visual Studio 2026 and .NET Framework 4.8. Older branches still need the Visual Studio of their time.
 
-Thanks to [Joseph Chancellor](http://www.lulu.com/josephchancellor) for writing the book and making the code available for this project
+## Building
+
+You need:
+
+- Visual Studio 2026 with the .NET Framework 4.8 targeting pack
+- The LLBLGen Pro designer of the branch's version, but only for the `AW.LLBLGen.Plugins` project or to regenerate code
+
+Open `AW with Everything.sln` and build. In Visual Studio this also installs what it builds: the LINQPad driver and extensions into LINQPad's folders, and the plug-in into the designer if it is there. To build without installing anything, use the command line in [AGENTS.md](AGENTS.md#build).
+
+Smaller solutions cover one part each:
+
+| Solution | For |
+|---|---|
+| `AW.sln`, `AW-NoTests.sln` | The book's application, with and without tests |
+| `AW.LINQPad.sln` | LINQPad driver and visualizers |
+| `AW.DebugVisualizers.sln` | Enumerable visualizer |
+| `Northwind.sln` | Northwind model and samples, including the service and client projects that aren't in the main solution |
+
+## Databases and tests
+
+The tests use the AdventureWorks and Northwind sample databases on `(localdb)\MSSQLLocalDB`, and change data in them. Microsoft publishes scripts and backups for [AdventureWorks](https://github.com/Microsoft/sql-server-samples/releases/tag/adventureworks) and [Northwind](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/northwind-pubs). The AdventureWorks model was made from an older release, so a current one may not match it.
+
+[AGENTS.md](AGENTS.md#test) says how to run the tests, and [testing.md](.claude/skills/llblgen/testing.md) lists those that are known to fail.
+
+## Working on the code
+
+- [AGENTS.md](AGENTS.md) has the rules for branches, builds, tests and files. They are for people as well as coding agents.
+- [The LLBLGen guide](.claude/skills/llblgen/SKILL.md) covers regenerating code, moving to a new LLBLGen version and writing queries.
+
+## Credits
+
+Thanks to Joseph Chancellor for writing the book and making its code available to this project. The [book is listed here](https://www.e-booksdirectory.com/details.php?ebook=3314). Other code used is listed in [Attributions](https://github.com/JeremyThomas/rapiddevbookcode/wiki/Attributions). The license is in [license.md](license.md).
