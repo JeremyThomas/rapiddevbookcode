@@ -7,9 +7,9 @@ namespace AW.LLBLGen.DataContextDriver
     public const string Author = "Jeremy Thomas";
     public const string AssemblyCompany = Author;
     /// <summary>
-    /// 5.2
+    /// 5.3
     /// </summary>
-    public const string LLBLVersion = "5.2";
+    public const string LLBLVersion = "5.3";
 
     private const string CopyrightYear = "2018";
     public const string LLBLGenNameVersion = "LLBLGen Pro v" + LLBLVersion;
