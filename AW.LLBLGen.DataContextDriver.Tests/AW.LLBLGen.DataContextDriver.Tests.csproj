@@ -104,6 +104,7 @@
       <Link>ModalFormRunner.cs</Link>
     </Compile>
     <Compile Include="LLBLGenStaticDriverTest.cs" />
+    <Compile Include="LPRunTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -137,6 +138,12 @@
       <Link>AW.LINQPad.LLBLGen.DataContextDriver.snk</Link>
     </None>
     <None Include="app.config" />
+    <None Include="LPRun\AdventureWorksSelfServicing.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="LPRun\NorthwindAdapter.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config">
       <SubType>Designer</SubType>
     </None>
