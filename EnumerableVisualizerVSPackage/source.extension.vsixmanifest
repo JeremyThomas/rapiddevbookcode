@@ -8,9 +8,9 @@ Note, this extension is just an installer for the Debugger Visualizer which will
 During any solution load the Debugger Visualizer Assembly, AW.EnumerableVisualizer.2013.dll, will be copied to VisualStudioInstallPath\Common7\Packages\Debugger\Visualizers if it isn't there already.
 After checking that the Debugger Visualizer is installed keep this extension only if you wish to notified of updates.
 To remove the Debugger Visualizer simply remove AW.EnumerableVisualizer.2013.dll from VisualStudioInstallPath\Common7\Packages\Debugger\Visualizers</Description>
-    <MoreInfo>https://rapiddevbookcode.codeplex.com/wikipage?title=EnumerableDebugVisualizer</MoreInfo>
+    <MoreInfo>https://github.com/JeremyThomas/rapiddevbookcode/wiki/EnumerableDebugVisualizer</MoreInfo>
     <License>Microsoft Public License (Ms-PL).txt</License>
-    <ReleaseNotes>https://rapiddevbookcode.codeplex.com/wikipage?title=EnumerableDebugVisualizer</ReleaseNotes>
+    <ReleaseNotes>https://github.com/JeremyThomas/rapiddevbookcode/wiki/EnumerableDebugVisualizer</ReleaseNotes>
     <Icon>Adventure Works Cycle company logo.gif</Icon>
     <Tags>Debugger Visualizer</Tags>
   </Metadata>

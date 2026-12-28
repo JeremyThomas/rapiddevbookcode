@@ -6,8 +6,8 @@
     <title>$title$</title>
     <authors>$author$</authors>
     <owners>$author$</owners>
-    <licenseUrl>https://rapiddevbookcode.codeplex.com/license</licenseUrl>
-    <projectUrl>https://rapiddevbookcode.codeplex.com/wikipage?title=EntityDataBrowser</projectUrl>
+    <licenseUrl>https://github.com/JeremyThomas/rapiddevbookcode/blob/LLBL_Pro_v5.0/license.md</licenseUrl>
+    <projectUrl>https://github.com/JeremyThomas/rapiddevbookcode/wiki/EntityDataBrowser</projectUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <description>$description$</description>
     <releaseNotes>First Release as a Nuget Package.</releaseNotes>

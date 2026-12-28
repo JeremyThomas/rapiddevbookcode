@@ -29,7 +29,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>false</MapFileExtensions>
     <InstallUrl>http://rapiddevbookcode.codeplex.com/releases/clickonce/</InstallUrl>
-    <SupportUrl>https://rapiddevbookcode.codeplex.com/wikipage%3ftitle=LLBLGen%2520Entity%2520Explorer</SupportUrl>
+    <SupportUrl>https://github.com/JeremyThomas/rapiddevbookcode/wiki/LLBLGen-Entity-Explorer</SupportUrl>
     <ProductName>LLBLGen Entity Explorer</ProductName>
     <PublisherName>Jeremy Thomas</PublisherName>
     <WebPage>publish.htm</WebPage>

@@ -1080,7 +1080,7 @@
                     Content="Copy to plugins"
                     ToolTip="Copy support assemblies to LINQPad plugins folder" Click="ButtonCopyToPlugins_Click" />
             <TextBlock Margin="5,0,0,0">
-    <Hyperlink ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Self}}" NavigateUri="https://rapiddevbookcode.codeplex.com/wikipage?title=LLBL4linqpad" Click="Url_Click">Driver Home page</Hyperlink>
+    <Hyperlink ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Self}}" NavigateUri="https://github.com/JeremyThomas/rapiddevbookcode/wiki/LLBL4linqpad" Click="Url_Click">Driver Home page</Hyperlink>
             </TextBlock>
             <TextBlock Margin="5,0,0,0">
        <Hyperlink x:Name="DriverDirectory" NavigateUri="" ToolTip="{Binding NavigateUri, RelativeSource={RelativeSource Self}}" Click="Url_Click">Driver Directory</Hyperlink>
