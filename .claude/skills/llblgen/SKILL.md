@@ -13,6 +13,7 @@ description: Work with LLBLGen Pro in this repository. Use when regenerating ent
 | Move a branch to a new LLBLGen version | [upgrading.md](upgrading.md) |
 | Write a query, or explain a wrong result | [queries.md](queries.md) |
 | Run tests, or judge a failure | [testing.md](testing.md) |
+| Change the LINQPad driver, or a helper it calls | [linqpad-driver.md](linqpad-driver.md) |
 
 ## The two models
 

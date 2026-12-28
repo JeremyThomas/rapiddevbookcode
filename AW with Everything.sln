@@ -210,6 +210,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "llblgen skill", "llblgen sk
 		.claude\skills\llblgen\regenerating.md = .claude\skills\llblgen\regenerating.md
 		.claude\skills\llblgen\SKILL.md = .claude\skills\llblgen\SKILL.md
 		.claude\skills\llblgen\testing.md = .claude\skills\llblgen\testing.md
+		.claude\skills\llblgen\linqpad-driver.md = .claude\skills\llblgen\linqpad-driver.md
 		.claude\skills\llblgen\upgrading.md = .claude\skills\llblgen\upgrading.md
 	EndProjectSection
 EndProject

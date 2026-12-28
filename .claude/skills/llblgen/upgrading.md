@@ -9,7 +9,7 @@ Create the new branch from the version just before it. Keep each step in its own
    - `LLBLGenDesignerVersion`, for the plug-in
 2. **Our own version.** `Ancillary/GlobalAssemblyInfo.cs` follows the LLBLGen version. Also change:
    - the `AW.Data` and `Northwind.DAL` versions inside both `.llblgenproj` files. If you miss these, the enum mappings fail validation
-   - the driver: its assembly name ends in the version, such as `.53`. See `Constants.cs`, `header.xml` and `DevDeploy4.bat` in `AW.LLBLGen.DataContextDriver`
+   - not the LINQPad driver, as one build serves every version. See [linqpad-driver.md](linqpad-driver.md)
 3. **Generated code.** Follow [regenerating.md](regenerating.md).
 4. **Tests.** Follow [testing.md](testing.md), and compare with the previous branch.
 5. **What changed.** Read the changelog and the "breaking changes" page of the new version. Add what affects this code to [queries.md](queries.md) on the oldest branch, and merge it up.

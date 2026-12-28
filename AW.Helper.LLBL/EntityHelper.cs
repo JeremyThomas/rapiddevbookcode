@@ -169,7 +169,7 @@ namespace AW.Helper.LLBL
       {
         var elementCreatorCore = CreateElementCreator(typeOfEntity);
         if (elementCreatorCore != null)
-          return LinqUtils.CreateEntityInstanceFromEntityType(typeOfEntity, elementCreatorCore);
+          return elementCreatorCore.GetFactory(typeOfEntity).Create();
         throw;
       }
     }
@@ -1580,17 +1580,28 @@ namespace AW.Helper.LLBL
 
     public static IRelationPredicateBucket GetRelationInfo(IEntity2 entity, string fieldName, IEnumerable<string> primaryKeyColumnNames)
     {
-      var bucket = new RelationPredicateBucket();
-      bucket.Relations.AddRange(entity.GetRelationsForFieldOfType(fieldName));
+      var bucket = CreateRelationBucket(entity, fieldName);
       foreach (var entityField2 in primaryKeyColumnNames.Select(primaryKeyColumn => entity.Fields[primaryKeyColumn]))
         bucket.PredicateExpression.Add(new FieldCompareValuePredicate(entityField2, null, ComparisonOperator.Equal, entityField2.CurrentValue, entity.LLBLGenProEntityName + "__"));
       return bucket;
     }
 
-    public static IRelationPredicateBucket GetRelationInfo(IEntity2 entity, string fieldName)
+    /// <summary>
+    ///   Uses only members that are the same in LLBLGen 4.2 to 5.13, as the LINQPad driver runs with any of them:
+    ///   the parameter type of AddRange isn't, nor is the base class of RelationCollection.
+    /// </summary>
+    private static RelationPredicateBucket CreateRelationBucket(IEntityCore entity, string fieldName)
     {
       var bucket = new RelationPredicateBucket();
-      bucket.Relations.AddRange(entity.GetRelationsForFieldOfType(fieldName));
+      IRelationCollection relations = entity.GetRelationsForFieldOfType(fieldName);
+      foreach (IRelation relation in relations)
+        bucket.Relations.Add(relation);
+      return bucket;
+    }
+
+    public static IRelationPredicateBucket GetRelationInfo(IEntity2 entity, string fieldName)
+    {
+      var bucket = CreateRelationBucket(entity, fieldName);
       foreach (var entityField2 in entity.PrimaryKeyFields)
         bucket.PredicateExpression.Add(new FieldCompareValuePredicate(entityField2, null, ComparisonOperator.Equal, entityField2.CurrentValue, entity.LLBLGenProEntityName + "__"));
       return bucket;
@@ -1792,7 +1803,8 @@ namespace AW.Helper.LLBL
 
     public static bool FieldIsNavigator(IEntityCore entityCore, string fieldName)
     {
-      var relations = entityCore.GetRelationsForFieldOfType(fieldName);
+      // The interface, as RelationCollection has a different base class from LLBLGen 5.3
+      IRelationCollection relations = entityCore.GetRelationsForFieldOfType(fieldName);
       return relations.Count > 0;
     }
 
@@ -1816,7 +1828,24 @@ namespace AW.Helper.LLBL
     public static IFieldPersistenceInfo GetFieldPersistenceInfo(IDataAccessAdapter dataAccessAdapter, IEntityField2 field)
     {
       var fullListQueryMethod = dataAccessAdapter.GetType().GetMethod("GetFieldPersistenceInfo", BindingFlags.NonPublic | BindingFlags.Instance, null, new[] {typeof(IEntityField2)}, null);
-      return fullListQueryMethod?.Invoke(dataAccessAdapter, new[] {field}) as IFieldPersistenceInfo;
+      if (fullListQueryMethod != null)
+        return fullListQueryMethod.Invoke(dataAccessAdapter, new[] {field}) as IFieldPersistenceInfo;
+
+      // LLBLGen 5.8 removed that method. There is no public way to get the information, so this can break in a later version.
+      var queryCreationManager = GetPrivateFieldValue(dataAccessAdapter, "_queryCreationManager");
+      var persistenceInfoProvider = GetPrivateFieldValue(queryCreationManager, "_persistenceInfoProvider") as PersistenceInfoProviderBase;
+      return persistenceInfoProvider?.GetFieldPersistenceInfo(field.ContainingObjectName, field.Name);
+    }
+
+    private static object GetPrivateFieldValue(object instance, string fieldName)
+    {
+      for (var type = instance?.GetType(); type != null; type = type.BaseType)
+      {
+        var fieldInfo = type.GetField(fieldName, BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+        if (fieldInfo != null)
+          return fieldInfo.GetValue(instance);
+      }
+      return null;
     }
 
     public static IFieldPersistenceInfo GetFieldPersistenceInfoSafely(IDataAccessAdapter dataAccessAdapter, IEntityField2 field)

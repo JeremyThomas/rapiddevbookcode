@@ -189,7 +189,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       var adapter = GetDataAccessAdapter(cxInfo, elementCreator is IElementCreator2);
 
       var topLevelProps = (from type in EntityHelper.GetEntitiesTypes(customType.Assembly)
-        let entity = LinqUtils.CreateEntityInstanceFromEntityType(type, elementCreator)
+        let entity = EntityHelper.CreateEntity(type)
         let name = EntityHelper.GetNameFromEntity(entity)
         orderby name
         select CreateTableExplorerItem(entity, name, adapter)
@@ -457,7 +457,8 @@ namespace AW.LLBLGen.DataContextDriver.Static
 
     private static ExplorerIcon GetExplorerIcon(IEntityCore entity, string fieldName)
     {
-      var relationsForFieldOfType = entity.GetRelationsForFieldOfType(fieldName);
+      // The interface, as RelationCollection has a different base class from LLBLGen 5.3
+      IRelationCollection relationsForFieldOfType = entity.GetRelationsForFieldOfType(fieldName);
       if (relationsForFieldOfType.Count > 1)
         return ExplorerIcon.ManyToMany;
       var entityRelation = relationsForFieldOfType[0] as IEntityRelation;
