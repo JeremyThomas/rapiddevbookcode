@@ -16,8 +16,8 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test')]
-  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test'),
+  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test')]
+  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test'),
   [string]$Filter,
   [switch]$NoDatabase,
   [string]$Configuration = 'Debug',
@@ -28,7 +28,7 @@ $root = Split-Path $PSScriptRoot
 
 if ($NoDatabase) {
   # The others all need a database
-  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test' })
+  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.Web.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test' })
 }
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'

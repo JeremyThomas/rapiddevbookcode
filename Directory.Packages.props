@@ -38,6 +38,8 @@
     <PackageVersion Include="Microsoft.SqlServer.Types" Version="14.0.1016.290" />
     <PackageVersion Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="4.14.1008" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <!-- Not Microsoft.Playwright.MSTest.v4, as that needs a .runsettings file to use Edge -->
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageVersion Include="Moq" Version="4.21.0" />
     <!-- Not the MSTest package, which adds extensions for a test runner that isn't used, and their dependencies -->
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />

@@ -14,6 +14,10 @@ Skipped: `LoadConfigurationTest`, `SerializeSettingsToCSharpTest`, `VisualStudio
 
 When you fix one, remove it from this list on the same branch.
 
+## AW.Web.Tests
+
+Expect 11 passed. They only read from the databases.
+
 ## AW.DebugVisualizers.Tests
 
 Expect 46 passed.

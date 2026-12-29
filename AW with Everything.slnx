@@ -264,6 +264,14 @@
       <Build Solution="*|x86" Project="false" />
       <Build Solution="Debug No Web|Any CPU" Project="false" />
     </Project>
+    <Project Path="AW.Web.Tests/AW.Web.Tests.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
     <Project Path="AW.WebDbEditor/" Type="Website" DisplayName="AW.WebDbEditor">
       <BuildType Project="Debug" />
       <Properties Name="WebsiteProperties">
