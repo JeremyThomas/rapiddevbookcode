@@ -70,7 +70,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Licenses", "Licenses", "{F1
 		Documentation\DynamicQueryable-CSharpSamples MPL License.txt = Documentation\DynamicQueryable-CSharpSamples MPL License.txt
 		Documentation\Hawkeye MPL License.txt = Documentation\Hawkeye MPL License.txt
 		Documentation\llblgenlinqpad - New BSD License.txt = Documentation\llblgenlinqpad - New BSD License.txt
-		nunitforms\NUnitForm license.txt = nunitforms\NUnitForm license.txt
+		Documentation\NUnitForms BSD License.txt = Documentation\NUnitForms BSD License.txt
+		Documentation\ObjectListView MIT License.txt = Documentation\ObjectListView MIT License.txt
 		Documentation\PropertyGridEx CPOL License.html = Documentation\PropertyGridEx CPOL License.html
 		Documentation\TextBox TraceListener MIT License.txt = Documentation\TextBox TraceListener MIT License.txt
 	EndProjectSection

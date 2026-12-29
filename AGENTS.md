@@ -28,7 +28,8 @@ The projects in the solutions are SDK-style:
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
-- Three are old-style and in no solution, so nothing builds them: `AW.Business`, `EnumerableVisualizerVSPackage` (for Visual Studio 2013) and `nunitforms`.
+- `AW.Business` is old-style and in no solution, so nothing builds it.
+- `Lib/Test/NUnitForms.dll` is a modified build. Its source was in `nunitforms`, which is only in the Git history since December 2026.
 - `Business`, `Clients` and `DAL/Services.WCF.Host` in `Northwind` are only in `Northwind.sln`. Build that too after a change to what they use.
 
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.

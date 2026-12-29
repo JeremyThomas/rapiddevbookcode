@@ -19,6 +19,3 @@ indent_size = 4
 indent_style = space
 indent_size = 2
 
-# Third-party code
-[nunitforms/**.cs]
-indent_size = 4
