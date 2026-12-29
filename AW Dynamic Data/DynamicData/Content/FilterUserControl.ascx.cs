@@ -22,8 +22,9 @@ namespace AW_Dynamic_Data
 			{
 				PopulateListControl(DropDownList1);
 
-				// Set the initial value if there is one
-				if (!String.IsNullOrEmpty(InitialValue))
+				// Set the initial value if there is one and this list has it. Two filters can share a foreign key field, like Customer and
+				// Individual on CustomerID, and a store is only in the first.
+				if (!String.IsNullOrEmpty(InitialValue) && DropDownList1.Items.FindByValue(InitialValue) != null)
 					DropDownList1.SelectedValue = InitialValue;
 			}
 		}

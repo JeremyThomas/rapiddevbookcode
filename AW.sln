@@ -84,6 +84,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AW.Winforms.Helpers.LLBL", 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AW.Tests", "AW.Test\AW.Tests.csproj", "{80418BDD-8FF2-4F01-8782-AD22A496AF79}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SD.LLBLGen.Pro.DynamicDataSupportClasses", "DynamicDataSupportClasses\SD.LLBLGen.Pro.DynamicDataSupportClasses.csproj", "{64696470-5D05-4E00-95C4-C320F268E526}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AW.Win.Tests", "AW.Win.Tests\AW.Win.Tests.csproj", "{2E396D54-F6D4-410B-AF30-0F83CF9659D1}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AW.LinqToSQL", "AW.LinqToSQL\AW.LinqToSQL.csproj", "{3A769AFA-83F9-4CB0-8F69-60B8487055E0}"
@@ -235,6 +237,14 @@ Global
 		{80418BDD-8FF2-4F01-8782-AD22A496AF79}.Release - Test|Any CPU.Build.0 = Release|Any CPU
 		{80418BDD-8FF2-4F01-8782-AD22A496AF79}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{80418BDD-8FF2-4F01-8782-AD22A496AF79}.Release|Any CPU.Build.0 = Release|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Debug no unit tests|Any CPU.ActiveCfg = Debug|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Debug no unit tests|Any CPU.Build.0 = Debug|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Release - Test|Any CPU.ActiveCfg = Release|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Release - Test|Any CPU.Build.0 = Release|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64696470-5D05-4E00-95C4-C320F268E526}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2E396D54-F6D4-410B-AF30-0F83CF9659D1}.Debug no unit tests|Any CPU.ActiveCfg = Debug|Any CPU
 		{2E396D54-F6D4-410B-AF30-0F83CF9659D1}.Debug no unit tests|Any CPU.Build.0 = Debug|Any CPU
 		{2E396D54-F6D4-410B-AF30-0F83CF9659D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU

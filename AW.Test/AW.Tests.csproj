@@ -39,6 +39,8 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Runtime" />
     <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.DynamicData" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="DataConnectionDialog" />
@@ -59,6 +61,7 @@
     <ProjectReference Include="..\AW.Test.Helper\AW.Test.Helpers.csproj" />
     <ProjectReference Include="..\AW.Winforms.Helpers.LLBL\AW.Winforms.Helpers.LLBL.csproj" />
     <ProjectReference Include="..\AW.Winforms.Helpers\AW.Winforms.Helpers.csproj" />
+    <ProjectReference Include="..\DynamicDataSupportClasses\SD.LLBLGen.Pro.DynamicDataSupportClasses.csproj" />
     <ProjectReference Include="..\Northwind\DAL\Northwind.DAL.csproj" />
     <ProjectReference Include="..\Northwind\DAL\Services\Northwind.DAL.Services.csproj" />
     <ProjectReference Include="..\Northwind\DAL\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj" />
