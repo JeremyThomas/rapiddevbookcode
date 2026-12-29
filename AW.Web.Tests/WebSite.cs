@@ -29,10 +29,7 @@ namespace AW.Web.Tests
     public static readonly WebSite ListIISApps = new WebSite(@"WebSites\ListIISApps");
     public static readonly WebSite WebDbEditor = new WebSite("AW.WebDbEditor", "Main.ConnectionString");
 
-    public static readonly WebSite NorthwindMvc = new WebSite(@"Northwind\Clients\Web\GH.Northwind.Web", "ConnectionString.SQL Server (SqlClient)")
-    {
-      _solution = "Northwind.sln"
-    };
+    public static readonly WebSite NorthwindMvc = new WebSite(@"Northwind\Clients\Web\GH.Northwind.Web", "ConnectionString.SQL Server (SqlClient)");
 
     private static readonly string[] SkippedFolders = {"obj", ".vs"};
 
@@ -40,7 +37,6 @@ namespace AW.Web.Tests
     private readonly string _connectionStringName;
     private readonly Lazy<Uri> _address;
     private readonly StringBuilder _output = new StringBuilder();
-    private string _solution = "main solution";
     private Process _process;
 
     private WebSite(string folder, string connectionStringName = null)
@@ -137,7 +133,7 @@ namespace AW.Web.Tests
       var source = Path.Combine(FindRepository(), _folder);
       var bin = new DirectoryInfo(Path.Combine(source, "bin"));
       if (!bin.Exists || !bin.EnumerateFiles("AW.Helper.dll").Any())
-        throw new AssertInconclusiveException($"{_folder} hasn't been built. Build the {_solution} first.");
+        throw new InvalidOperationException($"{_folder} hasn't been built. Build the main solution first.");
 
       var target = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Sites", Path.GetFileName(_folder) + (_folder.StartsWith("Northwind") ? " Northwind" : null));
       var copied = new HashSet<string>(StringComparer.OrdinalIgnoreCase);

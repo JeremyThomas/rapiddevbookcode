@@ -92,6 +92,31 @@
     <File Path="Northwind/Northwind form icon.ico" />
     <File Path="Northwind/Northwind Traders company logo.jpg" />
     <File Path="Northwind/README.md" />
+    <Project Path="Northwind/Business/Northwind.Business.WCF.Host/Northwind.Business.WCF.Host.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Business/Northwind.Business/Northwind.Business.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Clients/Desktop/Northwind.Client.Winforms.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Clients/Web/GH.Northwind.Web/GH.Northwind.Web.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
     <Project Path="Northwind/DAL/Northwind.DAL.csproj">
       <BuildType Solution="Debug no unit tests|*" Project="Debug" />
       <BuildType Solution="Debug No Web|*" Project="Debug" />
@@ -105,6 +130,12 @@
       <Build Solution="*|x86" Project="false" />
     </Project>
     <Project Path="Northwind/DAL/Services/Northwind.DAL.Services.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/DAL/Services.WCF.Host/Northwind.DAL.Services.WCF.Host.csproj">
       <BuildType Solution="Debug no unit tests|*" Project="Debug" />
       <BuildType Solution="Debug No Web|*" Project="Debug" />
       <BuildType Solution="Release - Test|*" Project="Release" />

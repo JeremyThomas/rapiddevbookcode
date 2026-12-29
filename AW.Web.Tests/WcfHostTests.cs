@@ -122,7 +122,7 @@ namespace AW.Web.Tests
       var configuration = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory).Name;
       var source = Path.Combine(WebSite.FindRepository(), folder, "bin", configuration);
       if (!File.Exists(Path.Combine(source, name + ".exe")))
-        throw new AssertInconclusiveException($"{folder} hasn't been built. Build Northwind.sln first.");
+        throw new InvalidOperationException($"{folder} hasn't been built. Build the main solution first.");
 
       var target = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Hosts", name);
       if (Directory.Exists(target)) Directory.Delete(target, true);

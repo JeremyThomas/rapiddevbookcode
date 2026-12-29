@@ -44,7 +44,7 @@ Nothing loads by itself, so ask for related entities with a prefetch path. For t
 
 ## Building and running
 
-- The two `Business` projects, the two `Clients` and `DAL/Services.WCF.Host` are only in `Northwind.sln`. Building `AW with Everything.slnx` doesn't check them, but the build on GitHub does.
+- `Northwind.sln` has only these projects and what they use. They are all in `AW with Everything.slnx` too, which is the one that the build on GitHub checks.
 - `Clients/Web` runs by itself. `Clients/Desktop` needs `Business/Northwind.Business.WCF.Host` to be running, as `N-Tier` is `true` in its `App.config`.
 - Run the WCF hosts as administrator, or reserve their addresses with `netsh http add urlacl`. Otherwise they stop with an `AddressAccessDeniedException`.
 - The n-tier sample uses `(localdb)\MSSQLLocalDB`. The other `App.config` and `Web.config` files point to several different SQL Server instances, so change those connection strings to yours before you run them.

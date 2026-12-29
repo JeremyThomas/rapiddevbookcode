@@ -44,7 +44,7 @@ Smaller solutions cover one part each:
 | `AW.sln`, `AW-NoTests.sln` | The book's application, with and without tests |
 | `AW.LINQPad.sln` | LINQPad driver and visualizers |
 | `AW.DebugVisualizers.sln` | Enumerable visualizer |
-| `Northwind.sln` | Northwind model and samples, including the service and client projects that aren't in the main solution |
+| `Northwind.sln` | Only the Northwind model and samples, which are in the main solution too |
 
 ## Databases and tests
 

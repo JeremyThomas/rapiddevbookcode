@@ -18,15 +18,18 @@
     <PackageReference Include="MSTest.TestAdapter" />
     <PackageReference Include="MSTest.TestFramework" />
   </ItemGroup>
-  <!-- For calling the WCF services of Northwind. Their hosts are only in Northwind.sln -->
+  <!-- For calling the WCF services of Northwind -->
   <ItemGroup>
     <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />
     <ProjectReference Include="..\Northwind\DAL\Northwind.DAL.csproj" />
   </ItemGroup>
-  <!-- Only so that they are built first. The tests run them in IIS Express.
-       AW.WebDbEditor has no project file, and GH.Northwind.Web is only in Northwind.sln -->
+  <!-- Only so that they are built first. The tests run copies of them.
+       AW.WebDbEditor isn't here, as it has no project file -->
   <ItemGroup>
     <ProjectReference Include="..\AW Dynamic Data\AW Dynamic Data.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Northwind\Business\Northwind.Business.WCF.Host\Northwind.Business.WCF.Host.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Northwind\Clients\Web\GH.Northwind.Web\GH.Northwind.Web.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Northwind\DAL\Services.WCF.Host\Northwind.DAL.Services.WCF.Host.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\Northwind\Dynamic Data\Dynamic Data.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\WebSites\ListIISApps\ListIISApps.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>

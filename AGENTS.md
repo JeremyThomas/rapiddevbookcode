@@ -31,7 +31,6 @@ The projects in the solutions are SDK-style:
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
 - `AW.Business` is old-style and in no solution, so nothing builds it.
 - `Lib/Test/NUnitForms.dll` is a modified build. Its source was in `nunitforms`, which is only in the Git history since December 2026.
-- `Business`, `Clients` and `DAL/Services.WCF.Host` in `Northwind` are only in `Northwind.sln`. Build that too after a change to what they use.
 
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.
 
@@ -49,7 +48,7 @@ MSBuild "AW with Everything.slnx" -m -p:DeployPlugin=false
 - `Directory.Solution.targets` restores the packages of the `AW.WebDbEditor` website and copies its `.refresh` DLLs. Visual Studio does that itself and ignores the file.
 - `AW.LLBLGen.Plugins` needs the LLBLGen Pro designer of the branch's version. Without it the project builds an empty assembly and gives a warning, or only a message with `-p:DeployPlugin=false`.
 - The solutions build without warnings. The GitHub build treats warnings as errors.
-- `.github/workflows/build.yml` builds that solution and `Northwind.sln` on GitHub and runs the tests that need no database.
+- `.github/workflows/build.yml` builds that solution on GitHub and runs the tests that need no database.
 
 ## Test
 
@@ -75,7 +74,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 
 - The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
 - No test is known to fail on 5.0. `.claude/skills/llblgen/testing.md` has the expected results, and how the tests for LLBLGen bugs work.
-- `AW.Web.Tests` runs copies of the sites, in its `bin\Debug\Sites`, with the connection string changed to LocalDB. The tests of `GH.Northwind.Web` and the WCF hosts are skipped until `Northwind.sln` has been built.
+- `AW.Web.Tests` runs copies of the sites, in its `bin\Debug\Sites`, with the connection string changed to LocalDB. It runs copies of the Northwind WCF hosts too.
 - Put `[TestCategory("No database")]` on a test class or method that needs no database, so that the build on GitHub runs it. Tests fall back to any LocalDB instance they can find, so passing with a wrong connection string proves nothing.
 - Tests must not wait for a person. Show dialogs through `ModalFormRunner` in `AW.Test.Helper`.
 
