@@ -19,7 +19,7 @@ namespace AW.Web.Tests
   /// </summary>
   public sealed class WebSite
   {
-    private const string DatabaseServer = @"(localdb)\MSSQLLocalDB";
+    internal const string DatabaseServer = @"(localdb)\MSSQLLocalDB";
 
     // The first request compiles the code that the pages share
     private static readonly TimeSpan StartTimeout = TimeSpan.FromMinutes(3);

@@ -93,12 +93,9 @@ namespace Northwind.Business
 
     public void CreateOrder(OrderEntity orderEntity, OrderDetailEntity[] details)
     {
+      // Saved together, as the new OrderId doesn't come back when another host does the saving
+      orderEntity.OrderDetails.AddRange(details);
       PersistSvr.Insert(orderEntity, true);
-      foreach (var od in details)
-      {
-        od.OrderId = orderEntity.OrderId;
-        PersistSvr.Insert(od, true);
-      }
     }
 
     public void UpdateOrder(OrderEntity currentOrder, OrderDetailEntity[] details, bool commit)
