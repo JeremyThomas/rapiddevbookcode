@@ -317,6 +317,39 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     }
 
     /// <summary>
+    ///   A type that can't be loaded must not get in the way of the ones that can.
+    /// </summary>
+    [TestMethod]
+    public void ModelWithMissingDependencyTest()
+    {
+      InModelFolder(folder =>
+      {
+        var compiler = new CSharpCodeProvider();
+        var dependencyPath = Path.Combine(folder, "Dependency.dll");
+        var modelPath = Path.Combine(folder, "Model.dll");
+        Compile(compiler, dependencyPath, DependencySource("1.0.0.0"));
+        Compile(compiler, modelPath, @"public class ElementCreator : Northwind.DAL.FactoryClasses.ElementCreator {}
+          public class UsesDependency : Dependency.Base {}", dependencyPath, Path.GetFullPath("Northwind.DAL.dll"), RuntimePath);
+        File.Delete(dependencyPath);
+        File.Copy(RuntimePath, Path.Combine(folder, Path.GetFileName(RuntimePath)));
+        File.Copy("Northwind.DAL.dll", Path.Combine(folder, "Northwind.DAL.dll"));
+
+        var connectionDialog = CreateConnectionDialog(modelPath);
+        CollectionAssert.AreEqual(new[] {"ElementCreator"}, connectionDialog.GetQueryableTypes(out var areElementCreators, out var loadErrors));
+        Assert.IsTrue(areElementCreators);
+        StringAssert.Contains(loadErrors, "Dependency");
+        Assert.IsTrue(connectionDialog.IsAdapterModel());
+      });
+    }
+
+    [TestMethod]
+    public void IsAdapterModelTest()
+    {
+      Assert.IsTrue(CreateConnectionDialog(Path.GetFullPath("Northwind.DAL.dll")).IsAdapterModel());
+      Assert.IsFalse(CreateConnectionDialog(Path.GetFullPath("AW.Data.dll")).IsAdapterModel());
+    }
+
+    /// <summary>
     ///   As in the Schema Explorer, where the base folder of the AppDomain is the model's folder.
     /// </summary>
     [TestMethod]
@@ -412,15 +445,16 @@ namespace AW.LLBLGen.DataContextDriver.Tests
 
     private static void AssertModelTypes(string modelPath, string runtimeTypeName, params string[] expectedTypes)
     {
-      CollectionAssert.AreEqual(expectedTypes, GetModelTypes(modelPath, runtimeTypeName));
+      var types = CreateConnectionDialog(modelPath).GetModelTypes(runtimeTypeName, out var loadErrors);
+      CollectionAssert.AreEqual(expectedTypes, types, loadErrors);
     }
 
-    private static string[] GetModelTypes(string modelPath, string runtimeTypeName)
+    private static ConnectionDialog CreateConnectionDialog(string modelPath)
     {
       var mockedIConnectionInfo = MockedIConnectionInfo(true);
       ConnectionDialog.SetDriverDataValue(mockedIConnectionInfo.Object, ConnectionDialog.ElementNameAdapterAssembly, "");
       Mock.Get(mockedIConnectionInfo.Object.CustomTypeInfo).Setup(info => info.CustomAssemblyPath).Returns(modelPath);
-      return new ConnectionDialog(mockedIConnectionInfo.Object, false).GetModelTypes(runtimeTypeName);
+      return new ConnectionDialog(mockedIConnectionInfo.Object, false);
     }
 
     [TestMethod]

@@ -3,7 +3,8 @@
   Runs the MSTest projects one after another and compares the failures with the known ones.
 .DESCRIPTION
   Build first. The known failures are the list in .claude\skills\llblgen\testing.md.
-  Exits with 1 if a test fails that isn't in the list, or if a run gives no results.
+  Exits with 1 if a test fails that isn't in the list, or if a run gives no results or doesn't finish.
+  Otherwise exits with 0.
 .PARAMETER Project
   The projects to test. The default is all of them.
 .PARAMETER Filter
@@ -50,12 +51,21 @@ foreach ($name in $Project) {
   $arguments = @($dll, '/InIsolation', "/ResultsDirectory:$ResultsDirectory", "/Logger:trx;LogFileName=$name.trx")
   if ($Filter) { $arguments += "/TestCaseFilter:$Filter" }
   Push-Location (Split-Path $dll)
-  try { $output = & $vstest @arguments 2>&1 } finally { Pop-Location }
+  # vstest writes to stderr when a test fails, and Windows PowerShell would stop at that
+  $ErrorActionPreference = 'Continue'
+  try { $output = & $vstest @arguments 2>&1 } finally { Pop-Location; $ErrorActionPreference = 'Stop' }
 
-  $results = if (Test-Path $trx) { @(([xml](Get-Content $trx -Raw)).TestRun.Results.UnitTestResult | Where-Object { $_ }) } else { @() }
+  $run = if (Test-Path $trx) { ([xml](Get-Content $trx -Raw -Encoding UTF8)).TestRun }
+  $results = @($run.Results.UnitTestResult | Where-Object { $_ })
+  # Such as a crash of the test host. The file then only has the tests that ran before it
+  $runErrors = @($run.ResultSummary.RunInfos.RunInfo | Where-Object outcome -EQ 'Error')
+  foreach ($runError in $runErrors) {
+    $failed = $true
+    "${name}: the run didn't finish. $($runError.Text)"
+  }
   if (-not $results) {
     # Some projects have no test that matches a filter, but all of them have tests without one
-    if ($Filter -and -not $NoDatabase -and (Test-Path $trx)) { "${name}: no matching tests"; continue }
+    if ($Filter -and -not $NoDatabase -and $run -and -not $runErrors) { "${name}: no matching tests"; continue }
     $output
     "${name}: no results"
     $failed = $true
@@ -71,4 +81,5 @@ foreach ($name in $Project) {
   }
 }
 "Results: $ResultsDirectory"
-if ($failed) { exit 1 }
+# Always set, as the exit code would otherwise be that of vstest, which is 1 for the known failures too
+exit [int]$failed

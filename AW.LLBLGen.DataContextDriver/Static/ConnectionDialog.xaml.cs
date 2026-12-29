@@ -571,19 +571,20 @@ namespace AW.LLBLGen.DataContextDriver.Static
     ///   Not with LINQPad's own GetCustomTypesInAssembly, as that needs the exact version of everything the model
     ///   references. Models rely on binding redirects for some, such as those that target .NET Standard.
     /// </remarks>
-    /// <exception cref="ApplicationException">The types of the model can't be loaded.</exception>
-    internal string[] GetModelTypes(string runtimeTypeName)
+    /// <param name="runtimeTypeName">The full name of the LLBLGen type.</param>
+    /// <param name="loadErrors">
+    ///   Why some types of the model can't be loaded, or null. The caller decides if that matters, as the types it needs
+    ///   may have loaded.
+    /// </param>
+    internal string[] GetModelTypes(string runtimeTypeName, out string loadErrors)
     {
       using (var domainIsolator = CreateDomainIsolator())
       {
         domainIsolator.Domain.SetData("CustomAssemblyPath", CxInfo.CustomTypeInfo.CustomAssemblyPath);
         domainIsolator.Domain.SetData("runtimeTypeName", runtimeTypeName);
         domainIsolator.Domain.DoCallBack(FindModelTypes);
-        var types = (string[]) domainIsolator.Domain.GetData("types");
-        var errorMessage = (string) domainIsolator.Domain.GetData("errorMessage");
-        if (types.Length == 0 && !String.IsNullOrEmpty(errorMessage))
-          throw new ApplicationException(errorMessage);
-        return types;
+        loadErrors = (string) domainIsolator.Domain.GetData("errorMessage");
+        return (string[]) domainIsolator.Domain.GetData("types");
       }
     }
 
@@ -678,9 +679,22 @@ namespace AW.LLBLGen.DataContextDriver.Static
       OnPropertyChanged("ConnectionTypeVisibility");
     }
 
-    private bool IsAdapterModel()
+    /// <remarks>
+    ///   Load errors don't matter here, as this is only called for a model with a usable type.
+    /// </remarks>
+    internal bool IsAdapterModel()
     {
-      return !GetModelTypes(SelfServicingEntityTypeName).Any();
+      return !GetModelTypes(SelfServicingEntityTypeName, out _).Any();
+    }
+
+    /// <summary>
+    ///   Gets the implementations of ILinqMetaData, or those of IElementCreatorCore if there are none.
+    /// </summary>
+    internal string[] GetQueryableTypes(out bool areElementCreators, out string loadErrors)
+    {
+      var linqMetaDataTypes = GetModelTypes(LinqMetaDataTypeName, out loadErrors);
+      areElementCreators = linqMetaDataTypes.Length == 0;
+      return areElementCreators ? GetModelTypes(ElementCreatorCoreTypeName, out loadErrors) : linqMetaDataTypes;
     }
 
     private void ChooseType(object sender, RoutedEventArgs e)
@@ -715,12 +729,11 @@ namespace AW.LLBLGen.DataContextDriver.Static
         return null;
       }
       string[] customTypes;
+      bool areElementCreators;
+      string loadErrors;
       try
       {
-        customTypes = GetModelTypes(LinqMetaDataTypeName);
-        if (customTypes.Length > 0)
-          return customTypes;
-        customTypes = GetModelTypes(ElementCreatorCoreTypeName);
+        customTypes = GetQueryableTypes(out areElementCreators, out loadErrors);
       }
       catch (Exception ex)
       {
@@ -728,9 +741,16 @@ namespace AW.LLBLGen.DataContextDriver.Static
         return null;
       }
       if (customTypes.Length == 0)
+      {
+        if (!String.IsNullOrEmpty(loadErrors))
+        {
+          MessageBox.Show(loadErrors, "Error obtaining custom types");
+          return null;
+        }
         MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData or IElementCreatorCore.",
           "Wrong Assembly chosen");
-      else
+      }
+      else if (areElementCreators)
         MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData but there is an implementation of IElementCreatorCore.");
       return customTypes;
     }
