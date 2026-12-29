@@ -16,7 +16,7 @@ When you fix one, remove it from this list on the same branch.
 
 ## AW.Web.Tests
 
-Expect 11 passed. They only read from the databases.
+Expect 15 passed. They only read from the databases.
 
 ## AW.DebugVisualizers.Tests
 

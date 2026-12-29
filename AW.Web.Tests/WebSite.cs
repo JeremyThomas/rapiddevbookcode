@@ -192,7 +192,7 @@ namespace AW.Web.Tests
       value.Value = new SqlConnectionStringBuilder(value.Value) {DataSource = DatabaseServer}.ConnectionString;
     }
 
-    private static string FindRepository()
+    internal static string FindRepository()
     {
       var folder = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
       while (folder != null && !File.Exists(Path.Combine(folder.FullName, "Directory.Packages.props")))

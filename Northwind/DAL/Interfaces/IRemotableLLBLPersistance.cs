@@ -39,6 +39,8 @@ namespace Northwind.DAL.Interfaces
 
     IQueryable<OrderEntity> Order { [OperationContract] get; }
 
+    IQueryable<OrderDetailEntity> OrderDetail { [OperationContract] get; }
+
     IQueryable<ProductEntity> Product { [OperationContract] get; }
 
     IQueryable<SupplierEntity> Supplier { [OperationContract] get; }

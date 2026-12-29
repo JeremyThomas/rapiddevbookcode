@@ -52,7 +52,8 @@
     <PackageVersion Include="SD.Tools.BCLExtensions" Version="1.2.2" />
     <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NET45" Version="1.5.20150715" />
     <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NetFull" Version="2.0.8" />
-    <PackageVersion Include="Serialize.Linq" Version="4.4.1" />
+    <!-- Only ProLinq.Wcf uses this, and it calls a method that later versions don't have -->
+    <PackageVersion Include="Serialize.Linq" Version="1.1.4" />
     <!-- Version 4 needs more System.* DLLs, which the LINQPad driver would have to ship -->
     <PackageVersion Include="Serilog" Version="2.12.0" />
     <PackageVersion Include="Serilog.Sinks.Debug" Version="2.0.0" />
