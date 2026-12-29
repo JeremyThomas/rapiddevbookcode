@@ -1,5 +1,3 @@
-using System.Data;
-using AW.Data.HelperClasses;
 using AW.Data.Linq;
 using SD.LLBLGen.Pro.ORMSupportClasses;
 
@@ -11,7 +9,7 @@ namespace AW.Data
 
     public static LinqMetaData MetaData
     {
-      get { return _metaData ?? (_metaData = new LinqMetaData(new Transaction(IsolationLevel.ReadCommitted, "MetaSingletons"))); }
+      get { return _metaData ?? (_metaData = new LinqMetaData()); }
     }
 
     public static void AddContext()

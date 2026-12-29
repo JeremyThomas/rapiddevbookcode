@@ -273,7 +273,7 @@ namespace AW.Tests
 
       var actual = MetaDataHelper.GetPropertiesToSerialize(serializableClassType);
 
-      Assert.AreEqual(expected.Count*2, actual.Count(), "Expect GetPropertiesToSerialize to bring back the fields as well");
+      CollectionAssert.AreEquivalent(expected.Cast<PropertyDescriptor>().Select(p => p.Name).ToList(), actual.Select(p => p.Name).ToList(), "XmlElement has no public fields, and its indexer isn't a property to show");
     }
 
     [TestMethod]

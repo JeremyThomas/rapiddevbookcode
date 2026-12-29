@@ -4,19 +4,13 @@ The commands, databases and test DLLs are in `AGENTS.md`. AdventureWorks is case
 
 ## AW.Tests
 
-Expected on 5.0: 204 passed, 14 failed, 3 skipped. On 5.1 to 5.3: 201 passed, until `DynamicDataModelTest` is merged up. Compare the names, not only the numbers.
+Expected on 5.0: 217 passed, 8 failed, 3 skipped. On 5.1 to 5.3: 201 passed, 14 failed, until 5.0 is merged up. Compare the names, not only the numbers.
 
 Known failures:
 
 - `BiDirectionalManyToMany`
-- `CheckAWEntitiesCanBeFetchedTest`
 - `EmployeeAddressesEmployeeContactIndividualsTest`
-- `GeneralEntityCollectionDataScopeDeleteTargetPerEntityTest`
-- `GeneralEntityCollectionDataScopeDeleteTest`
-- `GeneralEntityCollectionDataScopeDeleteViaSaveTest`
-- `GeneralEntityCollectionDataScopeDeleteViaSaveWithTransactionTest`
 - `GetCustomerListLinqedTypedListTest`
-- `GetPropertiesToSerializeXmlElementTest`
 - `NestedQueryOnTotheSameEntityTwiceTest`
 - `NestedQueryUsingFirst`
 - `ResultPropertyCollectionTest` (needs LDAP)

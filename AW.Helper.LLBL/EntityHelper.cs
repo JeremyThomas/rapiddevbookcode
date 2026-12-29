@@ -847,11 +847,11 @@ namespace AW.Helper.LLBL
     {
       if (cascadeDeletes)
       {
-        if (transaction == null)
-          transaction = CreateTransaction(collectionToDelete);
         var unitOfWork = new UnitOfWork();
         DeleteEntities(collectionToDelete, unitOfWork);
-        return unitOfWork.Commit(transaction);
+        return transaction == null
+          ? CommitInNewTransaction(collectionToDelete, unitOfWork.Commit)
+          : unitOfWork.Commit(transaction);
       }
       if (transaction == null)
         return collectionToDelete.DeleteMulti();
@@ -867,6 +867,31 @@ namespace AW.Helper.LLBL
         MakeDirectDeletesPerformBeforeEntityDeletes(unitOfWork);
         foreach (var entityToDelete in collectionToDelete.OfType<IEntity>())
           MakeCascadeDeletesForAllChildren(unitOfWork, entityToDelete);
+      }
+    }
+
+    /// <summary>
+    ///   Does the work in a transaction of its own, which is rolled back if the work fails.
+    ///   A transaction that is passed to the other methods belongs to the caller, so they don't commit that one.
+    /// </summary>
+    /// <param name="entityCollection">Any collection of the model, it determines the database.</param>
+    /// <param name="work">The work.</param>
+    internal static T CommitInNewTransaction<T>(IEntityCollection entityCollection, Func<ITransaction, T> work)
+    {
+      var transaction = CreateTransaction(entityCollection);
+      using (transaction as IDisposable)
+      {
+        try
+        {
+          var result = work(transaction);
+          transaction.Commit();
+          return result;
+        }
+        catch
+        {
+          transaction.Rollback();
+          throw;
+        }
       }
     }
 
@@ -936,13 +961,22 @@ namespace AW.Helper.LLBL
     {
       var relationPredicateBucket = CreateRelationPredicateBucket(allFkEntityFieldCoreObjects, entity.PrimaryKeyFields);
       var relatedType = GetRelatedType(entity, relationPredicateBucket.Item1);
-      if (relatedType != null)
-      {
-        var entityFactoryCore = GetFactoryCore(relatedType);
-        var entityCore = entityFactoryCore.Create();
-        if (entityCore.LLBLGenProIsInHierarchyOfType != InheritanceHierarchyType.TargetPerEntity)
-          uow.AddDeleteMultiCall((IEntityCollection) entityFactoryCore.CreateEntityCollection(), relationPredicateBucket.Item2.PredicateExpression);
-      }
+      if (relatedType != null && SupportsDirectDelete(relatedType))
+        uow.AddDeleteMultiCall((IEntityCollection) GetFactoryCore(relatedType).CreateEntityCollection(), relationPredicateBucket.Item2.PredicateExpression);
+    }
+
+    /// <summary>
+    ///   Whether the related entities at the foreign key side can be deleted directly, see AddDeleteRelatedEntitiesDirectlyCall.
+    /// </summary>
+    internal static bool SupportsDirectDelete(IEntityCore entity, IEntityRelation entityRelation)
+    {
+      var relatedType = GetRelatedType(entity, entityRelation.GetAllFKEntityFieldCoreObjects().First().ActualContainingObjectName);
+      return relatedType == null || SupportsDirectDelete(relatedType);
+    }
+
+    private static bool SupportsDirectDelete(Type entityType)
+    {
+      return GetFactoryCore(entityType).Create().LLBLGenProIsInHierarchyOfType != InheritanceHierarchyType.TargetPerEntity;
     }
 
     private static Type GetRelatedType(object entity, string entityName)
@@ -1215,15 +1249,8 @@ namespace AW.Helper.LLBL
     {
       var relationPredicateBucket = CreateRelationPredicateBucket(allFkEntityFieldCoreObjects, entity.PrimaryKeyFields);
       var relatedType = GetRelatedType(entity, relationPredicateBucket.Item1);
-      if (relatedType == null)
+      if (relatedType == null || SupportsDirectDelete(relatedType))
         uow.AddDeleteEntitiesDirectlyCall(relationPredicateBucket.Item1, relationPredicateBucket.Item2);
-      else
-      {
-        var entityFactoryCore = GetFactoryCore(relatedType);
-        var entityCore = entityFactoryCore.Create();
-        if (entityCore.LLBLGenProIsInHierarchyOfType != InheritanceHierarchyType.TargetPerEntity)
-          uow.AddDeleteEntitiesDirectlyCall(relationPredicateBucket.Item1, relationPredicateBucket.Item2);
-      }
     }
 
     private static void MakeCascadeDeletesForSpecifiedChildren(UnitOfWork2 uow, IEntity2 entity, IEnumerable<string> entityTypesToDelete, bool deleteDirectly = true)

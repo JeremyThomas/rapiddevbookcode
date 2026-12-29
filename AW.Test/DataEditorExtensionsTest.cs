@@ -311,7 +311,7 @@ namespace AW.Tests
 
       var xmlDoc = new XmlDocument();
       xmlDoc.LoadXml(xml);
-      TestEditInDataGridView(xmlDoc.FirstChild.ChildNodes, 24, 1);
+      TestEditInDataGridView(xmlDoc.FirstChild.ChildNodes, 24);
     }
 
     [TestCategory("Winforms"), TestCategory("LDAP"), TestCategory("Slow"), TestMethod]
