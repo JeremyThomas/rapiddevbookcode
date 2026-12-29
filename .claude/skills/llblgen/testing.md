@@ -18,7 +18,7 @@ When you fix one, remove it from this list on the same branch.
 
 Expect 26 passed. `WcfHostTests` saves and deletes, in a temporary copy of Northwind. The others only read.
 
-The generated SQL has the catalog name of the model, so another database in the connection string isn't enough to use a copy. See `ConfigureDatabase` in `WcfHostTests`.
+The generated SQL has the catalog name of the model, so another database in the connection string isn't enough to use a copy. The `App.config` files of the WCF hosts have an empty `sqlServerCatalogNameOverwrites` entry for that.
 
 ## AW.DebugVisualizers.Tests
 

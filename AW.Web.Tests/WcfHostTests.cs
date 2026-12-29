@@ -345,13 +345,6 @@ RESTORE DATABASE {DatabaseCopy} FROM DISK = '{path}.bak' WITH MOVE @data TO '{pa
         var connectionString = new SqlConnectionStringBuilder((string) setting.Attribute("connectionString")) {DataSource = WebSite.DatabaseServer, InitialCatalog = DatabaseCopy};
         setting.SetAttributeValue("connectionString", connectionString.ConnectionString);
       }
-
-      // The generated SQL has the catalog name of the model. Without this it uses the real database, whatever the connection string says
-      const string overwrites = "sqlServerCatalogNameOverwrites";
-      var sections = config.Root.Element("configSections");
-      if (sections == null) config.Root.AddFirst(sections = new XElement("configSections"));
-      sections.Add(new XElement("section", new XAttribute("name", overwrites), new XAttribute("type", typeof(System.Configuration.NameValueFileSectionHandler).AssemblyQualifiedName)));
-      sections.AddAfterSelf(new XElement(overwrites, new XElement("add", new XAttribute("key", "Northwind"), new XAttribute("value", ""))));
     }
 
     private static void WaitUntilRunning(Process host, string name, string address)
