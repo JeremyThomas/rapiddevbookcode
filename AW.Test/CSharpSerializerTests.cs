@@ -50,12 +50,12 @@ namespace AW.Tests
       for (var index = 0; index < rootVariable.Count; index++)
       {
         var control = rootVariable[index];
-        control.Should().BeEquivalentTo(controls[index], options => options.ExcludingNestedObjects().ExcludingFields().Excluding(m => m.Handle).Excluding(m => m.SelectedMemberPath == "HandleInternal")
-          .Excluding(m => m.SelectedMemberPath == "InternalHandle").Excluding(m => m.SelectedMemberPath == "Properties").Excluding(m => m.SelectedMemberPath == "TopMostParent")
-          .Excluding(m => m.SelectedMemberPath == "WindowTarget").Excluding(m => m.SelectedMemberPath == "AccessibilityObject"));
+        control.Should().BeEquivalentTo(controls[index], options => options.ExcludingNestedObjects().ExcludingFields().Excluding(m => m.Handle).Excluding(m => m.Path == "HandleInternal")
+          .Excluding(m => m.Path == "InternalHandle").Excluding(m => m.Path == "Properties").Excluding(m => m.Path == "TopMostParent")
+          .Excluding(m => m.Path == "WindowTarget").Excluding(m => m.Path == "AccessibilityObject"));
       }
       //rootVariable.Should().BeEquivalentTo(controls, options => options.Excluding(m => m.Handle).ExcludingNestedObjects()
-      //.Excluding(m => m.SelectedMemberPath == "[0].HandleInternal").Excluding(m => m.SelectedMemberPath == "[0].InternalHandle").IgnoringCyclicReferences());
+      //.Excluding(m => m.Path == "[0].HandleInternal").Excluding(m => m.Path == "[0].InternalHandle").IgnoringCyclicReferences());
     }
 
     private static T TestSerializerToCSharp<T>(T obj, string globalExcludeProperties = "", params Restriction[] entityRestrictions)
@@ -154,9 +154,9 @@ namespace AW.Tests
     private static EquivalencyAssertionOptions<EntityBase2> LlblAssertionOptions(EquivalencyAssertionOptions<EntityBase2> options)
     {
       return options.IncludingAllRuntimeProperties().WithTracing().IgnoringCyclicReferences().ComparingByMembers<EntityBase2>().Excluding(o => o.Fields).Excluding(o => o.IsDirty).Excluding(o => o.IsNew)
-        .Excluding(ctx => ctx.SelectedMemberPath.EndsWith("Fields")).Excluding(ctx => ctx.SelectedMemberPath.EndsWith("IsDirty"))
-        .Excluding(ctx => ctx.SelectedMemberPath.EndsWith("IsNew")).Excluding(ctx => ctx.SelectedMemberPath.EndsWith("Internal"))
-        .Excluding(ctx => ctx.SelectedMemberPath.EndsWith("Picture")).Excluding(ctx => ctx.SelectedMemberPath.EndsWith("Photo"));
+        .Excluding(ctx => ctx.Path.EndsWith("Fields")).Excluding(ctx => ctx.Path.EndsWith("IsDirty"))
+        .Excluding(ctx => ctx.Path.EndsWith("IsNew")).Excluding(ctx => ctx.Path.EndsWith("Internal"))
+        .Excluding(ctx => ctx.Path.EndsWith("Picture")).Excluding(ctx => ctx.Path.EndsWith("Photo"));
     }
 
     private static Func<EquivalencyAssertionOptions<EntityBase2>, EquivalencyAssertionOptions<EntityBase2>> ExcludingLlblProperties(params string[] memberPaths)
@@ -164,7 +164,7 @@ namespace AW.Tests
       return options =>
       {
         var equivalencyAssertionOptions = LlblAssertionOptions(options);
-        return memberPaths.Aggregate(equivalencyAssertionOptions, (current, memberPath) => current.Excluding(ctx => ctx.SelectedMemberPath.EndsWith(memberPath)));
+        return memberPaths.Aggregate(equivalencyAssertionOptions, (current, memberPath) => current.Excluding(ctx => ctx.Path.EndsWith(memberPath)));
       };
     }
 
