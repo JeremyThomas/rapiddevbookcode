@@ -35,6 +35,9 @@
   <ItemGroup>
     <PackageReference Include="DataConnectionDialog" />
     <PackageReference Include="LINQPad" ExcludeAssets="all" GeneratePathProperty="true" />
+    <!-- For the path of the licence. The DLLs come with AW.Winforms.Helpers -->
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" ExcludeAssets="all" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.SqlServer.Types" GeneratePathProperty="true" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
   </ItemGroup>
   <ItemGroup>
@@ -49,7 +52,8 @@
   </Target>
   <!--
     Makes the file that LINQPad 5 can install the driver from. It has the same files as DevDeploy4.bat installs, for the same
-    reasons: nothing on the branches after LLBL_Pro_v5.0, and no LLBLGen runtime.
+    reasons: nothing on the branches after LLBL_Pro_v5.0, and no LLBLGen runtime. The licences are added, as this one is
+    given to others.
   -->
   <Target Name="PackDriver" DependsOnTargets="Build" Condition="$(LLBLGenVersion.StartsWith('5.0.'))">
     <PropertyGroup>
@@ -57,8 +61,17 @@
       <LpxFile>$(OutDir)$(AssemblyName).lpx</LpxFile>
     </PropertyGroup>
     <ItemGroup>
-      <LpxContent Include="$(OutDir)*.dll;$(OutDir)header.xml" Exclude="$(OutDir)SD.LLBLGen.Pro.ORMSupportClasses.dll" />
+      <LpxDll Include="$(OutDir)*.dll" Exclude="$(OutDir)SD.LLBLGen.Pro.ORMSupportClasses.dll" />
+      <LpxLicence Include="ThirdPartyNotices.txt;..\license.md" />
+      <LpxLicence Include="$(PkgMicrosoft_ReportingServices_ReportViewerControl_Winforms)\license\License_ReportViewer.rtf" />
+      <LpxLicence Include="$(PkgMicrosoft_ReportingServices_ReportViewerControl_Winforms)\license\ThirdPartyNotices_ReportViewer.txt" />
+      <LpxLicence Include="$(PkgMicrosoft_SqlServer_Types)\license\license_SysClrTypes.rtf" />
+      <LpxContent Include="@(LpxDll);@(LpxLicence);$(OutDir)header.xml" />
     </ItemGroup>
+    <PropertyGroup>
+      <ThirdPartyNotices>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\ThirdPartyNotices.txt'))</ThirdPartyNotices>
+    </PropertyGroup>
+    <Error Condition="!$(ThirdPartyNotices.Contains('%(LpxDll.Filename)%(LpxDll.Extension)'))" Text="%(LpxDll.Filename)%(LpxDll.Extension) is not in ThirdPartyNotices.txt. Add it with its licence." />
     <RemoveDir Directories="$(LpxFolder)" />
     <Copy SourceFiles="@(LpxContent)" DestinationFolder="$(LpxFolder)" />
     <ZipDirectory SourceDirectory="$(LpxFolder)" DestinationFile="$(LpxFile)" Overwrite="true" />

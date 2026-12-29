@@ -18,7 +18,9 @@ Build the project on the `LLBL_Pro_v5.0` branch with LINQPad closed. The build r
 
 ### Releasing
 
-Push a tag that starts with `driver-v`, such as `driver-v5.0.1`, on a commit of the `LLBL_Pro_v5.0` branch. GitHub builds the `.lpx` file and makes a draft release with it. Run the driver tests yourself before you publish it, because the ones that need LINQPad and the databases don't run on GitHub.
+Push a tag that starts with `driver-v`, such as `driver-v4.0.0`, on a commit of the `LLBL_Pro_v5.0` branch. GitHub builds the `.lpx` file and makes a draft release with it. Run the driver tests yourself before you publish it, because the ones that need LINQPad and the databases don't run on GitHub.
+
+The file includes `ThirdPartyNotices.txt`, with the licences of the DLLs and source code that the driver comes with. When you add a DLL to the driver, add it there too, or packing fails.
 
 Each build on GitHub also has the file, as the artifact `linqpad-driver`. To make it yourself, in `bin\Release`:
 
