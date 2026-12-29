@@ -471,7 +471,7 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       domainIsolator.GetInstance<MarshalByRefClass>().SetSQLTranslationWriterTest();
     }
 
-    [TestCategory("OrmProfiler"), TestMethod, Ignore]
+    [TestCategory("OrmProfiler"), TestMethod]
     public void GetFactoryAfterInterceptorCoreInitializeDomainIsolatorTest()
     {
       var appDomainSetup = new AppDomainSetup

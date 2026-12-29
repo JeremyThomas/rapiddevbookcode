@@ -34,7 +34,7 @@ namespace AW.Tests
       rootVariable.Should().BeEquivalentTo(order, options => options.IgnoringCyclicReferences());
     }
 
-    [TestMethod, Ignore]
+    [TestMethod, Ignore("The generated code can't use Settings, as the class is internal")]
     public void SerializeSettingsToCSharpTest()
     {
       var rootVariable = TestSerializerToCSharp(Settings.Default, "Context,Attributes,DefaultValue,PropertyType");

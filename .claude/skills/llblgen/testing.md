@@ -34,7 +34,7 @@ Expect 44 passed and 2 failed. Known failures, both need LDAP:
 
 ## LINQPad driver
 
-`LPRunTest` runs the `.linq` files in `LPRun` through LINQPad 5's `LPRun.exe`, so it tests the driver in the real host. Expect 22 passed and 1 skipped.
+`LPRunTest` runs the `.linq` files in `LPRun` through LINQPad 5's `LPRun.exe`, so it tests the driver in the real host. Expect 25 passed.
 
 - Each file compares its results with expected values. Some differ by LLBLGen version: see the constants in `LPRunTest.cs`. They conflict when you merge 5.1 into 5.2; keep the 5.2 values.
 - Don't put the model DLLs in the same folder as another `LINQPad.exe`. `LPRun` then exits with 0 without running the query.
