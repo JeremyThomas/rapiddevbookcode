@@ -22,11 +22,12 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
 
-The projects in `AW with Everything.sln` are SDK-style, except the web ones:
+The projects in `AW with Everything.sln` are SDK-style:
 
 - `Directory.Build.props` has the shared settings, `Directory.Packages.props` the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
-- The web applications use `PackageReference` in an old-style project file. The `AW.WebDbEditor` website still has a `packages.config`.
+- The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
+- `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
 - Some projects are old-style and in no solution, or in `Northwind.sln`, which doesn't build: `AW.Business`, `EnumerableVisualizerVSPackage`, `nunitforms`, and `Business`, `Clients` and `DAL/Services.WCF.Host` in `Northwind`.
 
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.

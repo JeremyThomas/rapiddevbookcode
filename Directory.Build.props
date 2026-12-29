@@ -1,5 +1,5 @@
 <Project>
-  <!-- Only for SDK-style projects. The web projects keep the old format, which the SDK does not replace. -->
+  <!-- Only for SDK-style projects. Some projects outside the main solution have the old format. -->
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <TargetFramework>net48</TargetFramework>
     <!-- Other tools and saved LINQPad connections use bin\Debug without a framework folder -->
@@ -11,5 +11,8 @@
     <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Ancillary\AdventureWorks.snk</AssemblyOriginatorKeyFile>
     <!-- ILMerge can't read portable symbols -->
     <DebugType>full</DebugType>
+    <!-- For the web applications. The default packages of MSBuild.SDK.SystemWeb replace the compiler and need changes in web.config -->
+    <ExcludeSDKDefaultPackages>true</ExcludeSDKDefaultPackages>
+    <SetRoslynToolPath>false</SetRoslynToolPath>
   </PropertyGroup>
 </Project>
