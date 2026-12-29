@@ -3,6 +3,8 @@ name: Build
 on:
   push:
     branches: ['LLBL_Pro_v*', 'modernise/**']
+    # Makes a draft release of the LINQPad driver
+    tags: ['driver-v*']
   pull_request:
   workflow_dispatch:
 
@@ -51,3 +53,34 @@ jobs:
           name: test-results
           path: ${{ runner.temp }}/tests
           if-no-files-found: ignore
+
+      # Makes nothing on the branches after LLBL_Pro_v5.0
+      - name: Pack the LINQPad driver
+        run: MSBuild.exe AW.LLBLGen.DataContextDriver\AW.LLBLGen.DataContextDriver.csproj -t:PackDriver -m -v:minimal -p:DeployPlugin=false -p:Configuration=Release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linqpad-driver
+          path: AW.LLBLGen.DataContextDriver/bin/Release/*.lpx
+          if-no-files-found: ignore
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/driver-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linqpad-driver
+
+      # A draft, as the tests that need LINQPad and the databases don't run here
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" *.lpx --draft --verify-tag \
+            --title "LINQPad 5 driver ${GITHUB_REF_NAME#driver-v}" \
+            --notes "For LINQPad 5, and models of LLBLGen Pro 4.2 to 5.13. In LINQPad, choose Add connection, View more drivers, Browse, and select the .lpx file."

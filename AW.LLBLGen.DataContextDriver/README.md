@@ -6,11 +6,25 @@ The project builds `AW.LLBLGen.LINQPadDriver.dll`. The folder and namespace stil
 
 ## Installing
 
+Download the `.lpx` file from the [releases](https://github.com/JeremyThomas/rapiddevbookcode/releases). In LINQPad 5, choose **Add connection**, **View more drivers**, **Browse**, and select the file.
+
+### From the source
+
 Build the project on the `LLBL_Pro_v5.0` branch with LINQPad closed. The build runs `DevDeploy4.bat`, which copies the driver to `%LOCALAPPDATA%\LINQPad\Drivers\DataContext\4.6`.
 
 - Builds of the later branches don't install it, because the driver has to be compiled with the oldest version.
 - If LINQPad is open, its files are locked. The build then gives warning AW0001.
 - To build without installing, see [AGENTS.md](../AGENTS.md#build).
+
+### Releasing
+
+Push a tag that starts with `driver-v`, such as `driver-v5.0.1`, on a commit of the `LLBL_Pro_v5.0` branch. GitHub builds the `.lpx` file and makes a draft release with it. Run the driver tests yourself before you publish it, because the ones that need LINQPad and the databases don't run on GitHub.
+
+Each build on GitHub also has the file, as the artifact `linqpad-driver`. To make it yourself, in `bin\Release`:
+
+```powershell
+MSBuild AW.LLBLGen.DataContextDriver.csproj -t:PackDriver -p:DeployPlugin=false -p:Configuration=Release
+```
 
 ## Adding a connection
 

@@ -47,4 +47,21 @@
   <Target Name="DeployToLINQPad" AfterTargets="Build" Condition="'$(DeployPlugin)' != 'false'">
     <Exec Command="Call DevDeploy4.bat" WorkingDirectory="$(OutDir)" />
   </Target>
+  <!--
+    Makes the file that LINQPad 5 can install the driver from. It has the same files as DevDeploy4.bat installs, for the same
+    reasons: nothing on the branches after LLBL_Pro_v5.0, and no LLBLGen runtime.
+  -->
+  <Target Name="PackDriver" DependsOnTargets="Build" Condition="$(LLBLGenVersion.StartsWith('5.0.'))">
+    <PropertyGroup>
+      <LpxFolder>$(IntermediateOutputPath)lpx</LpxFolder>
+      <LpxFile>$(OutDir)$(AssemblyName).lpx</LpxFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <LpxContent Include="$(OutDir)*.dll;$(OutDir)header.xml" Exclude="$(OutDir)SD.LLBLGen.Pro.ORMSupportClasses.dll" />
+    </ItemGroup>
+    <RemoveDir Directories="$(LpxFolder)" />
+    <Copy SourceFiles="@(LpxContent)" DestinationFolder="$(LpxFolder)" />
+    <ZipDirectory SourceDirectory="$(LpxFolder)" DestinationFile="$(LpxFile)" Overwrite="true" />
+    <Message Importance="high" Text="Packed $(LpxFile)" />
+  </Target>
 </Project>
