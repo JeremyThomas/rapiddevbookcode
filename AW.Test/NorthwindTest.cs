@@ -108,6 +108,7 @@ namespace AW.Tests
     /// <summary>
     ///   <see cref="http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=19256" />
     /// </summary>
+    [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
     [TestProperty("Bug", "Fixed"), TestMethod, Description("tests whether you Left Join from Customer to CustomerDemographic")]
     public void CustomerLeftJoinCustomerDemographic()
     {
@@ -136,6 +137,7 @@ namespace AW.Tests
     /// <summary>
     ///   <see cref="http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=19256" />
     /// </summary>
+    [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
     [TestProperty("Bug", "Fixed"), TestMethod, Description("tests whether you Left Join from Customer to CustomerDemographic")]
     public void CustomerLeftJoinCustomerDemographicViaMany()
     {
@@ -239,6 +241,7 @@ namespace AW.Tests
     /// <summary>
     ///   http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=19954
     /// </summary>
+    [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
     [TestProperty("Bug", "ByDesign"), TestCategory("Failing"), TestMethod,
      Description("After a prefetch of a ManyToMany relationship can I navigate to an entity at the end of that relationship then navigate back to the root entity")]
     public void BiDirectionalManyToMany()
