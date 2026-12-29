@@ -22,13 +22,14 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
 
-The projects in `AW with Everything.sln` are SDK-style:
+The projects in the solutions are SDK-style:
 
 - `Directory.Build.props` has the shared settings, `Directory.Packages.props` the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
-- Some projects are old-style and in no solution, or in `Northwind.sln`, which doesn't build: `AW.Business`, `EnumerableVisualizerVSPackage`, `nunitforms`, and `Business`, `Clients` and `DAL/Services.WCF.Host` in `Northwind`.
+- Three are old-style and in no solution, so nothing builds them: `AW.Business`, `EnumerableVisualizerVSPackage` (for Visual Studio 2013) and `nunitforms`.
+- `Business`, `Clients` and `DAL/Services.WCF.Host` in `Northwind` are only in `Northwind.sln`. Build that too after a change to what they use.
 
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.
 
@@ -45,7 +46,7 @@ MSBuild "AW with Everything.sln" -m -p:DeployPlugin=false
 - `RestorePackagesConfig` is for the `AW.WebDbEditor` website.
 - `Directory.Solution.targets` restores the packages of the `AW.WebDbEditor` website and copies its `.refresh` DLLs. Visual Studio does that itself and ignores the file.
 - `AW.LLBLGen.Plugins` needs the LLBLGen Pro designer of the branch's version. Without it the project builds an empty assembly and gives a warning.
-- `.github/workflows/build.yml` builds the solution on GitHub and runs the tests that need no database.
+- `.github/workflows/build.yml` builds that solution and `Northwind.sln` on GitHub and runs the tests that need no database.
 
 ## Test
 
@@ -66,6 +67,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
 | `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | |
+| `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
 
 - The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
 - 14 tests in `AW.Tests` are known to fail. Compare with the list in `.claude/skills/llblgen/testing.md` before you look into a failure.

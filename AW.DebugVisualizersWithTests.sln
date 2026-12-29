@@ -82,8 +82,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Northwind.DAL", "Northwind\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Northwind.DAL.SqlServer", "Northwind\DAL\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj", "{0AAD790B-15C7-4119-9987-3137A0BB20B9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnumerableVisualizerVSPackage", "EnumerableVisualizerVSPackage\EnumerableVisualizerVSPackage.csproj", "{5DDABF66-0501-474A-A84B-70FF6E672D51}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AW.Test.Helpers", "AW.Test.Helper\AW.Test.Helpers.csproj", "{0D78311F-EF3D-442D-BB6F-17225EC0892C}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ObjectAsSourceCodeVisualizer", "Tools\ObjectSourceVisualizer\ObjectAsSourceCodeVisualizer.csproj", "{131ADE94-66B8-4FE5-96ED-D01E61955327}"
@@ -154,10 +152,6 @@ Global
 		{0AAD790B-15C7-4119-9987-3137A0BB20B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0AAD790B-15C7-4119-9987-3137A0BB20B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0AAD790B-15C7-4119-9987-3137A0BB20B9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5DDABF66-0501-474A-A84B-70FF6E672D51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5DDABF66-0501-474A-A84B-70FF6E672D51}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5DDABF66-0501-474A-A84B-70FF6E672D51}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5DDABF66-0501-474A-A84B-70FF6E672D51}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0D78311F-EF3D-442D-BB6F-17225EC0892C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0D78311F-EF3D-442D-BB6F-17225EC0892C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0D78311F-EF3D-442D-BB6F-17225EC0892C}.Release|Any CPU.ActiveCfg = Release|Any CPU

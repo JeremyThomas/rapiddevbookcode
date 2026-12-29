@@ -38,6 +38,10 @@ jobs:
       - name: Build
         run: MSBuild.exe "AW with Everything.sln" -m -v:minimal -p:DeployPlugin=false
 
+      # Has the Northwind services and clients, which the main solution doesn't
+      - name: Build Northwind
+        run: MSBuild.exe Northwind.sln -restore -m -v:minimal
+
       - name: Tests without a database
         run: ./Ancillary/Invoke-Tests.ps1 -NoDatabase -ResultsDirectory "$env:RUNNER_TEMP\tests"
 

@@ -1,120 +1,29 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{5A32C657-AC4C-4425-8A36-324D2B062926}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Northwind.Business</RootNamespace>
-    <AssemblyName>Northwind.Business</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Fasterflect">
-      <HintPath>..\..\..\packages\fasterflect.2.1.3\lib\net40\Fasterflect.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.Edm, Version=5.6.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\packages\Microsoft.Data.Edm.5.6.3\lib\net40\Microsoft.Data.Edm.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.OData, Version=5.6.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\packages\Microsoft.Data.OData.5.6.3\lib\net40\Microsoft.Data.OData.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.Services.Client, Version=5.6.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\packages\Microsoft.Data.Services.Client.5.6.3\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
-    </Reference>
-    <Reference Include="ProLinq">
-      <HintPath>..\..\..\packages\ProLinq.1.0.4\lib\net45\ProLinq.dll</HintPath>
-    </Reference>
-    <Reference Include="ProLinq.Wcf">
-      <HintPath>..\..\..\packages\ProLinq.Wcf.1.0.6\lib\net45\ProLinq.Wcf.dll</HintPath>
-    </Reference>
-    <Reference Include="SD.LLBLGen.Pro.ORMSupportClasses">
-      <HintPath>..\..\..\packages\SD.LLBLGen.Pro.ORMSupportClasses.4.2.20150303\lib\net45\SD.LLBLGen.Pro.ORMSupportClasses.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Serialize.Linq, Version=1.2.2.0, Culture=neutral, PublicKeyToken=25bcc11ba213b377, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\packages\Serialize.Linq.1.2.3\lib\net45\Serialize.Linq.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
+    <!-- Not part of the build -->
+    <Compile Remove="RemoteAdapterClient.cs" />
+    <None Include="RemoteAdapterClient.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="System.Configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
-    <Reference Include="System.Spatial, Version=5.6.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\packages\System.Spatial.5.6.3\lib\net40\System.Spatial.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="NorthwindODataPersistenceClient.cs" />
-    <Compile Include="ProLinqPersistence.cs" />
-    <Compile Include="NorthwindService.cs" />
-    <Compile Include="NorthwindSvr.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Properties\AssemblyInfo.cs" />
+    <PackageReference Include="fasterflect" />
+    <PackageReference Include="Microsoft.Data.Services.Client" />
+    <PackageReference Include="ProLinq" />
+    <PackageReference Include="ProLinq.Wcf" />
+    <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
+    <PackageReference Include="Serialize.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\AW.Helper.LLBL\AW.Helper.LLBL.csproj">
-      <Project>{7919c746-73f3-4279-a53b-cc6c08f42318}</Project>
-      <Name>AW.Helper.LLBL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\AW.Helper\AW.Helper.csproj">
-      <Project>{ffc5b55e-9157-4ce6-81bd-e593e4c08422}</Project>
-      <Name>AW.Helper</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\DAL\Northwind.DAL.csproj">
-      <Project>{24fa312c-06e0-462d-97fa-709ac20d09ef}</Project>
-      <Name>Northwind.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\DAL\Services\Northwind.DAL.Services.csproj">
-      <Project>{d2cbe87c-3efc-40fa-ae82-1ed67c226ae5}</Project>
-      <Name>Northwind.DAL.Services</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\DAL\SQL Server %28SqlClient%29\Northwind.DAL.SqlServer.csproj">
-      <Project>{0aad790b-15c7-4119-9987-3137a0bb20b9}</Project>
-      <Name>Northwind.DAL.SqlServer</Name>
-    </ProjectReference>
+    <ProjectReference Include="..\..\..\AW.Helper.LLBL\AW.Helper.LLBL.csproj" />
+    <ProjectReference Include="..\..\..\AW.Helper\AW.Helper.csproj" />
+    <ProjectReference Include="..\..\DAL\Northwind.DAL.csproj" />
+    <ProjectReference Include="..\..\DAL\Services\Northwind.DAL.Services.csproj" />
+    <ProjectReference Include="..\..\DAL\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config" />
-    <None Include="packages.config" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

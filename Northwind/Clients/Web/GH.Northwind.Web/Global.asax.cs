@@ -46,7 +46,7 @@ namespace GH.Northwind.Web
       AreaRegistration.RegisterAllAreas();
       RegisterGlobalFilters(GlobalFilters.Filters);
       RegisterRoutes(RouteTable.Routes);
-      var usenTier = ConfigurationSettings.AppSettings["N-Tier"] == "true";
+      var usenTier = ConfigurationManager.AppSettings["N-Tier"] == "true";
       var serviceAndCleanup = WcfUtility.CreateService<INorthwindSvr>(usenTier, "Northwind.Business.dll", "Northwind.Business.NorthwindSvr");
       _serviceCleanup = serviceAndCleanup.Item2;
       NorthwindController.NorthwindSvr = serviceAndCleanup.Item1;

@@ -20,7 +20,7 @@ namespace Northwind.Client.Winforms
       Application.EnableVisualStyles();
       Application.SetCompatibleTextRenderingDefault(false);
 
-      var usenTier = ConfigurationSettings.AppSettings["N-Tier"] == "true";
+      var usenTier = ConfigurationManager.AppSettings["N-Tier"] == "true";
       var serviceAndCleanup = WcfUtility.CreateService<INorthwindService>(usenTier, "Northwind.Business.dll", "Northwind.Business.NorthwindService");
       var toRun = new MainForm(serviceAndCleanup.Item1);
       Application.Run(toRun);
