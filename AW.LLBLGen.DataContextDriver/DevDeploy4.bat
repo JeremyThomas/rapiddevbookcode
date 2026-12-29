@@ -18,6 +18,11 @@ rem  Don't install the LLBLGen runtime. LINQPad would load it in place of the mo
 if not exist "%TARGET%" mkdir "%TARGET%"
 if exist "%TARGET%\%RUNTIME%.dll" del "%TARGET%\%RUNTIME%.dll"
 set FAILED=
+rem  Remove what an earlier build installed and this one doesn't have. del doesn't report a file that is in use.
+for %%f in ("%TARGET%\*.dll" "%TARGET%\*.pdb") do if not exist "%%~nxf" (
+  del "%%f"
+  if exist "%%f" set FAILED=1
+)
 for %%f in (*.dll *.pdb) do if /i not "%%~nf"=="%RUNTIME%" copy /y "%%f" "%TARGET%" >nul || set FAILED=1
 if defined FAILED (
   rem  In this format Visual Studio shows it as a build warning
