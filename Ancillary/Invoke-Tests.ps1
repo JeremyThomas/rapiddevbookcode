@@ -2,7 +2,7 @@
 .SYNOPSIS
   Runs the test projects one after another and compares the failures with the known ones.
 .DESCRIPTION
-  Build first. The known failures are the list in .claude\skills\llblgen\testing.md.
+  Build first. The known failures, if any, are the list in .claude\skills\llblgen\testing.md.
   Exits with 1 if a test fails that isn't in the list, or if a run gives no results or doesn't finish.
   Otherwise exits with 0.
 .PARAMETER Project
@@ -36,7 +36,6 @@ $vstest = & $vswhere -latest -prerelease -version '[18.0,' -find 'Common7\IDE\Co
 if (-not $vstest) { throw 'Visual Studio 2026 with the test tools is not installed.' }
 
 $known = @(Select-String -Path (Join-Path $root '.claude\skills\llblgen\testing.md') -Pattern '^- `(\w+)`' | ForEach-Object { $_.Matches[0].Groups[1].Value })
-if (-not $known) { throw 'No known failures found in testing.md. Has its layout changed?' }
 
 $failed = $false
 foreach ($name in $Project) {

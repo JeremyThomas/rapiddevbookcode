@@ -50,7 +50,7 @@ Smaller solutions cover one part each:
 
 The tests use the AdventureWorks and Northwind sample databases on `(localdb)\MSSQLLocalDB`, and change data in them. Microsoft publishes scripts and backups for [AdventureWorks](https://github.com/Microsoft/sql-server-samples/releases/tag/adventureworks) and [Northwind](https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/northwind-pubs). The AdventureWorks model was made from an older release, so a current one may not match it.
 
-[AGENTS.md](AGENTS.md#test) says how to run the tests, and [testing.md](.claude/skills/llblgen/testing.md) lists those that are known to fail.
+[AGENTS.md](AGENTS.md#test) says how to run the tests, and [testing.md](.claude/skills/llblgen/testing.md) has the expected results.
 
 ## Working on the code
 

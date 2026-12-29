@@ -4,22 +4,11 @@ The commands, databases and test DLLs are in `AGENTS.md`. AdventureWorks is case
 
 ## AW.Tests
 
-Expected on 5.0: 217 passed, 8 failed, 3 skipped. On 5.1 to 5.3: 201 passed, 14 failed, until 5.0 is merged up. Compare the names, not only the numbers.
+Expected on 5.0: 226 passed, 3 skipped. On 5.1 to 5.3: 201 passed, 14 failed, until 5.0 is merged up. Compare the names, not only the numbers.
 
-Known failures:
+No failures are known on 5.0. When a branch has one that can't be fixed, add a line here that starts with `- ` and the test name in backticks. `Ancillary\Invoke-Tests.ps1` reads those lines.
 
-- `BiDirectionalManyToMany`
-- `EmployeeAddressesEmployeeContactIndividualsTest`
-- `GetCustomerListLinqedTypedListTest`
-- `NestedQueryOnTotheSameEntityTwiceTest`
-- `NestedQueryUsingFirst`
-- `ResultPropertyCollectionTest` (needs LDAP)
-- `TestCrossJoinWithInterfaceQuery`
-- `TestLetProjectionOrdering`
-
-`Ancillary\Invoke-Tests.ps1` reads this list, from the lines that start with a name in backticks.
-
-Tests for bugs in LLBLGen are in the category `LLBLGen bug`. Their `LLBLGen` property has the version the bug was found in, where it is known.
+Tests for bugs in LLBLGen are in the category `LLBLGen bug`. Their `LLBLGen` property has the version the bug was found in, where it is known. A query that still doesn't work is in `LLBLGenBug.AssertStillFails`, so the test passes with the bug and fails on the first version without it. Then check the query's result instead, and update [queries.md](queries.md).
 
 Skipped: `LoadConfigurationTest`, `SerializeSettingsToCSharpTest`, `VisualStudioDataConnectionDialogTest`.
 
@@ -27,10 +16,9 @@ When you fix one, remove it from this list on the same branch.
 
 ## AW.DebugVisualizers.Tests
 
-Expect 44 passed and 2 failed. Known failures, both need LDAP:
+Expect 46 passed.
 
-- `ResultPropertyCollectionTest`
-- `SearchResultCollectionTest`
+The tests in the category `LDAP`, here and in `AW.Tests`, use the public server ldap.forumsys.com. They are skipped when it can't be reached.
 
 ## LINQPad driver
 

@@ -11,6 +11,7 @@ using AW.Helper.LLBL;
 using AW.Test.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SD.LLBLGen.Pro.LinqSupportClasses;
+using SD.LLBLGen.Pro.ORMSupportClasses;
 
 namespace AW.Tests
 {
@@ -85,13 +86,23 @@ namespace AW.Tests
     }
 
     [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "2.6")]
-    [TestProperty("Bug", "UnFixed"), TestMethod, TestCategory("Failing"),
+    [TestProperty("Bug", "UnFixed"), TestMethod,
      Description(
        "Fails with: SD.LLBLGen.Pro.ORMSupportClasses.ORMQueryConstructionException: A nested query relies on a correlation filter which refers to the field 'EmployeeID', however this field wasn't found in the projection of the entity..	"
        )]
     public void EmployeeAddressesEmployeeContactIndividualsTest()
     {
-      Bugs.EmployeeAddressesEmployeeContactIndividuals();
+      const string message = "the field 'EmployeeID', however this field wasn't found in the projection";
+      LLBLGenBug.AssertStillFails<ORMQueryConstructionException>(message, () =>
+        (from employeeAddress in MetaSingletons.MetaData.EmployeeAddress
+          select employeeAddress.Employee.Contact.Individuals).ToList());
+      LLBLGenBug.AssertStillFails<ORMQueryConstructionException>(message, () =>
+        (from address in MetaSingletons.MetaData.Address
+          from employeeAddress in address.EmployeeAddresses
+          select employeeAddress.Employee.Contact.Individuals).ToList());
+
+      // One hop less works
+      Assert.AreNotEqual(0, (from employee in MetaSingletons.MetaData.Employee select employee.Contact.Individuals).ToList().Count);
     }
 
     [TestMethod, Description("")]
@@ -109,7 +120,7 @@ namespace AW.Tests
     }
 
     [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "2.6")]
-    [TestProperty("Bug", "UnFixed"), TestCategory("Failing"), TestMethod, Description("The multi-part identifier LPLA_2.ContactID could not be bound.")]
+    [TestProperty("Bug", "Fixed"), TestMethod, Description("The multi-part identifier LPLA_2.ContactID could not be bound.")]
     public void EmployeeIndividualOuterJoinTest()
     {
       var queryableWithInnerJoin = from e in MetaSingletons.MetaData.Employee
@@ -132,7 +143,7 @@ namespace AW.Tests
 
     /// http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=18176
     [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
-    [TestProperty("Bug", "UnFixed"), TestCategory("Failing"), TestMethod, Description("SQL exception on last line")]
+    [TestProperty("Bug", "UnFixed"), TestMethod, Description("SQL exception when two nested queries go to the same entity")]
     public void NestedQueryOnTotheSameEntityTwiceTest()
     {
       var q = (from soh in MetaSingletons.MetaData.SalesOrderHeader
@@ -184,8 +195,7 @@ namespace AW.Tests
           MetaSingletons.MetaData.Product.First(p => p.ProductID == sod.ProductID).ProductModel.CatalogDescription,
           MetaSingletons.MetaData.Product.First(p => p.ProductID == sod.ProductID).ProductModel.Name
         });
-      qfail.Where(x => x.SalesOrderID < 43690).ToList();
-      //SD.LLBLGen.Pro.ORMSupportClasses.ORMQueryExecutionException: An exception was caught during the execution of a retrieval query: The multi-part identifier "LPLA_6.CatalogDescription" could not be bound.
+      LLBLGenBug.AssertStillFails<ORMQueryExecutionException>("could not be bound", () => qfail.Where(x => x.SalesOrderID < 43690).ToList());
     }
 
     [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
@@ -207,7 +217,7 @@ namespace AW.Tests
     }
 
     [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
-    [TestProperty("Bug", "UnFixed"), TestCategory("Failing"), TestMethod,
+    [TestProperty("Bug", "UnFixed"), TestMethod,
      Description("The multi-part identifier LPLA_4.ContactID could not be bound when doing a nested query with a predicate involving an entity hop")]
     public void NestedQueryUsingFirst()
     {
@@ -222,7 +232,19 @@ namespace AW.Tests
           MetaSingletons.MetaData.Contact.First(c => c.ContactID == employeeAddress.Employee.ContactID).LastName //getting similar field using a nested query
         };
 
-      k.ToList(); //The multi-part identifier "LPLA_4.ContactID" could not be bound.
+      LLBLGenBug.AssertStillFails<ORMQueryExecutionException>("could not be bound", () => k.ToList());
+
+      // Works with a join instead of the hop
+      var withJoin = from employeeAddress in MetaSingletons.MetaData.EmployeeAddress
+        join employee in MetaSingletons.MetaData.Employee on employeeAddress.EmployeeID equals employee.EmployeeID
+        select new
+        {
+          employee.Contact.LastName,
+          NestedLastName = MetaSingletons.MetaData.Contact.First(c => c.ContactID == employee.ContactID).LastName
+        };
+      var rows = withJoin.ToList();
+      Assert.AreNotEqual(0, rows.Count);
+      Assert.IsTrue(rows.All(row => row.LastName == row.NestedLastName));
     }
 
     [TestMethod]
@@ -312,18 +334,27 @@ namespace AW.Tests
       //Assert.IsFalse(MetaSingletons.MetaData.Customer.FilterBySalesOrderIDs(ids).Any(x => x.SalesTerritory.CountryRegionCode == "US"));
     }
 
-    [TestMethod, TestProperty("Bug", "UnFixed"), TestCategory("Failing"), Description("LINQ -  let followed by a projection followed by an ordering")]
+    [TestMethod, Description("LINQ -  let followed by a projection followed by an ordering")]
     public void TestLetProjectionOrdering()
     {
       var transactionHistoryEntities = MetaSingletons.MetaData.TransactionHistory.FilterByProductIDWithLet(1);
       var queryable = TransactionHistoryDto.TransactionHistoryDtoFactoryPropertyProjection(transactionHistoryEntities);
-      queryable.OrderBy(th => th.ModifiedDate).ToList(); //Works
+      queryable.OrderBy(th => th.ModifiedDate).ToList();
+    }
 
-      queryable = TransactionHistoryDto.TransactionHistoryDtoFactoryPropertiesViaConstructor(transactionHistoryEntities);
-      queryable.OrderBy(th => th.ModifiedDate).ToList(); //Doesn't
+    [TestCategory("LLBLGen bug"), TestProperty("Bug", "UnFixed"), TestMethod, Description("LINQ - ordering by a property that the projection sets with a constructor")]
+    public void OrderByAfterConstructorProjectionTest()
+    {
+      const string message = "Invalid column name 'ModifiedDate'";
+      var transactionHistoryEntities = MetaSingletons.MetaData.TransactionHistory.Where(th => th.ProductID == 1);
 
-      queryable = TransactionHistoryDto.TransactionHistoryDtoFactoryEntityInstance(transactionHistoryEntities);
-      queryable.OrderBy(th => th.ModifiedDate).ToList(); //Doesn't
+      // The column is called modifiedDate, after the parameter. That only works in a database that isn't case-sensitive
+      LLBLGenBug.AssertStillFails<ORMQueryExecutionException>(message, () =>
+        TransactionHistoryDto.TransactionHistoryDtoFactoryPropertiesViaConstructor(transactionHistoryEntities).OrderBy(th => th.ModifiedDate).ToList());
+
+      // LLBLGen can't know which field of the entity the property comes from
+      LLBLGenBug.AssertStillFails<ORMQueryExecutionException>(message, () =>
+        TransactionHistoryDto.TransactionHistoryDtoFactoryEntityInstance(transactionHistoryEntities).OrderBy(th => th.ModifiedDate).ToList());
     }
 
     [TestMethod, TestProperty("Bug", "Fixed"), TestCategory("Slow"), Description("Discriminator filter missing when Entity Instance in projection")]

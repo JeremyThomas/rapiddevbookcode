@@ -241,8 +241,8 @@ namespace AW.Tests
     /// <summary>
     ///   http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=19954
     /// </summary>
-    [TestCategory("LLBLGen bug"), TestProperty("LLBLGen", "3.0")]
-    [TestProperty("Bug", "ByDesign"), TestCategory("Failing"), TestMethod,
+    [TestProperty("LLBLGen", "3.0")]
+    [TestProperty("Bug", "ByDesign"), TestMethod,
      Description("After a prefetch of a ManyToMany relationship can I navigate to an entity at the end of that relationship then navigate back to the root entity")]
     public void BiDirectionalManyToMany()
     {
@@ -250,7 +250,8 @@ namespace AW.Tests
       var customer = metaData.Customer.PrefetchEmployeesViaOrders().First();
       Assert.AreNotEqual(0, customer.EmployeesViaOrders.Count);
 
-      Assert.AreEqual(1, customer.EmployeesViaOrders.First().CustomersViaOrders.Count); //Fails
+      // By design: only the direction in the prefetch path is filled. See BiDirectionalManyToManyInCode for a way to do both
+      Assert.AreEqual(0, customer.EmployeesViaOrders.First().CustomersViaOrders.Count);
     }
 
     [TestMethod, Description("After a prefetch of a  1:n intermediate m:1 relationship can I navigate to an entity at the end of that relationship then navigate back to the root entity")]
@@ -562,14 +563,14 @@ namespace AW.Tests
     /// <summary>
     ///   https://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=23273
     /// </summary>
-    [TestMethod, TestCategory("Failing"), TestProperty("Bug", "UnFixed"), Description("LINQ - Invalid SQL with Linq on interface query join")]
+    [TestCategory("LLBLGen bug"), TestMethod, TestProperty("Bug", "UnFixed"), Description("LINQ - Invalid SQL with Linq on interface query join")]
     public void TestCrossJoinWithInterfaceQuery()
     {
       var northwindLinqMetaData = GetNorthwindLinqMetaData();
       // Assert.AreEqual(0, northwindLinqMetaData.Product.FilterByUnitsInStock(2).FilterByOrderQuery(northwindLinqMetaData.Order.Where(o => o.ShipCountry == "France")).Count());
       //Assert.AreEqual(53, northwindLinqMetaData.Order.FilterByIProductFullGenericQuery(northwindLinqMetaData.Product.FilterByUnitsInStock(10)).Count());
       Assert.AreEqual(29, northwindLinqMetaData.Supplier.FilterByIProductGenericJoinQuery(northwindLinqMetaData.Product).ToEntityCollection2().Count());
-      Assert.AreEqual(29, northwindLinqMetaData.Supplier.FilterByIProductJoinQuery(northwindLinqMetaData.Product).ToList().Count());
+      LLBLGenBug.AssertStillFails<ORMQueryExecutionException>("could not be bound", () => northwindLinqMetaData.Supplier.FilterByIProductJoinQuery(northwindLinqMetaData.Product).ToList());
       //Assert.AreEqual(53, northwindLinqMetaData.Order.FilterByIProductFullQuery(northwindLinqMetaData.Product).ToEntityCollection2().Count());
     }
 
