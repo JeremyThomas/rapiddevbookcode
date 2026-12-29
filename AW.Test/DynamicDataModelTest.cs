@@ -12,7 +12,7 @@ namespace AW.Tests
   /// <summary>
   ///   Registers the AdventureWorks model as the AW Dynamic Data site does at start-up. Doesn't need the database.
   /// </summary>
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class DynamicDataModelTest
   {
     private static MetaModel _model;

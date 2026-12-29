@@ -33,6 +33,15 @@
     <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />
     <ProjectReference Include="..\ObjectListView\ObjectListView.csproj" />
   </ItemGroup>
+  <!-- Without the LLBLGen Pro designer, as on a build server, build an empty assembly so that the rest of the solution builds -->
+  <ItemGroup Condition="!Exists('$(LLBLGenDesignerFolder)')">
+    <Compile Remove="**" />
+    <EmbeddedResource Remove="**" />
+    <Reference Remove="SD.LLBLGen.Pro.ApplicationCore;SD.LLBLGen.Pro.Core;SD.LLBLGen.Pro.DBDriverCore" />
+  </ItemGroup>
+  <Target Name="WarnNoDesigner" BeforeTargets="CoreCompile" Condition="!Exists('$(LLBLGenDesignerFolder)')">
+    <Warning Text="The plug-in is empty, as the LLBLGen Pro designer isn't in $(LLBLGenDesignerFolder)." />
+  </Target>
   <Target Name="DeployPlugin" AfterTargets="Build" Condition="'$(DeployPlugin)' != 'false' And Exists('$(LLBLGenDesignerFolder)\Plugins')">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(LLBLGenDesignerFolder)\Plugins" Retries="0" ContinueOnError="true" />
   </Target>

@@ -23,9 +23,20 @@ Known failures:
 - `TestCrossJoinWithInterfaceQuery`
 - `TestLetProjectionOrdering`
 
+`Ancillary\Invoke-Tests.ps1` reads this list, from the lines that start with a name in backticks.
+
+Tests for bugs in LLBLGen are in the category `LLBLGen bug`. Their `LLBLGen` property has the version the bug was found in, where it is known.
+
 Skipped: `LoadConfigurationTest`, `SerializeSettingsToCSharpTest`, `VisualStudioDataConnectionDialogTest`.
 
 When you fix one, remove it from this list on the same branch.
+
+## AW.DebugVisualizers.Tests
+
+Expect 44 passed and 2 failed. Known failures, both need LDAP:
+
+- `ResultPropertyCollectionTest`
+- `SearchResultCollectionTest`
 
 ## LINQPad driver
 

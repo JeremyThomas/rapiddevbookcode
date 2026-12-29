@@ -43,11 +43,22 @@ MSBuild "AW with Everything.sln" -m -p:DeployPlugin=false
 
 - `DeployPlugin=false` stops the build from installing the LINQPad driver, the LINQPad extensions and the designer plug-in on your machine.
 - `RestorePackagesConfig` is for the `AW.WebDbEditor` website.
-- The `AW.WebDbEditor` website doesn't build from the command line in a fresh clone: MSBuild doesn't restore its ReportViewer package or copy its `.refresh` DLLs.
+- `Directory.Solution.targets` restores the packages of the `AW.WebDbEditor` website and copies its `.refresh` DLLs. Visual Studio does that itself and ignores the file.
+- `AW.LLBLGen.Plugins` needs the LLBLGen Pro designer of the branch's version. Without it the project builds an empty assembly and gives a warning.
+- `.github/workflows/build.yml` builds the solution on GitHub and runs the tests that need no database.
 
 ## Test
 
-Run the test DLLs in `bin\Debug` with `vstest.console.exe /InIsolation`, or use `dotnet test <project> --no-build`. Without `/InIsolation` the tests can't find their `app.config` and most of them fail. `dotnet build` can't build the projects, so use MSBuild.
+Build with MSBuild, as `dotnet build` can't build the projects. Then:
+
+```
+Ancillary\Invoke-Tests.ps1
+Ancillary\Invoke-Tests.ps1 -NoDatabase
+Ancillary\Invoke-Tests.ps1 -Project AW.Test -Filter 'TestCategory=LLBLGen bug'
+```
+
+It runs the DLLs one at a time and only fails for a test that isn't a known failure. If you run `vstest.console.exe` yourself, use `/InIsolation`, or the tests can't find their `app.config` and most of them fail. `dotnet test <project> --no-build` works too.
+
 
 | Project | DLL | Needs |
 |---|---|---|
@@ -58,6 +69,7 @@ Run the test DLLs in `bin\Debug` with `vstest.console.exe /InIsolation`, or use 
 
 - The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
 - 14 tests in `AW.Tests` are known to fail. Compare with the list in `.claude/skills/llblgen/testing.md` before you look into a failure.
+- Put `[TestCategory("No database")]` on a test class that needs no database, so that the build on GitHub runs it. Tests fall back to any LocalDB instance they can find, so passing with a wrong connection string proves nothing.
 - Tests must not wait for a person. Show dialogs through `ModalFormRunner` in `AW.Test.Helper`.
 
 ## Files

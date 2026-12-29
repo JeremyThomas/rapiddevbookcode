@@ -9,7 +9,7 @@ namespace AW.Tests
   ///   http://pastebin.com/j0neZ478
   ///   http://joelabrahamsson.com/entry/getting-property-and-method-names-using-static-reflection-in-c-sharp
   /// </summary>
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class MemberNameTest
   {
     [TestMethod]

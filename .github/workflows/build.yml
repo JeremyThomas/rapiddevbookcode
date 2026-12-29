@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+    branches: ['LLBL_Pro_v*', 'modernise/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # The image must have Visual Studio 2026. The next step checks that, as GitHub changes what is in it
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find MSBuild
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $msbuild = & $vswhere -latest -version '[18.0,' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe' | Select-Object -First 1
+          if (-not $msbuild) { throw 'This runner image has no Visual Studio 2026.' }
+          Split-Path $msbuild >> $env:GITHUB_PATH
+
+      - name: Restore
+        run: MSBuild.exe "AW with Everything.sln" -t:Restore -p:RestorePackagesConfig=true -v:minimal
+
+      # The runner has no LLBLGen Pro designer, so the designer plug-in is built empty
+      - name: Build
+        run: MSBuild.exe "AW with Everything.sln" -m -v:minimal -p:DeployPlugin=false
+
+      - name: Tests without a database
+        run: ./Ancillary/Invoke-Tests.ps1 -NoDatabase -ResultsDirectory "$env:RUNNER_TEMP\tests"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/tests
+          if-no-files-found: ignore

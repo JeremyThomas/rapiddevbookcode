@@ -1,0 +1,74 @@
+<#
+.SYNOPSIS
+  Runs the MSTest projects one after another and compares the failures with the known ones.
+.DESCRIPTION
+  Build first. The known failures are the list in .claude\skills\llblgen\testing.md.
+  Exits with 1 if a test fails that isn't in the list, or if a run gives no results.
+.PARAMETER Project
+  The projects to test. The default is all of them.
+.PARAMETER Filter
+  A vstest filter, such as 'TestCategory=Winforms' or 'Name=GetMasterNodeTest'.
+.PARAMETER NoDatabase
+  Runs only the tests that need no database.
+.EXAMPLE
+  Ancillary\Invoke-Tests.ps1 -Project AW.Test -Filter 'TestCategory=LLBLGen bug'
+#>
+[CmdletBinding()]
+param(
+  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests')]
+  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests'),
+  [string]$Filter,
+  [switch]$NoDatabase,
+  [string]$Configuration = 'Debug',
+  [string]$ResultsDirectory = (Join-Path ([IO.Path]::GetTempPath()) "rapiddevbookcode-tests-$PID")
+)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot
+
+if ($NoDatabase) {
+  # Only these two have tests in the category
+  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.DebugVisualizers.Tests' })
+  $Filter = (@('TestCategory=No database') + @($Filter | Where-Object { $_ } | ForEach-Object { "($_)" })) -join '&'
+}
+
+$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+$vstest = & $vswhere -latest -prerelease -version '[18.0,' -find 'Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe' | Select-Object -First 1
+if (-not $vstest) { throw 'Visual Studio 2026 with the test tools is not installed.' }
+
+$known = @(Select-String -Path (Join-Path $root '.claude\skills\llblgen\testing.md') -Pattern '^- `(\w+)`' | ForEach-Object { $_.Matches[0].Groups[1].Value })
+if (-not $known) { throw 'No known failures found in testing.md. Has its layout changed?' }
+
+$failed = $false
+foreach ($name in $Project) {
+  $assembly = if ($name -eq 'AW.Test') { 'AW.Tests' } else { $name }
+  $dll = Join-Path $root "$name\bin\$Configuration\$assembly.dll"
+  if (-not (Test-Path $dll)) { throw "$dll doesn't exist. Build the solution first." }
+  $trx = Join-Path $ResultsDirectory "$name.trx"
+  if (Test-Path $trx) { Remove-Item $trx }
+
+  # Without /InIsolation MSTest 4 gives the tests no AppDomain of their own, so they don't find their app.config
+  $arguments = @($dll, '/InIsolation', "/ResultsDirectory:$ResultsDirectory", "/Logger:trx;LogFileName=$name.trx")
+  if ($Filter) { $arguments += "/TestCaseFilter:$Filter" }
+  Push-Location (Split-Path $dll)
+  try { $output = & $vstest @arguments 2>&1 } finally { Pop-Location }
+
+  $results = if (Test-Path $trx) { @(([xml](Get-Content $trx -Raw)).TestRun.Results.UnitTestResult | Where-Object { $_ }) } else { @() }
+  if (-not $results) {
+    # Some projects have no test that matches a filter, but all of them have tests without one
+    if ($Filter -and -not $NoDatabase -and (Test-Path $trx)) { "${name}: no matching tests"; continue }
+    $output
+    "${name}: no results"
+    $failed = $true
+    continue
+  }
+  $failures = @($results | Where-Object outcome -NotIn 'Passed', 'NotExecuted')
+  $unexpected = @($failures | Where-Object testName -NotIn $known)
+  $counts = "$(@($results | Where-Object outcome -EQ 'Passed').Count) passed, $($failures.Count) failed ($($unexpected.Count) not known), $(@($results | Where-Object outcome -EQ 'NotExecuted').Count) skipped"
+  "${name}: $counts"
+  foreach ($test in $unexpected) {
+    $failed = $true
+    "  $($test.testName): $($test.Output.ErrorInfo.Message)"
+  }
+}
+"Results: $ResultsDirectory"
+if ($failed) { exit 1 }
