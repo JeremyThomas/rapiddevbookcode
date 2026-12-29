@@ -9,9 +9,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Ancillary\AdventureWorks.snk = Ancillary\AdventureWorks.snk
 		Ancillary\AdventureWorksAssemblyInfo.cs = Ancillary\AdventureWorksAssemblyInfo.cs
 		AGENTS.md = AGENTS.md
-		AW with Everything Tests.bat = AW with Everything Tests.bat
 		AW with Everything.sln.DotSettings = AW with Everything.sln.DotSettings
-		AW with Everything.vsmdi = AW with Everything.vsmdi
 		Ancillary\AW.llblgenproj = Ancillary\AW.llblgenproj
 		Ancillary\AW.llblgenproj.layout = Ancillary\AW.llblgenproj.layout
 		CLAUDE.md = CLAUDE.md
@@ -760,9 +758,6 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {137DC18D-5C88-4EE2-8FCD-965CE1E5F566}
-	EndGlobalSection
-	GlobalSection(TestCaseManagementSettings) = postSolution
-		CategoryFile = AW with Everything.vsmdi
 	EndGlobalSection
 	GlobalSection(SpecExplorer.ActivityCompletionStatus) = preSolution
 		SpecExplorer.ActivityCompletionStatus = 

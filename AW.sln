@@ -8,7 +8,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Ancillary\AdventureWorks.snk = Ancillary\AdventureWorks.snk
 		Ancillary\AW.llblgenproj = Ancillary\AW.llblgenproj
 		Ancillary\AW.llblgenproj.layout = Ancillary\AW.llblgenproj.layout
-		AW.vsmdi = AW.vsmdi
 		LocalTestRun.testrunconfig = LocalTestRun.testrunconfig
 	EndProjectSection
 EndProject
@@ -261,9 +260,6 @@ Global
 		{D978DA92-C5B6-4670-98E4-17390BBCCF08} = {2717A56C-13C5-4D15-97AE-F23E7D751ECA}
 		{E7C2E82E-4B9C-4C64-8356-8D93B7A8A83E} = {BDC4C511-A2CA-4CCC-9960-748D511B5BAC}
 		{0D78311F-EF3D-442D-BB6F-17225EC0892C} = {D051D892-BFFE-4A5D-BFEA-441FF6FAB854}
-	EndGlobalSection
-	GlobalSection(TestCaseManagementSettings) = postSolution
-		CategoryFile = AW.vsmdi
 	EndGlobalSection
 	GlobalSection(SpecExplorer.ActivityCompletionStatus) = preSolution
 		SpecExplorer.ActivityCompletionStatus = 

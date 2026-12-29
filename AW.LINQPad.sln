@@ -6,7 +6,6 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{109114F1-DE48-4B10-AF10-A18D9AF68E8B}"
 	ProjectSection(SolutionItems) = preProject
 		Ancillary\AdventureWorks.snk = Ancillary\AdventureWorks.snk
-		AW.LINQPad.vsmdi = AW.LINQPad.vsmdi
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Lib", "Lib", "{BDC4C511-A2CA-4CCC-9960-748D511B5BAC}"
@@ -276,9 +275,6 @@ Global
 		{47F52527-A001-405B-9CEC-FCBF7FA10855} = {56DEA41E-5517-4B82-9294-5444251BA13C}
 		{24FA312C-06E0-462D-97FA-709AC20D09EF} = {56DEA41E-5517-4B82-9294-5444251BA13C}
 		{0AAD790B-15C7-4119-9987-3137A0BB20B9} = {56DEA41E-5517-4B82-9294-5444251BA13C}
-	EndGlobalSection
-	GlobalSection(TestCaseManagementSettings) = postSolution
-		CategoryFile = AW.LINQPad.vsmdi
 	EndGlobalSection
 	GlobalSection(SpecExplorer.ActivityCompletionStatus) = preSolution
 		SpecExplorer.ActivityCompletionStatus = 

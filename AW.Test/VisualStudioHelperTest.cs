@@ -82,7 +82,7 @@ namespace AW.Tests
     {
       var commonDir = VisualStudioHelper.GetVisualStudioInstallationCommonDir(version);
       if (commonDir == null)
-        Assert.Inconclusive("{0} is not installed", version);
+        Assert.Inconclusive($"{version} is not installed");
       StringAssert.Contains(commonDir, versionFolder);
       Assert.IsTrue(Directory.Exists(commonDir), commonDir);
 

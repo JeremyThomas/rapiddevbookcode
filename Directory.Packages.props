@@ -33,6 +33,8 @@
     <PackageVersion Include="Microsoft.SqlServer.Types" Version="14.0.1016.290" />
     <PackageVersion Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="1.16.30" />
     <PackageVersion Include="Moq" Version="4.10.1" />
+    <PackageVersion Include="MSTest" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageVersion Include="NUnit" Version="3.11.0" />
     <PackageVersion Include="SD.Tools.Algorithmia" Version="1.3.6" />
     <PackageVersion Include="SD.Tools.BCLExtensions" Version="1.2.2" />

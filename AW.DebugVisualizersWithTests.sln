@@ -6,7 +6,6 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{109114F1-DE48-4B10-AF10-A18D9AF68E8B}"
 	ProjectSection(SolutionItems) = preProject
 		Ancillary\AdventureWorks.snk = Ancillary\AdventureWorks.snk
-		AW.DebugVisualizersWithTests.vsmdi = AW.DebugVisualizersWithTests.vsmdi
 		Ancillary\AW.llblgenproj = Ancillary\AW.llblgenproj
 		LocalTestRun.testrunconfig = LocalTestRun.testrunconfig
 	EndProjectSection
@@ -183,9 +182,6 @@ Global
 		{24FA312C-06E0-462D-97FA-709AC20D09EF} = {881A675A-EB80-4108-821E-0665114D2C72}
 		{0AAD790B-15C7-4119-9987-3137A0BB20B9} = {881A675A-EB80-4108-821E-0665114D2C72}
 		{0D78311F-EF3D-442D-BB6F-17225EC0892C} = {58076FE5-6982-4C92-A968-12DD9CE85BE6}
-	EndGlobalSection
-	GlobalSection(TestCaseManagementSettings) = postSolution
-		CategoryFile = AW.DebugVisualizersWithTests.vsmdi
 	EndGlobalSection
 	GlobalSection(SpecExplorer.ActivityCompletionStatus) = preSolution
 		SpecExplorer.ActivityCompletionStatus = 

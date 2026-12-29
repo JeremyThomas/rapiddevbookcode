@@ -25,9 +25,6 @@
     <Reference Include="Microsoft.VisualStudio.DebuggerVisualizers">
       <HintPath>$(VsInstallRoot)\Common7\IDE\PublicAssemblies\Microsoft.VisualStudio.DebuggerVisualizers.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
-      <HintPath>$(VsInstallRoot)\Common7\IDE\PublicAssemblies\Microsoft.VisualStudio.QualityTools.UnitTestFramework.dll</HintPath>
-    </Reference>
     <Reference Include="System.Configuration" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Linq" />
@@ -41,6 +38,7 @@
     <PackageReference Include="FluentAssertions" />
     <PackageReference Include="IIS.Microsoft.Web.Administration" />
     <PackageReference Include="Microsoft.AspNet.Mvc" />
+    <PackageReference Include="MSTest" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
   </ItemGroup>
   <ItemGroup>

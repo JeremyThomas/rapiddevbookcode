@@ -231,7 +231,7 @@ namespace AW.LLBLGen.DataContextDriver.Tests
         if (!process.WaitForExit(TimeoutMilliseconds))
         {
           process.Kill();
-          Assert.Fail("LPRun didn't finish in {0} ms", TimeoutMilliseconds);
+          Assert.Fail($"LPRun didn't finish in {TimeoutMilliseconds} ms");
         }
         var allOutput = output.Result + error.Result;
         Assert.AreEqual(0, process.ExitCode, allOutput);
@@ -249,7 +249,7 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       }
       catch (SqlException e)
       {
-        Assert.Inconclusive("Can't open the {0} database on LocalDB: {1}", database, e.Message);
+        Assert.Inconclusive($"Can't open the {database} database on LocalDB: {e.Message}");
       }
     }
 

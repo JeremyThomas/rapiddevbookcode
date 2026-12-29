@@ -1,6 +1,6 @@
 # RapidDevBookCode
 
-Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest v1. Supported tools are Visual Studio 2026 and LINQPad 5.
+Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest 4. Supported tools are Visual Studio 2026 and LINQPad 5.
 
 ## Branches
 
@@ -47,7 +47,7 @@ MSBuild "AW with Everything.sln" -m -p:DeployPlugin=false
 
 ## Test
 
-Run the test DLLs in `bin\Debug` with `vstest.console.exe`:
+Run the test DLLs in `bin\Debug` with `vstest.console.exe /InIsolation`, or use `dotnet test <project> --no-build`. Without `/InIsolation` the tests can't find their `app.config` and most of them fail. `dotnet build` can't build the projects, so use MSBuild.
 
 | Project | DLL | Needs |
 |---|---|---|

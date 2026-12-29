@@ -334,18 +334,18 @@ namespace AW.Tests
     /// <summary>
     ///   Tests for filter by an interface.
     /// </summary>
-    [TestMethod, Description("http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=22914"), ExpectedException(typeof(ORMQueryConstructionException))]
+    [TestMethod, Description("http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=22914")]
     public void TestFilterByDiscontinuedI()
     {
       var metaData = GetNorthwindLinqMetaData();
-      Assert.IsTrue(metaData.Product.FilterByDiscontinuedI(true).Any());
+      Assert.ThrowsExactly<ORMQueryConstructionException>(() => metaData.Product.FilterByDiscontinuedI(true).Any());
     }
 
-    [TestMethod, Description("http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=22914"), ExpectedException(typeof(ORMQueryConstructionException))]
+    [TestMethod, Description("http://www.llblgen.com/tinyforum/Messages.aspx?ThreadID=22914")]
     public void TestFilterBySupplierIdI()
     {
       var metaData = GetNorthwindLinqMetaData();
-      Assert.IsTrue(metaData.Product.FilterBySupplierIdI(1).ToList().Any()); //Still gives NullReferenceException
+      Assert.ThrowsExactly<ORMQueryConstructionException>(() => metaData.Product.FilterBySupplierIdI(1).ToList().Any()); //Still gives NullReferenceException
     }
 
     [TestMethod, TestProperty("Bug", "Fixed")]
