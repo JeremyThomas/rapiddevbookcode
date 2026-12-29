@@ -4,9 +4,9 @@ The commands, databases and test DLLs are in `AGENTS.md`. AdventureWorks is case
 
 ## AW.Tests
 
-Expected on 5.0: 239 passed, 3 skipped. On 5.1 to 5.3: 201 passed, 14 failed, until 5.0 is merged up. Compare the names, not only the numbers.
+Expected on 5.0 to 5.2: 239 passed, 3 skipped. On 5.3: 201 passed, 14 failed, until 5.2 is merged up. Compare the names, not only the numbers.
 
-No failures are known on 5.0. When a branch has one that can't be fixed, add a line here that starts with `- ` and the test name in backticks. `Ancillary\Invoke-Tests.ps1` reads those lines.
+No failures are known on 5.0 to 5.2. When a branch has one that can't be fixed, add a line here that starts with `- ` and the test name in backticks. `Ancillary\Invoke-Tests.ps1` reads those lines.
 
 Tests for bugs in LLBLGen are in the category `LLBLGen bug`. Their `LLBLGen` property has the version the bug was found in, where it is known. A query that still doesn't work is in `LLBLGenBug.AssertStillFails`, so the test passes with the bug and fails on the first version without it. Then check the query's result instead, and update [queries.md](queries.md).
 
