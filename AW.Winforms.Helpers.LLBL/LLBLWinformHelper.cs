@@ -135,16 +135,13 @@ namespace AW.Winforms.Helpers.LLBL
     public static void PopulateTreeViewWithSchema(TreeNodeCollection schemaTreeNodeCollection, IEnumerable<Type> entitiesTypes, bool useSchema = true, string prefixDelimiter = null,
       IDataAccessAdapter adapter = null)
     {
-      IElementCreatorCore elementCreator = null;
       var schemas = new Dictionary<string, TreeNode>();
       var prefixesToGroupBy = new Dictionary<string, TreeNode>();
       var usePrefixes = !string.IsNullOrWhiteSpace(prefixDelimiter);
       var entityNodes = new Dictionary<Type, Tuple<TreeNode, IEntityCore>>();
       foreach (var entityType in entitiesTypes.OrderBy(t => t.Name).ToList())
       {
-        if (elementCreator == null)
-          elementCreator = EntityHelper.CreateElementCreator(entityType);
-        var entity = LinqUtils.CreateEntityInstanceFromEntityType(entityType, elementCreator);
+        var entity = EntityHelper.CreateEntity(entityType);
         if (entity != null)
         {
           var fieldPersistenceInfo = EntityHelper.GetFieldPersistenceInfoSafely(entity, adapter);
@@ -360,7 +357,7 @@ namespace AW.Winforms.Helpers.LLBL
         }
         return GeneralHelper.Join(Environment.NewLine, toolTipText, FormatTypeName(navigatorProperty.PropertyType, true), targetTipText);
       }
-      var relationsForFieldOfType = entity.GetRelationsForFieldOfType(navigatorProperty.Name);
+      IRelationCollection relationsForFieldOfType = entity.GetRelationsForFieldOfType(navigatorProperty.Name);
       foreach (IEntityRelation relation in relationsForFieldOfType)
       {
         var allFkEntityFieldCoreObjects = relation.GetAllFKEntityFieldCoreObjects();

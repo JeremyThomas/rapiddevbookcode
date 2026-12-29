@@ -23,42 +23,34 @@ namespace AW.Data.TypedListClasses
       return CustomerId;
     }
 
-    private CustomerListLinqRow(string addressLine1, string addressLine2, string city, string addressType, string title, string firstName, string middleName, string lastName, 
-      string suffix, string emailAddress, EmailPromotion emailPromotion, string countryRegionName, string stateProvinceName, int customerID, string phone, string demographics, string postalCode)
-    {
-      PostalCode = postalCode;
-      Demographics = demographics;
-      Phone = phone;
-      AddressLine1 = addressLine1;
-      AddressLine2 = addressLine2;
-      City = city;
-      AddressType = addressType;
-      Title = title;
-      FirstName = firstName;
-      MiddleName = middleName;
-      LastName = lastName;
-      Suffix = suffix;
-      EmailAddress = emailAddress;
-      EmailPromotion = emailPromotion;
-      CountryRegionName = countryRegionName;
-      StateProvinceName = stateProvinceName;
-      CustomerId = customerID;
-    }
-
+    /// <remarks>
+    /// Sets properties and has no constructor with parameters, as LLBLGen names the columns after the parameters.
+    /// A filter on FirstName then fails for a parameter firstName when the database is case-sensitive.
+    /// </remarks>
     public static IQueryable<CustomerListLinqRow> GetCustomerListQuery(IQueryable<IndividualEntity> individuals)
     {
-      return (from individual in individuals
-              from customerAddress in individual.CustomerAddresses
-              select
-                new CustomerListLinqRow(customerAddress.Address.AddressLine1, customerAddress.Address.AddressLine2,
-                                                customerAddress.Address.City, customerAddress.AddressType.Name,
-                                                individual.Contact.Title, individual.Contact.FirstName,
-                                                individual.Contact.MiddleName, individual.Contact.LastName,
-                                                individual.Contact.Suffix, individual.Contact.EmailAddress,
-                                                individual.Contact.EmailPromotion,
-                                                customerAddress.Address.StateProvince.CountryRegion.Name,
-                                                customerAddress.Address.StateProvince.Name, individual.CustomerID,
-                                                individual.Contact.Phone, individual.Demographics, customerAddress.Address.PostalCode));
+      return from individual in individuals
+        from customerAddress in individual.CustomerAddresses
+        select new CustomerListLinqRow
+        {
+          AddressLine1 = customerAddress.Address.AddressLine1,
+          AddressLine2 = customerAddress.Address.AddressLine2,
+          City = customerAddress.Address.City,
+          AddressType = customerAddress.AddressType.Name,
+          Title = individual.Contact.Title,
+          FirstName = individual.Contact.FirstName,
+          MiddleName = individual.Contact.MiddleName,
+          LastName = individual.Contact.LastName,
+          Suffix = individual.Contact.Suffix,
+          EmailAddress = individual.Contact.EmailAddress,
+          EmailPromotion = individual.Contact.EmailPromotion,
+          CountryRegionName = customerAddress.Address.StateProvince.CountryRegion.Name,
+          StateProvinceName = customerAddress.Address.StateProvince.Name,
+          CustomerId = individual.CustomerID,
+          Phone = individual.Contact.Phone,
+          Demographics = individual.Demographics,
+          PostalCode = customerAddress.Address.PostalCode
+        };
     }
   }
 }

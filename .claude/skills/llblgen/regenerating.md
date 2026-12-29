@@ -9,10 +9,11 @@
    ```
 
 4. Review the diff. With an unchanged project and the same designer build there should be none.
-5. Add new files to the project file (`.csproj`) if the generator didn't.
-6. Build, test, and commit the generated code separately from other changes.
+5. Build, test, and commit the generated code separately from other changes.
 
-The script generates both projects one at a time and restores the `App.config` files, which the generator overwrites. The designer has to be installed, and opened once to license it.
+The script generates both projects one at a time and restores the `App.config` and project files, which the generator changes. New files are part of the build without being listed. The designer has to be installed, and opened once to license it.
+
+If you generate from the designer instead, undo its changes to the `.csproj` and `App.config` files yourself. It lists every generated file, and the build then fails with duplicate `Compile` items (NETSDK1022).
 
 ## Errors
 

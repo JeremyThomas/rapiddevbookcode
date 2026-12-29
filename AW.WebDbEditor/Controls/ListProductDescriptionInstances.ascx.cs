@@ -119,7 +119,6 @@ public partial class Controls_ListProductDescriptionInstances : System.Web.UI.Us
 	/// <param name="name">the field name mapped on the relation from the containing entity with this entity</param>
 	public void SetContainingEntity(IEntityCore containingEntity, string name)
 	{
-IPredicateExpression dsFilter;
 		switch(containingEntity.LLBLGenProEntityName)
 		{
 			case "ProductModelProductDescriptionCultureEntity":

@@ -83,10 +83,10 @@ namespace AW.Tests
       {
         Assert.IsInstanceOfType(bindingSource.List, typeof(ObjectListView<SerializableBaseClass>));
         var objectListView = (ObjectListView<SerializableBaseClass>) bindingSource.List;
-        Assert.AreEqual(listofNonSerializableClasses, objectListView.List);
+        Assert.AreSame(listofNonSerializableClasses, objectListView.List);
       }
       else
-        Assert.AreEqual(listofNonSerializableClasses, bindingSource.List);
+        Assert.AreSame(listofNonSerializableClasses, bindingSource.List);
 
       TestBindEnumerable(listofNonSerializableClasses, true, 1, false);
       TestBindEnumerable(SerializableClass.GenerateListWithBoth(), true, 3, false);
@@ -116,8 +116,8 @@ namespace AW.Tests
     {
       var addressTypeEntityCollection = MetaSingletons.MetaData.AddressType.ToEntityCollection();
 
-      Assert.AreEqual(addressTypeEntityCollection.DefaultView, TestBindEnumerable(addressTypeEntityCollection));
-      Assert.AreEqual(addressTypeEntityCollection.DefaultView, TestBindEnumerable(addressTypeEntityCollection.DefaultView));
+      Assert.AreSame(addressTypeEntityCollection.DefaultView, TestBindEnumerable(addressTypeEntityCollection));
+      Assert.AreSame(addressTypeEntityCollection.DefaultView, TestBindEnumerable(addressTypeEntityCollection.DefaultView));
 
       Assert.IsInstanceOfType(TestBindEnumerable(MetaSingletons.MetaData.AddressType), addressTypeEntityCollection.DefaultView.GetType());
     }
@@ -262,9 +262,9 @@ namespace AW.Tests
     {
       var addressTypeEntityCollection = MetaSingletons.MetaData.AddressType.ToEntityCollection();
       var list = TestToBindingListView(addressTypeEntityCollection.DefaultView);
-      Assert.AreEqual(addressTypeEntityCollection.DefaultView, list);
+      Assert.AreSame(addressTypeEntityCollection.DefaultView, list);
 
-      Assert.AreEqual(addressTypeEntityCollection.DefaultView, TestToBindingListView(addressTypeEntityCollection));
+      Assert.AreSame(addressTypeEntityCollection.DefaultView, TestToBindingListView(addressTypeEntityCollection));
       var addressTypeEntityCollectionQueryableAsBindingListView = TestToBindingListView(addressTypeEntityCollection.AsQueryable());
       CollectionAssert.AreEqual(addressTypeEntityCollection, addressTypeEntityCollectionQueryableAsBindingListView);
       Assert.IsInstanceOfType(addressTypeEntityCollectionQueryableAsBindingListView, addressTypeEntityCollection.DefaultView.GetType());
@@ -365,8 +365,8 @@ namespace AW.Tests
       var dataSource = (ICollection) BindingListHelper.GetDataSource(list);
       CollectionAssert.AreEqual(addressTypeEntityCollection, dataSource);
       var objectListView = (ObjectListView<AddressTypeEntity>) list;
-      Assert.AreEqual(addressTypeEntityCollection, objectListView.List);
-      Assert.AreEqual(addressTypeEntityCollection, dataSource);
+      Assert.AreSame(addressTypeEntityCollection, objectListView.List);
+      Assert.AreSame(addressTypeEntityCollection, dataSource);
       var arrayListAddressType = new ArrayList();
       arrayListAddressType.AddRange(addressTypeEntityCollection);
       var listNg = TestToBindingListView(arrayListAddressType, true);

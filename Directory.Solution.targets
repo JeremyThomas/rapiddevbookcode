@@ -1,0 +1,16 @@
+<Project>
+  <!-- Only the command line reads this file. Visual Studio restores a website's packages and copies its .refresh DLLs itself. -->
+  <Target Name="PrepareWebDbEditor" BeforeTargets="Build" Condition="'$(SolutionName)' == 'AW with Everything'">
+    <PropertyGroup>
+      <WebsiteFolder>$(SolutionDir)AW.WebDbEditor\</WebsiteFolder>
+    </PropertyGroup>
+    <Exec Command="&quot;$(SolutionDir).nuget\NuGet.exe&quot; restore &quot;$(WebsiteFolder)packages.config&quot; -PackagesDirectory &quot;$(SolutionDir)packages&quot; -Verbosity quiet -NonInteractive" />
+    <ItemGroup>
+      <RefreshFile Include="$(WebsiteFolder)Bin\*.refresh" />
+    </ItemGroup>
+    <ReadLinesFromFile File="%(RefreshFile.FullPath)">
+      <Output TaskParameter="Lines" ItemName="RefreshSource" />
+    </ReadLinesFromFile>
+    <Copy SourceFiles="@(RefreshSource->'$(WebsiteFolder)%(Identity)')" DestinationFolder="$(WebsiteFolder)Bin" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

@@ -1,0 +1,64 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- The LLBLGen Pro version of this branch -->
+    <LLBLGenVersion>5.1.7</LLBLGenVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="SD.LLBLGen.Pro.DQE.OracleODPNET" Version="$(LLBLGenVersion)" />
+    <PackageVersion Include="SD.LLBLGen.Pro.DQE.SqlServer" Version="$(LLBLGenVersion)" />
+    <PackageVersion Include="SD.LLBLGen.Pro.ORMSupportClasses" Version="$(LLBLGenVersion)" />
+    <PackageVersion Include="SD.LLBLGen.Pro.ORMSupportClasses.Web" Version="$(LLBLGenVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageVersion Include="ConsoleAppLauncher" Version="2.0.0" />
+    <PackageVersion Include="CS-Script.bin" Version="3.30.5.1" />
+    <PackageVersion Include="DataConnectionDialog" Version="1.2" />
+    <PackageVersion Include="DynamicQuery" Version="1.0" />
+    <PackageVersion Include="fasterflect" Version="3.0.0" />
+    <PackageVersion Include="FCTB" Version="2.16.24" />
+    <!-- Version 8 needs a paid licence for commercial use -->
+    <PackageVersion Include="FluentAssertions" Version="7.2.2" />
+    <!-- Version 3 needs more System.* DLLs, which the LINQPad driver would have to ship -->
+    <PackageVersion Include="Humanizer.Core" Version="2.14.1" />
+    <PackageVersion Include="IIS.Microsoft.Web.Administration" Version="8.5.9600.17042" />
+    <PackageVersion Include="ILRepack" Version="2.0.49" />
+    <!-- Low on purpose: LINQPad's documentation says to reference the lowest version that the driver supports -->
+    <PackageVersion Include="LINQPad" Version="5.26.1" />
+    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
+    <!-- CS-Script.bin asks for these. None of the DLLs are used -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.Common" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Scripting.Common" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.Data.Services" Version="5.8.5" />
+    <PackageVersion Include="Microsoft.Data.Services.Client" Version="5.8.5" />
+    <PackageVersion Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1652.0" />
+    <!-- The version that ReportViewer is compiled with. LINQPad and the debugger can't redirect it to a newer one -->
+    <PackageVersion Include="Microsoft.SqlServer.Types" Version="14.0.1016.290" />
+    <PackageVersion Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="4.14.1008" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <!-- Not Microsoft.Playwright.MSTest.v4, as that needs a .runsettings file to use Edge -->
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
+    <!-- Not the MSTest package, which adds extensions for a test runner that isn't used, and their dependencies -->
+    <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
+    <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageVersion Include="ProLinq" Version="1.0.4" />
+    <PackageVersion Include="ProLinq.Wcf" Version="1.0.6" />
+    <PackageVersion Include="SD.Tools.Algorithmia" Version="1.4.0" />
+    <PackageVersion Include="SD.Tools.BCLExtensions" Version="1.2.2" />
+    <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NET45" Version="1.5.20150715" />
+    <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NetFull" Version="2.0.8" />
+    <!-- Only ProLinq.Wcf uses this, and it calls a method that later versions don't have -->
+    <PackageVersion Include="Serialize.Linq" Version="1.1.4" />
+    <!-- Version 4 needs more System.* DLLs, which the LINQPad driver would have to ship -->
+    <PackageVersion Include="Serilog" Version="2.12.0" />
+    <PackageVersion Include="Serilog.Sinks.Debug" Version="2.0.0" />
+    <PackageVersion Include="Serilog.Sinks.TextWriter" Version="2.1.0" />
+    <PackageVersion Include="Serilog.Sinks.Trace" Version="3.0.0" />
+    <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
+  </ItemGroup>
+</Project>

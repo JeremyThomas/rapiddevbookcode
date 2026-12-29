@@ -1,14 +1,29 @@
 <Query Kind="Statements">
   <Connection>
-    <ID>ef8747dd-2566-4173-a9e3-fedb42963675</ID>
+    <ID>2ea79e02-c17d-4749-8848-9360878b90ac</ID>
     <Persist>true</Persist>
-    <Driver Assembly="AW.LLBLGen.DataContextDriver" PublicKeyToken="d500980a8809e663">AW.LLBLGen.DataContextDriver.Static.LLBLGenStaticDriver</Driver>
-    <CustomAssemblyPath>C:\Users\jeremy.thomas\Documents\Visual Studio 2010\Projects\Codeplex\RapidDevBookCode\AW.Win\bin\Debug\AW.Data.dll</CustomAssemblyPath>
+    <DisplayName>AdventureWorks (LLBLGen 5.0) - single driver</DisplayName>
+    <Driver Assembly="AW.LLBLGen.LINQPadDriver" PublicKeyToken="4ed8595102af593c">AW.LLBLGen.DataContextDriver.Static.LLBLGenStaticDriver</Driver>
+    <CustomAssemblyPath>C:\SourceCode\GitHub\RapidDevBookCodeWorkTrees\LLBL_Pro_v5.0\AW.Test\bin\Debug\AW.Data.dll</CustomAssemblyPath>
     <CustomTypeName>AW.Data.Linq.LinqMetaData</CustomTypeName>
-    <Server>AW 3.0  connection string</Server>
-    <CustomCxString>data source=(local)\sqlexpress;initial catalog=AdventureWorks;integrated security=SSPI</CustomCxString>
-    <DisplayName>AW 3.0 - connection string</DisplayName>
+    <CustomCxString>data source=(localdb)\MSSQLLocalDB;initial catalog=AdventureWorks;integrated security=SSPI</CustomCxString>
+    <DriverData>
+      <AdapterType></AdapterType>
+      <AdapterAssembly></AdapterAssembly>
+      <FactoryMethod></FactoryMethod>
+      <FactoryType></FactoryType>
+      <FactoryAssembly></FactoryAssembly>
+      <ConnectionType>1</ConnectionType>
+      <UseFields>True</UseFields>
+      <DisplayInGrid>UseEditableGrid</DisplayInGrid>
+      <AdditionalAssemblies />
+      <AdditionalNamespaces />
+      <MembersToExclude />
+      <UseSchema>True</UseSchema>
+      <TablePrefixesToGroupBy />
+      <TablePrefixDelimiterToGroupBy />
+    </DriverData>
   </Connection>
 </Query>
 
-AW.Winforms.Helpers.LLBL.PropGridEx.FrmLLBLEntityViewer.LaunchAsChildForm(this, EntityHelper.Save, EntityHelper.Delete, typeof(IEntity));
+this.Inspect();

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using AW.Helper.LLBL;
 using SD.LLBLGen.Pro.LinqSupportClasses;
 using SD.LLBLGen.Pro.LinqSupportClasses.ExpressionClasses;
 using SD.LLBLGen.Pro.LinqSupportClasses.PrefetchPathAPI;
@@ -254,7 +255,6 @@ namespace LLBLGen.Linq.Prefetch
         case "Include":
         {
           HandleIncludeExcludeFields(targetEdge,
-            creator,
             GetExpression<NewArrayExpression>(argumentExpression).Expressions,
             false);
           break;
@@ -262,7 +262,6 @@ namespace LLBLGen.Linq.Prefetch
         case "Exclude":
         {
           HandleIncludeExcludeFields(targetEdge,
-            creator,
             GetExpression<NewArrayExpression>(argumentExpression).Expressions,
             true);
           break;
@@ -361,7 +360,6 @@ namespace LLBLGen.Linq.Prefetch
     }
 
     private static void HandleIncludeExcludeFields(PathEdgeNonGeneric targetEdge,
-      IElementCreatorCore creator,
       IEnumerable<Expression> expressions,
       Boolean exclude)
     {
@@ -371,7 +369,7 @@ namespace LLBLGen.Linq.Prefetch
         throw new Exception("There can only be one call to Exclude or Include in each part of the prefetch path.");
       }
       targetEdge.FieldsToExcludeInclude = new ExcludeIncludeFieldsList(exclude);
-      var entity = LinqUtils.CreateEntityInstanceFromEntityType(destinationType, creator);
+      var entity = EntityHelper.CreateEntity(destinationType);
       var fields = expressions
         .Select(e => GetExpression<LambdaExpression>(e).Body)
         .Select(e => GetExpression<MemberExpression>(e).Member.Name)

@@ -340,7 +340,7 @@ namespace AW.Win
     {
       //  LaunchChildForm(typeof(AboutBox));
       var moreInfo = Environment.NewLine + Environment.NewLine;
-      moreInfo += "https://rapiddevbookcode.codeplex.com/documentation" + Environment.NewLine;
+      moreInfo += "https://github.com/JeremyThomas/rapiddevbookcode/wiki/Documentation" + Environment.NewLine;
       moreInfo += Environment.NewLine + Environment.NewLine + ProfilerHelper.OrmProfilerStatus;
       var commonDaoBase = new CommonDaoBase();
       var dbConnection = commonDaoBase.CreateConnection();

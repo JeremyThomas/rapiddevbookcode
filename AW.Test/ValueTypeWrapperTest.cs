@@ -12,7 +12,7 @@ namespace AW.Tests
   ///   This is a test class for ValueTypeWrapperTest and is intended
   ///   to contain all ValueTypeWrapperTest Unit Tests
   /// </summary>
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class ValueTypeWrapperTest
   {
     /// <summary>

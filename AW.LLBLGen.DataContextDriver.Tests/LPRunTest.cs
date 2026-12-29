@@ -3,6 +3,7 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Xml.Linq;
 using AW.LLBLGen.DataContextDriver.Static;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -43,6 +44,17 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     private static readonly string LPRunFolder = Path.Combine(Path.GetTempPath(), typeof (LLBLGenStaticDriver).Assembly.GetName().Name + ".LPRunTest");
 
     private static readonly string ModelFolder = Path.Combine(LPRunFolder, "Model");
+
+    /// <summary>
+    ///   Not deployed with the driver, so that LINQPad loads the model's version of it.
+    /// </summary>
+    private const string LLBLGenRuntimeFileName = "SD.LLBLGen.Pro.ORMSupportClasses.dll";
+
+    /// <summary>
+    ///   The number of tables, links, and fields with a SQL type.
+    /// </summary>
+    private const string SchemaColumns = "Tables,Links,FieldsWithSqlType";
+
     private static string _reasonToSkip;
 
     [ClassInitialize]
@@ -60,6 +72,7 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       var driver = typeof (LLBLGenStaticDriver).Assembly.GetName();
       var driverFolder = string.Format(@"drivers\DataContext\4.6\{0} ({1})", driver.Name, PublicKeyToken);
       CopyFiles(OutputFolder, Path.Combine(LPRunFolder, driverFolder), "*.dll");
+      File.Delete(Path.Combine(LPRunFolder, driverFolder, LLBLGenRuntimeFileName));
 
       // Not OutputFolder itself, as that has the LINQPad.exe the driver was compiled with.
       // LINQPad would load it instead of its own and then exit without running the query or reporting an error.
@@ -133,6 +146,34 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     }
 
     /// <summary>
+    ///   LINQPad reads the schema in another AppDomain than the one that runs queries, and resolves the LLBLGen runtime
+    ///   differently there. With the wrong version the schema is empty or gives an error, while queries still work.
+    /// </summary>
+    [TestMethod, TestCategory("LINQPad")]
+    public void SelfServicingSchemaIsComplete()
+    {
+      AssertConnectionOutput("Schema.linq", "AdventureWorksQueries.linq", "AdventureWorks",
+        SchemaColumns, "74,233,543");
+    }
+
+    [TestMethod, TestCategory("LINQPad")]
+    public void AdapterSchemaIsComplete()
+    {
+      AssertConnectionOutput("Schema.linq", "NorthwindQueries.linq", "Northwind",
+        SchemaColumns, "13,32,88");
+    }
+
+    /// <summary>
+    ///   LINQPad's main window uses the driver in an AppDomain without the LLBLGen runtime.
+    /// </summary>
+    [TestMethod, TestCategory("LINQPad")]
+    public void DriverGivesConnectionWithoutRuntime()
+    {
+      AssertConnectionOutput("DriverDomain.linq", "NorthwindQueries.linq", "Northwind",
+        "Connection", "SqlConnection");
+    }
+
+    /// <summary>
     ///   Checks the output and not only the exit code, as LPRun can return 0 without having run the query.
     /// </summary>
     private static void AssertQueryOutput(string queryFileName, string database, params string[] expectedLines)
@@ -141,12 +182,40 @@ namespace AW.LLBLGen.DataContextDriver.Tests
         Assert.Inconclusive(_reasonToSkip);
       SkipIfDatabaseIsMissing(database);
 
-      var query = File.ReadAllText(Path.Combine(OutputFolder, "LPRun", queryFileName))
+      var queryPath = Path.Combine(LPRunFolder, queryFileName);
+      File.WriteAllText(queryPath, ReadQuery(queryFileName));
+      AssertOutput(queryPath, expectedLines);
+    }
+
+    /// <param name="queryFileName">The query, which is about a connection instead of using it.</param>
+    /// <param name="connectionQueryFileName">The query that has the connection.</param>
+    /// <param name="database">The database.</param>
+    /// <param name="expectedLines">The expected output.</param>
+    private static void AssertConnectionOutput(string queryFileName, string connectionQueryFileName, string database, params string[] expectedLines)
+    {
+      if (_reasonToSkip != null)
+        Assert.Inconclusive(_reasonToSkip);
+      SkipIfDatabaseIsMissing(database);
+
+      var query = ReadQuery(connectionQueryFileName);
+      var header = XElement.Parse(query.Substring(0, query.IndexOf("</Query>", StringComparison.Ordinal) + "</Query>".Length));
+      var connectionPath = Path.Combine(LPRunFolder, database + ".connection.xml");
+      header.Element("Connection").Save(connectionPath);
+      var queryPath = Path.Combine(LPRunFolder, database + queryFileName);
+      File.WriteAllText(queryPath, ReadQuery(queryFileName).Replace("{ConnectionPath}", connectionPath));
+      AssertOutput(queryPath, expectedLines);
+    }
+
+    private static string ReadQuery(string queryFileName)
+    {
+      return File.ReadAllText(Path.Combine(OutputFolder, "LPRun", queryFileName))
         .Replace("{DriverAssembly}", typeof (LLBLGenStaticDriver).Assembly.GetName().Name)
         .Replace("{DriverPublicKeyToken}", PublicKeyToken)
         .Replace("{ModelFolder}", ModelFolder);
-      var queryPath = Path.Combine(LPRunFolder, queryFileName);
-      File.WriteAllText(queryPath, query);
+    }
+
+    private static void AssertOutput(string queryPath, params string[] expectedLines)
+    {
 
       var startInfo = new ProcessStartInfo(Path.Combine(LPRunFolder, "LPRun.exe"), string.Format("-format=csv \"{0}\"", queryPath))
       {
@@ -162,7 +231,7 @@ namespace AW.LLBLGen.DataContextDriver.Tests
         if (!process.WaitForExit(TimeoutMilliseconds))
         {
           process.Kill();
-          Assert.Fail("LPRun didn't finish in {0} ms", TimeoutMilliseconds);
+          Assert.Fail($"LPRun didn't finish in {TimeoutMilliseconds} ms");
         }
         var allOutput = output.Result + error.Result;
         Assert.AreEqual(0, process.ExitCode, allOutput);
@@ -180,7 +249,7 @@ namespace AW.LLBLGen.DataContextDriver.Tests
       }
       catch (SqlException e)
       {
-        Assert.Inconclusive("Can't open the {0} database on LocalDB: {1}", database, e.Message);
+        Assert.Inconclusive($"Can't open the {database} database on LocalDB: {e.Message}");
       }
     }
 

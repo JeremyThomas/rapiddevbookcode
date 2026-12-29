@@ -169,7 +169,7 @@ namespace AW.Helper.LLBL
       {
         var elementCreatorCore = CreateElementCreator(typeOfEntity);
         if (elementCreatorCore != null)
-          return LinqUtils.CreateEntityInstanceFromEntityType(typeOfEntity, elementCreatorCore);
+          return elementCreatorCore.GetFactory(typeOfEntity).Create();
         throw;
       }
     }
@@ -847,11 +847,11 @@ namespace AW.Helper.LLBL
     {
       if (cascadeDeletes)
       {
-        if (transaction == null)
-          transaction = CreateTransaction(collectionToDelete);
         var unitOfWork = new UnitOfWork();
         DeleteEntities(collectionToDelete, unitOfWork);
-        return unitOfWork.Commit(transaction);
+        return transaction == null
+          ? CommitInNewTransaction(collectionToDelete, unitOfWork.Commit)
+          : unitOfWork.Commit(transaction);
       }
       if (transaction == null)
         return collectionToDelete.DeleteMulti();
@@ -867,6 +867,31 @@ namespace AW.Helper.LLBL
         MakeDirectDeletesPerformBeforeEntityDeletes(unitOfWork);
         foreach (var entityToDelete in collectionToDelete.OfType<IEntity>())
           MakeCascadeDeletesForAllChildren(unitOfWork, entityToDelete);
+      }
+    }
+
+    /// <summary>
+    ///   Does the work in a transaction of its own, which is rolled back if the work fails.
+    ///   A transaction that is passed to the other methods belongs to the caller, so they don't commit that one.
+    /// </summary>
+    /// <param name="entityCollection">Any collection of the model, it determines the database.</param>
+    /// <param name="work">The work.</param>
+    internal static T CommitInNewTransaction<T>(IEntityCollection entityCollection, Func<ITransaction, T> work)
+    {
+      var transaction = CreateTransaction(entityCollection);
+      using (transaction as IDisposable)
+      {
+        try
+        {
+          var result = work(transaction);
+          transaction.Commit();
+          return result;
+        }
+        catch
+        {
+          transaction.Rollback();
+          throw;
+        }
       }
     }
 
@@ -936,13 +961,22 @@ namespace AW.Helper.LLBL
     {
       var relationPredicateBucket = CreateRelationPredicateBucket(allFkEntityFieldCoreObjects, entity.PrimaryKeyFields);
       var relatedType = GetRelatedType(entity, relationPredicateBucket.Item1);
-      if (relatedType != null)
-      {
-        var entityFactoryCore = GetFactoryCore(relatedType);
-        var entityCore = entityFactoryCore.Create();
-        if (entityCore.LLBLGenProIsInHierarchyOfType != InheritanceHierarchyType.TargetPerEntity)
-          uow.AddDeleteMultiCall((IEntityCollection) entityFactoryCore.CreateEntityCollection(), relationPredicateBucket.Item2.PredicateExpression);
-      }
+      if (relatedType != null && SupportsDirectDelete(relatedType))
+        uow.AddDeleteMultiCall((IEntityCollection) GetFactoryCore(relatedType).CreateEntityCollection(), relationPredicateBucket.Item2.PredicateExpression);
+    }
+
+    /// <summary>
+    ///   Whether the related entities at the foreign key side can be deleted directly, see AddDeleteRelatedEntitiesDirectlyCall.
+    /// </summary>
+    internal static bool SupportsDirectDelete(IEntityCore entity, IEntityRelation entityRelation)
+    {
+      var relatedType = GetRelatedType(entity, entityRelation.GetAllFKEntityFieldCoreObjects().First().ActualContainingObjectName);
+      return relatedType == null || SupportsDirectDelete(relatedType);
+    }
+
+    private static bool SupportsDirectDelete(Type entityType)
+    {
+      return GetFactoryCore(entityType).Create().LLBLGenProIsInHierarchyOfType != InheritanceHierarchyType.TargetPerEntity;
     }
 
     private static Type GetRelatedType(object entity, string entityName)
@@ -1215,15 +1249,8 @@ namespace AW.Helper.LLBL
     {
       var relationPredicateBucket = CreateRelationPredicateBucket(allFkEntityFieldCoreObjects, entity.PrimaryKeyFields);
       var relatedType = GetRelatedType(entity, relationPredicateBucket.Item1);
-      if (relatedType == null)
+      if (relatedType == null || SupportsDirectDelete(relatedType))
         uow.AddDeleteEntitiesDirectlyCall(relationPredicateBucket.Item1, relationPredicateBucket.Item2);
-      else
-      {
-        var entityFactoryCore = GetFactoryCore(relatedType);
-        var entityCore = entityFactoryCore.Create();
-        if (entityCore.LLBLGenProIsInHierarchyOfType != InheritanceHierarchyType.TargetPerEntity)
-          uow.AddDeleteEntitiesDirectlyCall(relationPredicateBucket.Item1, relationPredicateBucket.Item2);
-      }
     }
 
     private static void MakeCascadeDeletesForSpecifiedChildren(UnitOfWork2 uow, IEntity2 entity, IEnumerable<string> entityTypesToDelete, bool deleteDirectly = true)
@@ -1580,17 +1607,28 @@ namespace AW.Helper.LLBL
 
     public static IRelationPredicateBucket GetRelationInfo(IEntity2 entity, string fieldName, IEnumerable<string> primaryKeyColumnNames)
     {
-      var bucket = new RelationPredicateBucket();
-      bucket.Relations.AddRange(entity.GetRelationsForFieldOfType(fieldName));
+      var bucket = CreateRelationBucket(entity, fieldName);
       foreach (var entityField2 in primaryKeyColumnNames.Select(primaryKeyColumn => entity.Fields[primaryKeyColumn]))
         bucket.PredicateExpression.Add(new FieldCompareValuePredicate(entityField2, null, ComparisonOperator.Equal, entityField2.CurrentValue, entity.LLBLGenProEntityName + "__"));
       return bucket;
     }
 
-    public static IRelationPredicateBucket GetRelationInfo(IEntity2 entity, string fieldName)
+    /// <summary>
+    ///   Uses only members that are the same in LLBLGen 4.2 to 5.13, as the LINQPad driver runs with any of them:
+    ///   the parameter type of AddRange isn't, nor is the base class of RelationCollection.
+    /// </summary>
+    private static RelationPredicateBucket CreateRelationBucket(IEntityCore entity, string fieldName)
     {
       var bucket = new RelationPredicateBucket();
-      bucket.Relations.AddRange(entity.GetRelationsForFieldOfType(fieldName));
+      IRelationCollection relations = entity.GetRelationsForFieldOfType(fieldName);
+      foreach (IRelation relation in relations)
+        bucket.Relations.Add(relation);
+      return bucket;
+    }
+
+    public static IRelationPredicateBucket GetRelationInfo(IEntity2 entity, string fieldName)
+    {
+      var bucket = CreateRelationBucket(entity, fieldName);
       foreach (var entityField2 in entity.PrimaryKeyFields)
         bucket.PredicateExpression.Add(new FieldCompareValuePredicate(entityField2, null, ComparisonOperator.Equal, entityField2.CurrentValue, entity.LLBLGenProEntityName + "__"));
       return bucket;
@@ -1792,7 +1830,8 @@ namespace AW.Helper.LLBL
 
     public static bool FieldIsNavigator(IEntityCore entityCore, string fieldName)
     {
-      var relations = entityCore.GetRelationsForFieldOfType(fieldName);
+      // The interface, as RelationCollection has a different base class from LLBLGen 5.3
+      IRelationCollection relations = entityCore.GetRelationsForFieldOfType(fieldName);
       return relations.Count > 0;
     }
 
@@ -1816,7 +1855,24 @@ namespace AW.Helper.LLBL
     public static IFieldPersistenceInfo GetFieldPersistenceInfo(IDataAccessAdapter dataAccessAdapter, IEntityField2 field)
     {
       var fullListQueryMethod = dataAccessAdapter.GetType().GetMethod("GetFieldPersistenceInfo", BindingFlags.NonPublic | BindingFlags.Instance, null, new[] {typeof(IEntityField2)}, null);
-      return fullListQueryMethod?.Invoke(dataAccessAdapter, new[] {field}) as IFieldPersistenceInfo;
+      if (fullListQueryMethod != null)
+        return fullListQueryMethod.Invoke(dataAccessAdapter, new[] {field}) as IFieldPersistenceInfo;
+
+      // LLBLGen 5.8 removed that method. There is no public way to get the information, so this can break in a later version.
+      var queryCreationManager = GetPrivateFieldValue(dataAccessAdapter, "_queryCreationManager");
+      var persistenceInfoProvider = GetPrivateFieldValue(queryCreationManager, "_persistenceInfoProvider") as PersistenceInfoProviderBase;
+      return persistenceInfoProvider?.GetFieldPersistenceInfo(field.ContainingObjectName, field.Name);
+    }
+
+    private static object GetPrivateFieldValue(object instance, string fieldName)
+    {
+      for (var type = instance?.GetType(); type != null; type = type.BaseType)
+      {
+        var fieldInfo = type.GetField(fieldName, BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+        if (fieldInfo != null)
+          return fieldInfo.GetValue(instance);
+      }
+      return null;
     }
 
     public static IFieldPersistenceInfo GetFieldPersistenceInfoSafely(IDataAccessAdapter dataAccessAdapter, IEntityField2 field)

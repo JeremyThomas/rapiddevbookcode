@@ -5,7 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AW.Tests
 {
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class DataGridViewTest : NUnitFormMSTest
   {
     private DataGridViewTester _dataGridView;

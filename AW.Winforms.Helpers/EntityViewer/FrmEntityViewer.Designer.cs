@@ -43,7 +43,7 @@
       this.dataGridViewTextBoxColumn8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
       this.dataGridViewTextBoxColumn9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
       this.dataGridViewTextBoxColumn10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-      this.ObjectBrowser = new sliver.Windows.Forms.StateBrowser();
+      this.ObjectBrowser = new AW.Winforms.Helpers.Controls.ObjectBrowser();
       this.propertyGrid1 = new AW.Winforms.Helpers.PropGridEx.PropertyGridEx();
       this.panelOptions = new System.Windows.Forms.Panel();
       this.textBoxObjectBeingBrowsed = new System.Windows.Forms.TextBox();
@@ -195,11 +195,10 @@
       this.ObjectBrowser.Dock = System.Windows.Forms.DockStyle.Fill;
       this.ObjectBrowser.Location = new System.Drawing.Point(0, 0);
       this.ObjectBrowser.Name = "ObjectBrowser";
-      this.ObjectBrowser.ObjectToBrowse = null;
       this.ObjectBrowser.Size = new System.Drawing.Size(343, 540);
       this.ObjectBrowser.TabIndex = 0;
       this.toolTip1.SetToolTip(this.ObjectBrowser, "Properties of selected object");
-      this.ObjectBrowser.NodeSelected += new System.EventHandler(this.ObjectBrowser_NodeSelectedAsync);
+      this.ObjectBrowser.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.ObjectBrowser_AfterSelectAsync);
       // 
       // propertyGrid1
       // 
@@ -385,7 +384,7 @@
     private System.Windows.Forms.CheckBox checkBoxShowStaticMembers;
     private System.Windows.Forms.TextBox textBoxObjectBeingBrowsed;
     protected AW.Winforms.Helpers.PropGridEx.PropertyGridEx propertyGrid1;
-    protected sliver.Windows.Forms.StateBrowser ObjectBrowser;
+    protected AW.Winforms.Helpers.Controls.ObjectBrowser ObjectBrowser;
     protected AW.Winforms.Helpers.Controls.GridDataEditor gridDataEditor;
     private System.Windows.Forms.ToolTip toolTip1;
 

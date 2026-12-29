@@ -11,7 +11,7 @@ using View = JesseJohnston.ObjectListView;
 
 namespace AW.DebugVisualizers.Tests
 {
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class ObjectListViewVisualizerTest
   {
     /// <summary>

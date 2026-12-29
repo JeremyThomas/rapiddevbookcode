@@ -27,7 +27,7 @@ namespace AW.Test.Helpers
       numProperties = GetNumberOfColumns<T>(numProperties, ref numFieldsToShow);
       var actual = FrmDataEditor.ShowInGrid(enumerable, dataEditorPersister);
       Application.DoEvents();
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
       TestEditInDataGridView(enumerable, numProperties, numFieldsToShow, dataEditorPersister);
     }

@@ -54,7 +54,6 @@ public partial class Controls_ListPurchaseOrderHistoryInstancesReport : System.W
 	/// <param name="name">the field name mapped on the relation from the containing entity with this entity</param>
 	public void SetContainingEntity(IEntityCore containingEntity, string name)
 	{
-IPredicateExpression dsFilter;
 		switch(containingEntity.LLBLGenProEntityName)
 		{
 			default:

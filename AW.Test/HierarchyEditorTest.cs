@@ -29,7 +29,8 @@ namespace AW.Tests
 
     private static EntityCollectionBase<EmployeeEntity> ToWireUpEntityCollection()
     {
-      var employeeEntities = MetaSingletons.MetaData.Employee.ToEntityCollection();
+      // Not MetaSingletons.MetaData, as other tests can leave a context on it, which shares the entity instances between collections
+      var employeeEntities = new LinqMetaData().Employee.ToEntityCollection();
       return EmployeeEntity.WireUpSelfJoin(employeeEntities).OrderBy(e => e.EmployeeDisplayName).ToEntityCollection();
     }
 
@@ -200,7 +201,7 @@ namespace AW.Tests
     {
       IEnumerable<T> actual = null;
       ModalFormRunner.ShowAndClose(() => actual = ShowHierarchyInTree(enumerable, iDPropertyName, parentIDPropertyName, nameColumn), whileShown);
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       CollectionAssert.AreEqual(enumerable.ToList(), actual.ToList());
       return actual;
     }
@@ -210,7 +211,7 @@ namespace AW.Tests
     {
       IEnumerable<T> actual = null;
       ModalFormRunner.ShowAndClose(() => actual = ShowHierarchyInTree(enumerable, iDPropertyExpression, parentIDPropertyExpression, namePropertyExpression), whileShown);
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       CollectionAssert.AreEqual(enumerable.ToList(), actual.ToList());
       return actual;
     }

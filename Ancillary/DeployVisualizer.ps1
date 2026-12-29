@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $vsMajorVersion = 18 # VS 2026
 
 # Not listed: Microsoft.VisualStudio.DebuggerVisualizers, which VS supplies, and ReportViewer, which is only used for reports.
-$dependencies = 'AW.Helper', 'AW.Winforms.Helpers', 'Dynamic', 'ObjectListView', 'sliver.Windows.Forms.StateBrowser', 'Humanizer',
+$dependencies = 'AW.Helper', 'AW.Winforms.Helpers', 'Dynamic', 'ObjectListView', 'Humanizer',
   'AdvancedDataGridView', 'FastColoredTextBox'
 # Used to run scripts in the query runner. Can't be merged because it references Mono.Posix, which it doesn't come with.
 $unmergeable = 'CSScriptLibrary'
@@ -42,7 +42,7 @@ if (-not $msbuild) { throw 'VS 2026 MSBuild not found' }
 
 # The trailing backslash is doubled so that it doesn't escape the closing quote
 $properties = "-p:Configuration=$Configuration", "-p:SolutionDir=$root\\"
-& $msbuild $Project -restore -p:RestorePackagesConfig=true @properties -v:minimal -nologo
+& $msbuild $Project -restore @properties -v:minimal -nologo
 if ($LASTEXITCODE) { throw "Build failed: $LASTEXITCODE" }
 $target = (& $msbuild $Project -getProperty:TargetPath @properties | Out-String).Trim()
 $outputDir = Split-Path $target
@@ -51,11 +51,12 @@ $dependencyFiles = $dependencies | ForEach-Object { Join-Path $outputDir "$_.dll
 $unmergeableFile = Join-Path $outputDir "$unmergeable.dll"
 if ($MergedName) {
   $merged = Join-Path $outputDir "$MergedName.exe"
-  $ilMerge = Get-ChildItem (Join-Path $root 'packages\ILMerge.*\tools') -Recurse -Filter ILMerge.exe | Select-Object -Last 1
-  if (-not $ilMerge) { throw 'The ILMerge package was not found' }
+  # Defined by the ILRepack package
+  $ilRepack = (& $msbuild $Project -getProperty:ILRepack @properties | Out-String).Trim()
+  if (-not $ilRepack -or -not (Test-Path $ilRepack)) { throw 'The ILRepack package was not found' }
   $framework = Join-Path ${env:ProgramFiles(x86)} 'Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8'
-  & $ilMerge.FullName "/out:$merged" "/targetplatform:v4,$framework" "/lib:$outputDir" "/keyfile:$PSScriptRoot\AdventureWorks.snk" $target @dependencyFiles
-  if ($LASTEXITCODE) { throw "ILMerge failed: $LASTEXITCODE" }
+  & $ilRepack "/out:$merged" "/targetplatform:v4,$framework" "/lib:$outputDir" "/keyfile:$PSScriptRoot\AdventureWorks.snk" $target @dependencyFiles
+  if ($LASTEXITCODE) { throw "ILRepack failed: $LASTEXITCODE" }
   $files = @($merged, $unmergeableFile)
 }
 else {

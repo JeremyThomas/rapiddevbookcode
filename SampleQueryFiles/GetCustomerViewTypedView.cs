@@ -5,13 +5,14 @@ using System.Collections.Generic;
 using System.Linq;
 using AW.Data;
 using AW.Data.Linq;
-using AW.Winforms.Helpers.QueryRunner;
+using AW.Data.Queries;
+using AW.Data.ViewModels;
 
-public class Script : MarshalByRefObject, IQueryScript
+public class Script
 {
   public static IEnumerable Query()
   {
-    return CustomerQueries.GetCustomerViewTypedView(5);
+    return CustomerQueries.GetCustomerViewTypedView(new OrderSearchCriteria(), 5);
   }
 
 }

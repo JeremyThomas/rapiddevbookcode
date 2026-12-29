@@ -1,0 +1,119 @@
+name: Build
+
+on:
+  push:
+    branches: ['LLBL_Pro_v*', 'modernise/**']
+    # Makes a draft release of the LINQPad driver
+    tags: ['driver-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # The image must have Visual Studio 2026. The next step checks that, as GitHub changes what is in it
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find MSBuild
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $msbuild = & $vswhere -latest -version '[18.0,' -requires Microsoft.Component.MSBuild -find 'MSBuild\Current\Bin\MSBuild.exe' | Select-Object -First 1
+          if (-not $msbuild) { throw 'This runner image has no Visual Studio 2026.' }
+          Split-Path $msbuild >> $env:GITHUB_PATH
+
+      # Before the build, as LocalDB can take minutes to start on a runner that is busy, and sometimes fails
+      # (https://github.com/actions/runner-images/issues/8164). Windows PowerShell has the SqlClient that this uses
+      - name: Start LocalDB with Northwind
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          $sqlLocalDB = Get-ChildItem "$env:ProgramFiles\Microsoft SQL Server\*\Tools\Binn\SqlLocalDB.exe" | Sort-Object { [int]$_.Directory.Parent.Parent.Name } | Select-Object -Last 1 -ExpandProperty FullName
+          if (-not $sqlLocalDB) { throw 'This runner image has no LocalDB.' }
+          foreach ($attempt in 1..3) {
+            & $sqlLocalDB start MSSQLLocalDB
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 3) { throw 'LocalDB did not start.' }
+            Start-Sleep -Seconds 10
+          }
+          # LocalDB doesn't get the administrator rights of the runner's user, so that user needs access of its own to the folders with
+          # the databases. WcfHostTests makes a copy below AW.Web.Tests
+          $folder = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'Northwind') | Select-Object -ExpandProperty FullName
+          icacls $folder
+          $user = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          foreach ($path in $folder, 'AW.Web.Tests') {
+            icacls $path /grant "*${user}:(OI)(CI)F" /Q
+            if ($LASTEXITCODE -ne 0) { throw "No access to $path." }
+          }
+          $file = Join-Path $folder 'Northwind.mdf'
+          Copy-Item Databases\NORTHWND.MDF $file
+          Set-ItemProperty $file IsReadOnly $false
+          $connection = New-Object System.Data.SqlClient.SqlConnection 'Data Source=(localdb)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=60'
+          $connection.Open()
+          $command = $connection.CreateCommand()
+          $command.CommandTimeout = 180
+          $command.CommandText = "CREATE DATABASE Northwind ON (FILENAME = '$file') FOR ATTACH_REBUILD_LOG"
+          $command.ExecuteNonQuery() | Out-Null
+          $command.CommandText = 'SELECT CONCAT(CONVERT(varchar(20), SERVERPROPERTY(''ProductVersion'')), '', '', COUNT(*), '' customers'') FROM Northwind.dbo.Customers'
+          $command.ExecuteScalar()
+          $connection.Close()
+
+      - name: Restore
+        run: MSBuild.exe "AW with Everything.slnx" -t:Restore -p:RestorePackagesConfig=true -v:minimal
+
+      # The runner has no LLBLGen Pro designer, so the designer plug-in is built empty.
+      # New warnings fail the build, except the ones about vulnerable packages, as those can start without a change here
+      - name: Build
+        run: MSBuild.exe "AW with Everything.slnx" -m -v:minimal -p:DeployPlugin=false -warnaserror '-warnnotaserror:NU1901;NU1902;NU1903;NU1904'
+
+      - name: Tests that need no database or only Northwind
+        run: ./Ancillary/Invoke-Tests.ps1 -NoDatabase -Northwind -ResultsDirectory "$env:RUNNER_TEMP\tests"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/tests
+          if-no-files-found: ignore
+
+      # Makes nothing on the branches after LLBL_Pro_v5.0
+      - name: Pack the LINQPad driver
+        run: MSBuild.exe AW.LLBLGen.DataContextDriver\AW.LLBLGen.DataContextDriver.csproj -t:PackDriver -m -v:minimal -p:DeployPlugin=false -p:Configuration=Release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linqpad-driver
+          path: AW.LLBLGen.DataContextDriver/bin/Release/*.lpx
+          if-no-files-found: ignore
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/driver-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linqpad-driver
+
+      # A draft, as the tests that need LINQPad or AdventureWorks don't run here
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" *.lpx --draft --verify-tag \
+            --title "LINQPad 5 driver ${GITHUB_REF_NAME#driver-v}" \
+            --notes "For LINQPad 5, and models of LLBLGen Pro 4.2 to 5.13. In LINQPad, choose Add connection, View more drivers, Browse, and select the .lpx file."

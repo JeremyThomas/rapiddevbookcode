@@ -250,7 +250,13 @@ namespace AW.Helper.LLBL
       try
       {
         _cascadeDeletes = cascadeDeletes;
-        return Convert.ToInt32(TransactionController != null && CommitChanges(TransactionController));
+        if (TransactionController != null)
+          return Convert.ToInt32(CommitChanges(TransactionController));
+        // Self-servicing without a transaction. An adapter would be the TransactionController
+        var entity = _entitiesRemovalTracker.Concat(NewEntities).Concat(ExistingEntities).OfType<IEntity>().FirstOrDefault();
+        return entity == null
+          ? 0
+          : Convert.ToInt32(EntityHelper.CommitInNewTransaction(entity.GetEntityFactory().CreateEntityCollection(), CommitChanges));
       }
       finally
       {
@@ -296,7 +302,7 @@ namespace AW.Helper.LLBL
     protected override void OnEntityDelete(IEntityCore toDelete, WorkDataCollector workData)
     {
       if (_cascadeDeletes)
-        foreach (var entityRelation in EntityHelper.GetAllRelationsWhereStartEntityIsPkSide(toDelete))
+        foreach (var entityRelation in EntityHelper.GetAllRelationsWhereStartEntityIsPkSide(toDelete).Where(r => EntityHelper.SupportsDirectDelete(toDelete, r)))
         {
           var cascadeActionType = entityRelation.GetAllFKEntityFieldCoreObjects().All(f => f.IsNullable) ? CascadeActionType.Update : CascadeActionType.Delete;
           workData.Add(entityRelation, cascadeActionType);

@@ -222,7 +222,7 @@ namespace SD.LLBLGen.Pro.DynamicDataSupportClasses
       }
 
       // custom properties
-#warning TODO: add custom property handling code as well. 
+      // TODO: add custom property handling code as well.
 
       _entityFieldProviders = new ReadOnlyCollection<ColumnProvider>(entityFieldProviders);
     }
@@ -345,8 +345,10 @@ namespace SD.LLBLGen.Pro.DynamicDataSupportClasses
         {
           continue;
         }
+        // A subtype has its primary key twice under the same name, first inherited and then its own. Only the first gets here,
+        // so it has to count as the primary key or the subtype has none.
         var toAdd = new LLBLGenProEntityFieldProvider(this, field.DataType, false, field.IsForeignKey,
-                                                      (field.IsPrimaryKey && (field.ActualContainingObjectName == field.ContainingObjectName)),
+                                                      field.IsPrimaryKey,
                                                       field.IsReadOnly, field.MaxLength, field.Name, field.IsNullable, null);
         entityFieldProviders.Add(toAdd);
         _fieldNameToEntityFieldProvider[field.Name] = toAdd;

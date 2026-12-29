@@ -60,7 +60,7 @@ namespace AW.Tests
     /// <summary>
     ///   A test for LoadConfiguration
     /// </summary>
-    [TestCategory("Not Implemented"), TestMethod, Ignore]
+    [TestCategory("Not Implemented"), TestMethod, Ignore("LoadConfiguration doesn't add SQLite as a data source")]
     public void LoadConfigurationTest()
     {
       var dcd = new DataConnectionDialog();
@@ -92,7 +92,7 @@ namespace AW.Tests
       Assert.AreEqual("System.Data.SqlClient", dcd.SelectedDataProvider.Name);
     }
 
-    [TestProperty("Winforms", "Interactive"), TestMethod, Ignore]
+    [TestProperty("Winforms", "Interactive"), TestMethod, Ignore("Needs Visual Studio 2010, and someone to close the dialog")]
     public void VisualStudioDataConnectionDialogTest()
     {
       var dcs = new DataConnectionConfiguration(null);

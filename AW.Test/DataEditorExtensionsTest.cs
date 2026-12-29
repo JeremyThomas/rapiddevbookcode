@@ -292,7 +292,7 @@ namespace AW.Tests
       ModalFormHandler = Handler;
       var actual = ShowInGrid(awDataClassesDataContext.AddressTypes);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
-      Assert.AreEqual(awDataClassesDataContext.AddressTypes, actual);
+      Assert.AreSame(awDataClassesDataContext.AddressTypes, actual);
     }
 
     [TestCategory("Winforms"), TestCategory("Slow"), TestMethod]
@@ -311,7 +311,7 @@ namespace AW.Tests
 
       var xmlDoc = new XmlDocument();
       xmlDoc.LoadXml(xml);
-      TestEditInDataGridView(xmlDoc.FirstChild.ChildNodes, 24, 1);
+      TestEditInDataGridView(xmlDoc.FirstChild.ChildNodes, 24);
     }
 
     [TestCategory("Winforms"), TestCategory("LDAP"), TestCategory("Slow"), TestMethod]
