@@ -272,3 +272,6 @@ __pycache__/
 *.MDF
 *.ldf
 /Northwind/DAL/Northwind2*.llblgenproj
+
+# Output of the AW.WebDbEditor website
+PrecompiledWeb/
