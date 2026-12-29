@@ -1,4 +1,8 @@
 <Project>
+  <PropertyGroup>
+    <!-- Also warn about vulnerable packages that other packages bring in. For .NET Framework the default is only direct references -->
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
   <!-- Only for SDK-style projects. Some projects outside the main solution have the old format. -->
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <TargetFramework>net48</TargetFramework>
