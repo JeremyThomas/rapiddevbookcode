@@ -19,7 +19,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		Ancillary\GlobalAssemblyInfo.cs = Ancillary\GlobalAssemblyInfo.cs
 		Ancillary\GlobalAssemblyVersion.cs = Ancillary\GlobalAssemblyVersion.cs
 		license.md = license.md
-		LocalTestRun.testrunconfig = LocalTestRun.testrunconfig
 		Northwind\DAL\Northwind.llblgenproj = Northwind\DAL\Northwind.llblgenproj
 		Northwind\NorthwindAssemblyInfo.cs = Northwind\NorthwindAssemblyInfo.cs
 		README.md = README.md

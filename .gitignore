@@ -273,5 +273,8 @@ __pycache__/
 *.ldf
 /Northwind/DAL/Northwind2*.llblgenproj
 
+# Visual Studio creates these for the web applications, with a random port
+launchSettings.json
+
 # Output of the AW.WebDbEditor website
 PrecompiledWeb/
