@@ -7,13 +7,13 @@ using AW.Data;
 using AW.Data.Linq;
 using AW.Data.CollectionClasses;
 using AW.Data.EntityClasses;
-using AW.Winforms.Helpers.QueryRunner;
+using AW.Data.Queries;
 
-public class Script : MarshalByRefObject, IQueryScript
+public class Script
 {
   public static IEnumerable Query()
   {
-    return EmployeeEntity.GetEmployees();
+    return LookUpQueries.GetEmployees();
   }
 
 }

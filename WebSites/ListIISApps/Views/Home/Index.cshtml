@@ -61,7 +61,7 @@
                 @Html.DisplayFor(modelItem => item.AuthenticationMode)
             </td>
             <td>
-                @Html.ActionLink("Details", "Details", new {path = item.Application.Path})
+                @Html.ActionLink("Details", "Details", new {path = item.Application.Path, site = item.SiteName})
             </td>
         </tr>
     }

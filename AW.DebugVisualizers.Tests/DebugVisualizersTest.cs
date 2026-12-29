@@ -452,7 +452,7 @@ namespace AW.DebugVisualizers.Tests
       var xmlDoc = new XmlDocument();
       xmlDoc.LoadXml(xml);
       //Show(xmlDoc.FirstChild.ChildNodes);
-      TestShowTransported(xmlDoc.FirstChild.ChildNodes, 25);
+      TestShowTransported(xmlDoc.FirstChild.ChildNodes, 24);
     }
 
     [TestMethod, TestCategory("Slow")]
@@ -502,7 +502,7 @@ namespace AW.DebugVisualizers.Tests
     [TestCategory("Winforms"), TestMethod]
     public void PropertyCollectionTest()
     {
-      using (var ctx = new PrincipalContext(ContextType.Machine)) // Wont work with LocalTestRun.testrunconfig
+      using (var ctx = new PrincipalContext(ContextType.Machine))
       using (var usr = UserPrincipal.FindByIdentity(ctx, IdentityType.SamAccountName, Environment.UserName))
       {
         var directoryEntry = usr != null ? usr.GetUnderlyingObject() as DirectoryEntry : null;

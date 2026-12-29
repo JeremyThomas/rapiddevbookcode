@@ -54,7 +54,6 @@ namespace AW.Winforms.Helpers.EntityViewer
 
     private void FrmEntityViewer_Load(object sender, EventArgs e)
     {
-      //((TreeView) (ObjectBrowser.ActiveControl)).SelectedNode = ((TreeView) (ObjectBrowser.ActiveControl)).TopNode;
       //    propertyGrid1.SelectedObject = ObjectBeingBrowsed;
       //  propertyGrid1.RefreshSelectedObject();
       if (DesignMode)
@@ -93,14 +92,15 @@ namespace AW.Winforms.Helpers.EntityViewer
             gridDataEditor.DataSource = e.NewSelection.Value;
     }
 
-    private async void ObjectBrowser_NodeSelectedAsync(object sender, EventArgs e)
+    private async void ObjectBrowser_AfterSelectAsync(object sender, TreeViewEventArgs e)
     {
       _doingObjectBrowserNodeSelection = true;
       try
       {
-        toolStripStatusLabelSelectePath.Text = (((TreeView) (ObjectBrowser.ActiveControl)).SelectedNode).FullPath;
-        propertyGrid1.SelectedObject = sender;
-        if (!await ShowEnumerable(sender as IEnumerable))
+        toolStripStatusLabelSelectePath.Text = e.Node.FullPath;
+        var selectedValue = ObjectBrowser.SelectedValue;
+        propertyGrid1.SelectedObject = selectedValue;
+        if (!await ShowEnumerable(selectedValue as IEnumerable))
           gridDataEditor.DataSource = null;
       }
       finally

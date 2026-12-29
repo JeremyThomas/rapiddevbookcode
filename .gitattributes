@@ -1,0 +1,10 @@
+# Windows line endings in the working tree, whatever core.autocrlf is.
+# Most files are also stored with CRLF. Git leaves those as they are; don't run "git add --renormalize",
+# as it would change nearly every file and make merges between the version branches conflict.
+* text=auto eol=crlf
+
+# Never convert these, even if they look like text
+*.snk binary
+*.pfx binary
+*.cur binary
+*.ico binary

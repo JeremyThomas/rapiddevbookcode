@@ -116,7 +116,7 @@ namespace AW.Tests
       var expected = enumerable;
       numProperties = GetNumberOfColumns<T>(numProperties, ref numFieldsToShow);
       var actual = ShowSelfServicingInGrid(enumerable, pageSize);
-      Assert.AreEqual(expected, actual);
+      Assert.AreSame(expected, actual);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
     }
 
@@ -132,7 +132,7 @@ namespace AW.Tests
       var expected = enumerable;
       numProperties = GetNumberOfColumns<T>(numProperties, ref numFieldsToShow);
       var actual = ShowInGrid(enumerable, null, pageSize);
-      Assert.AreEqual(expected, actual);
+      Assert.AreSame(expected, actual);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
     }
 
@@ -141,7 +141,7 @@ namespace AW.Tests
       ModalFormHandler = Handler;
       GetNumberOfColumns<T>(numProperties, ref numFieldsToShow);
       var actual = ShowSelfServicingInGrid(enumerable, pageSize);
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
     }
 
@@ -150,7 +150,7 @@ namespace AW.Tests
       ModalFormHandler = Handler;
       GetNumberOfColumns<T>(numProperties, ref numFieldsToShow);
       var actual = ShowInGrid(enumerable, null, pageSize);
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
     }
 

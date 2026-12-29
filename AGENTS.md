@@ -1,6 +1,6 @@
 # RapidDevBookCode
 
-Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, old-style project files, packages.config, MSTest v1. Supported tools are Visual Studio 2026 and LINQPad 5.
+Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest 4. Supported tools are Visual Studio 2026 and LINQPad 5.
 
 ## Branches
 
@@ -21,6 +21,16 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.LLBLGen.Plugins` | LLBLGen designer plug-in |
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
+| `AW.Web.Tests` | Playwright tests of the web applications, and tests of the Northwind WCF hosts |
+
+The projects in the solutions are SDK-style:
+
+- `Directory.Build.props` has the shared settings, `Directory.Build.targets` tells Visual Studio which projects have no tests, `Directory.Packages.props` has the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
+- New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
+- The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
+- `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
+- `AW.Business` is old-style and in no solution, so nothing builds it.
+- `Lib/Test/NUnitForms.dll` is a modified build. Its source was in `nunitforms`, which is only in the Git history since December 2026.
 
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.
 
@@ -29,26 +39,44 @@ Before you change a model, regenerate code, move to another LLBLGen version or w
 In Git Bash, set `MSYS2_ARG_CONV_EXCL='*'` first. `MSBuild.exe` is the one from Visual Studio 2026.
 
 ```
-MSBuild "AW with Everything.sln" -t:Restore -p:RestorePackagesConfig=true
-MSBuild "AW with Everything.sln" -m -p:PreBuildEvent= -p:PostBuildEvent= -p:DeployPlugin=false
+MSBuild "AW with Everything.slnx" -t:Restore -p:RestorePackagesConfig=true
+MSBuild "AW with Everything.slnx" -m -p:DeployPlugin=false
 ```
 
-- The empty build events and `DeployPlugin=false` stop the build from installing the driver, visualizers and plug-in on your machine.
-- The `AW.WebDbEditor` website doesn't build from the command line in a fresh clone: MSBuild doesn't restore its ReportViewer package or copy its `.refresh` DLLs.
+- `DeployPlugin=false` stops the build from installing the LINQPad driver, the LINQPad extensions and the designer plug-in on your machine.
+- `RestorePackagesConfig` is for the `AW.WebDbEditor` website.
+- `Directory.Solution.targets` restores the packages of the `AW.WebDbEditor` website and copies its `.refresh` DLLs. Visual Studio does that itself and ignores the file.
+- `AW.LLBLGen.Plugins` needs the LLBLGen Pro designer of the branch's version. Without it the project builds an empty assembly and gives a warning, or only a message with `-p:DeployPlugin=false`.
+- The solutions build without warnings. The GitHub build treats warnings as errors.
+- `.github/workflows/build.yml` builds that solution on GitHub and runs the tests that need no database or only Northwind.
 
 ## Test
 
-Run the test DLLs in `bin\Debug` with `vstest.console.exe`:
+Build with MSBuild, as `dotnet build` can't build the projects. Then:
+
+```
+Ancillary\Invoke-Tests.ps1
+Ancillary\Invoke-Tests.ps1 -NoDatabase
+Ancillary\Invoke-Tests.ps1 -NoDatabase -Northwind
+Ancillary\Invoke-Tests.ps1 -Project AW.Test -Filter 'TestCategory=LLBLGen bug'
+```
+
+It runs the DLLs one at a time and only fails for a test that isn't a known failure. If you run `vstest.console.exe` yourself, use `/InIsolation`, or the tests can't find their `app.config` and most of them fail. `dotnet test <project> --no-build` works too.
+
 
 | Project | DLL | Needs |
 |---|---|---|
 | `AW.Test` | `AW.Tests.dll` | AdventureWorks |
 | `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
+| `AW.Web.Tests` | `AW.Web.Tests.dll` | AdventureWorks, Northwind, IIS Express, Edge |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
 | `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | |
+| `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
 
 - The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
-- 14 tests in `AW.Tests` are known to fail. Compare with the list in `.claude/skills/llblgen/testing.md` before you look into a failure.
+- No test is known to fail on 5.0. `.claude/skills/llblgen/testing.md` has the expected results, and how the tests for LLBLGen bugs work.
+- `AW.Web.Tests` runs copies of the sites, in its `bin\Debug\Sites`, with the connection string changed to LocalDB. It runs copies of the Northwind WCF hosts too.
+- Put `[TestCategory("No database")]` on a test class or method that needs no database, so that the build on GitHub runs it. Use `Northwind` for one that needs only that database: the build attaches a copy of `Databases/NORTHWND.MDF`. Tests fall back to any LocalDB instance they can find, so passing with a wrong connection string proves nothing.
 - Tests must not wait for a person. Show dialogs through `ModalFormRunner` in `AW.Test.Helper`.
 
 ## Files

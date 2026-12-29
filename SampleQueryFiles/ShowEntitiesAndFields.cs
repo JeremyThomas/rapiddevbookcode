@@ -4,17 +4,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using SD.LLBLGen.Pro.ORMSupportClasses;
-using AW.Business;
 using AW.Data;
 using AW.Data.Linq;
 using AW.Helper.LLBL;
-using AW.Winforms.Helpers.QueryRunner;
 
-public class Script : MarshalByRefObject, IQueryScript
+public class Script
 {
-  public IEnumerable Query()
+  public static IEnumerable Query()
   {
-     AW.Winforms.Helpers.LLBL.FrmEntitiesAndFields.ShowEntitiesAndFields(typeof(AW.Data.EntityClasses.CommonEntityBase), AW.Data.MetaSingletons.MetaData);
+     AW.Winforms.Helpers.LLBL.FrmEntitiesAndFields.ShowEntitiesAndFields(MetaSingletons.MetaData);
+     return null;
   }
 
 }

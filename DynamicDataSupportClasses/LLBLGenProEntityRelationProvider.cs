@@ -145,7 +145,9 @@ namespace SD.LLBLGen.Pro.DynamicDataSupportClasses
           Direction = AssociationDirection.OneToMany;
           break;
         case RelationType.OneToOne:
-          Direction = AssociationDirection.OneToOne;
+          // Dynamic Data makes a foreign key column for both sides of a 1:1 relation, but on the primary key side the foreign
+          // key fields are in the other entity. Show that side as a link to the related entity, as for 1:n.
+          Direction = _entityRelation.StartEntityIsPkSide ? AssociationDirection.OneToMany : AssociationDirection.OneToOne;
           break;
         case RelationType.ManyToMany:
           Direction = AssociationDirection.ManyToMany;

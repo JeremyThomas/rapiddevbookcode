@@ -32,10 +32,7 @@ using LINQPad.Extensibility.DataContext;
 using LINQPad.Extensibility.DataContext.UI;
 using Microsoft.Data.ConnectionUI;
 using Microsoft.Win32;
-using SD.LLBLGen.Pro.LinqSupportClasses;
-using SD.LLBLGen.Pro.ORMSupportClasses;
 using Application = System.Windows.Forms.Application;
-using FieldInfo = System.Reflection.FieldInfo;
 
 namespace AW.LLBLGen.DataContextDriver.Static
 {
@@ -107,9 +104,15 @@ namespace AW.LLBLGen.DataContextDriver.Static
     private readonly bool _isNewConnection;
     private ObservableCollection<ValueTypeWrapper<string>> _additionalAssemblies;
     private bool _providerHasBeenSet;
-    private static readonly Type IdataAccessAdapterType = typeof (IDataAccessAdapter);
-    private static readonly Type IlinqMetaDataType = typeof (ILinqMetaData);
-    private static readonly Type IelementCreatorCoreType = typeof (IElementCreatorCore);
+
+    // Names, not types: LINQPad uses this class before it loads a model, when there is no LLBLGen runtime to load,
+    // and the model's version of the runtime can differ from the one the driver was compiled with.
+    private const string DataAccessAdapterTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.IDataAccessAdapter";
+    private const string ElementCreatorCoreTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.IElementCreatorCore";
+    private const string FunctionMappingStoreTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.FunctionMappingStore";
+    private const string SelfServicingEntityTypeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.EntityBase";
+    internal const string LinqMetaDataTypeName = DomainIsolator.LlblgenProNameSpace + ".LinqSupportClasses.ILinqMetaData";
+
     private static readonly string ORMProfilerPath;
 
     #endregion
@@ -561,34 +564,75 @@ namespace AW.LLBLGen.DataContextDriver.Static
         CxInfo.AppConfigPath = dialog.FileName;
     }
 
-    private static void CheckCustomAssemblyIsTheRightVersion()
+    /// <summary>
+    ///   Gets the public types in the model that implement or derive from a type of the LLBLGen runtime.
+    /// </summary>
+    /// <remarks>
+    ///   Not with LINQPad's own GetCustomTypesInAssembly, as that needs the exact version of everything the model
+    ///   references. Models rely on binding redirects for some, such as those that target .NET Standard.
+    /// </remarks>
+    /// <param name="runtimeTypeName">The full name of the LLBLGen type.</param>
+    /// <param name="loadErrors">
+    ///   Why some types of the model can't be loaded, or null. The caller decides if that matters, as the types it needs
+    ///   may have loaded.
+    /// </param>
+    internal string[] GetModelTypes(string runtimeTypeName, out string loadErrors)
     {
-      var customType = (string) AppDomain.CurrentDomain.GetData("customType");
+      using (var domainIsolator = CreateDomainIsolator())
+      {
+        domainIsolator.Domain.SetData("CustomAssemblyPath", CxInfo.CustomTypeInfo.CustomAssemblyPath);
+        domainIsolator.Domain.SetData("runtimeTypeName", runtimeTypeName);
+        domainIsolator.Domain.DoCallBack(FindModelTypes);
+        loadErrors = (string) domainIsolator.Domain.GetData("errorMessage");
+        return (string[]) domainIsolator.Domain.GetData("types");
+      }
+    }
+
+    private static void FindModelTypes()
+    {
+      var modelPath = (string) AppDomain.CurrentDomain.GetData("CustomAssemblyPath");
+      var runtimeTypeName = (string) AppDomain.CurrentDomain.GetData("runtimeTypeName");
+      var loadedTypes = new Type[0];
+      var errors = new Exception[0];
       try
       {
-        var customAssembly = LoadAssembly((string) AppDomain.CurrentDomain.GetData("CustomAssemblyPath"));
-        var type = customAssembly.GetType(customType);
-        if (!(IlinqMetaDataType.IsAssignableFrom(type) || IelementCreatorCoreType.IsAssignableFrom(type)))
-        {
-          var fullName = type.FullName.IndexOf("Linq", StringComparison.Ordinal) > -1 ? IlinqMetaDataType.FullName : IelementCreatorCoreType.FullName;
-          AppDomain.CurrentDomain.SetData("errorMessage", String.Format("An implementation of {0} was found <{1}>, but it was not for {2}", fullName,
-            type.FullName,
-            Constants.LLBLGenNameVersion));
-          AppDomain.CurrentDomain.SetData("customType", "");
-        }
+        loadedTypes = LoadAssembly(modelPath).GetTypes();
       }
-      catch (FileLoadException e)
+      catch (ReflectionTypeLoadException e)
       {
-        if (e.FileName.Contains(DomainIsolator.LlblgenProNameSpace) && !e.Message.Contains(Constants.LLBLVersion))
-        {
-          var assemblyName = new AssemblyName(e.FileName);
-          AppDomain.CurrentDomain.SetData("errorMessage", String.Format("An implementation of {0} was found <{1}>, but it was not for {2} instead it was for version {3}",
-            IlinqMetaDataType.FullName, customType, Constants.LLBLGenNameVersion,
-            assemblyName.Version));
-          AppDomain.CurrentDomain.SetData("customType", "");
-        }
-        e.LogException();
+        // Go on with the types that did load, as the ones that didn't may not matter
+        loadedTypes = e.Types.Where(t => t != null).ToArray();
+        errors = e.LoaderExceptions;
       }
+      catch (Exception e)
+      {
+        errors = new[] {e};
+      }
+      AppDomain.CurrentDomain.SetData("types", loadedTypes
+        .Where(t => t.IsVisible && t.IsClass && !t.IsAbstract && (t.Implements(runtimeTypeName) || HasBaseType(t, runtimeTypeName)))
+        .Select(t => t.FullName).OrderBy(name => name).ToArray());
+      if (errors.Any())
+        AppDomain.CurrentDomain.SetData("errorMessage", DescribeLoadErrors(modelPath, errors));
+    }
+
+    private static bool HasBaseType(Type type, string baseTypeName)
+    {
+      for (var baseType = type.BaseType; baseType != null; baseType = baseType.BaseType)
+        if (baseType.FullName == baseTypeName)
+          return true;
+      return false;
+    }
+
+    internal static string DescribeLoadErrors(string modelPath, IEnumerable<Exception> errors)
+    {
+      const string runtimeName = DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses";
+      var folder = Path.GetDirectoryName(modelPath);
+      if (!File.Exists(MetaDataHelper.GetAssemblyLocation(folder, runtimeName)))
+        return String.Format("The LLBLGen runtime, {0}.dll, is not in {1}.{2}{2}" +
+                             "The output folder of a class library often doesn't have the packages it uses. " +
+                             "Choose the model in the output folder of an application or test project that uses it instead.",
+          runtimeName, folder, Environment.NewLine);
+      return errors.Select(e => e.Message).Distinct().JoinAsString(Environment.NewLine);
     }
 
     private void BrowseAssembly(object sender, RoutedEventArgs e)
@@ -607,7 +651,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       if (dialog.ShowDialog() == true)
       {
         CxInfo.CustomTypeInfo.CustomAssemblyPath = dialog.FileName;
-        var customTypes = GetLinqMetaDataTypes();
+        var customTypes = GetLinqMetaDataTypes() ?? new string[0];
 
         switch (customTypes.Length)
         {
@@ -627,7 +671,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       if (String.IsNullOrEmpty(CxInfo.CustomTypeInfo.CustomTypeName))
         LLBLConnectionType = LLBLConnectionType.Unknown;
       else
-        LLBLConnectionType = IsSelfServicing(CxInfo)
+        LLBLConnectionType = IsAdapterModel()
           ? LLBLConnectionType == LLBLConnectionType.AdapterFactory
             ? LLBLConnectionType
             : LLBLConnectionType.Adapter
@@ -635,11 +679,22 @@ namespace AW.LLBLGen.DataContextDriver.Static
       OnPropertyChanged("ConnectionTypeVisibility");
     }
 
-    private static bool IsSelfServicing(IConnectionInfo connectionInfo)
+    /// <remarks>
+    ///   Load errors don't matter here, as this is only called for a model with a usable type.
+    /// </remarks>
+    internal bool IsAdapterModel()
     {
-      var selfServicingEntities =
-        connectionInfo.CustomTypeInfo.GetCustomTypesInAssembly(DomainIsolator.LlblgenProNameSpace + ".ORMSupportClasses.EntityBase");
-      return selfServicingEntities.IsNullOrEmpty();
+      return !GetModelTypes(SelfServicingEntityTypeName, out _).Any();
+    }
+
+    /// <summary>
+    ///   Gets the implementations of ILinqMetaData, or those of IElementCreatorCore if there are none.
+    /// </summary>
+    internal string[] GetQueryableTypes(out bool areElementCreators, out string loadErrors)
+    {
+      var linqMetaDataTypes = GetModelTypes(LinqMetaDataTypeName, out loadErrors);
+      areElementCreators = linqMetaDataTypes.Length == 0;
+      return areElementCreators ? GetModelTypes(ElementCreatorCoreTypeName, out loadErrors) : linqMetaDataTypes;
     }
 
     private void ChooseType(object sender, RoutedEventArgs e)
@@ -657,7 +712,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
       }
       var result = (string) Dialogs.PickFromList(TitleChooseCustomType, customTypes);
       if (result != null)
-        SetCustomTypeName(CxInfo.CustomTypeInfo.CustomTypeName);
+        SetCustomTypeName(result);
     }
 
     private string[] GetLinqMetaDataTypes()
@@ -673,11 +728,12 @@ namespace AW.LLBLGen.DataContextDriver.Static
         MessageBox.Show("File '" + CxInfo.CustomTypeInfo.CustomAssemblyPath + "' does not exist.");
         return null;
       }
-      var interfaceTypeName = IlinqMetaDataType.FullName;
       string[] customTypes;
+      bool areElementCreators;
+      string loadErrors;
       try
       {
-        customTypes = CxInfo.CustomTypeInfo.GetCustomTypesInAssembly(interfaceTypeName);
+        customTypes = GetQueryableTypes(out areElementCreators, out loadErrors);
       }
       catch (Exception ex)
       {
@@ -686,32 +742,16 @@ namespace AW.LLBLGen.DataContextDriver.Static
       }
       if (customTypes.Length == 0)
       {
-        interfaceTypeName = IelementCreatorCoreType.FullName;
-        customTypes = CxInfo.CustomTypeInfo.GetCustomTypesInAssembly(interfaceTypeName);
-        if (customTypes.Length == 0)
-          MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData or IElementCreatorCore.",
-            "Wrong Assembly chosen");
-        else
+        if (!String.IsNullOrEmpty(loadErrors))
         {
-          MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData but there is an implementation of IElementCreatorCore.");
+          MessageBox.Show(loadErrors, "Error obtaining custom types");
+          return null;
         }
+        MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData or IElementCreatorCore.",
+          "Wrong Assembly chosen");
       }
-      if (customTypes.Length == 1)
-      {
-        using (var domainIsolator = CreateDomainIsolator())
-        {
-          //domainIsolator.Domain.AssemblyResolve += CurrentDomainAssemblyResolve;
-          domainIsolator.Domain.SetData("customType", customTypes[0]);
-          domainIsolator.Domain.SetData("CustomAssemblyPath", CxInfo.CustomTypeInfo.CustomAssemblyPath);
-          domainIsolator.Domain.DoCallBack(CheckCustomAssemblyIsTheRightVersion);
-          var errorMessage = (string) domainIsolator.Domain.GetData("errorMessage");
-          customTypes[0] = (string) domainIsolator.Domain.GetData("customType");
-          if (!String.IsNullOrEmpty(errorMessage))
-          {
-            MessageBox.Show(errorMessage);
-          }
-        }
-      }
+      else if (areElementCreators)
+        MessageBox.Show("There are no public types in that assembly that implement ILinqMetaData but there is an implementation of IElementCreatorCore.");
       return customTypes;
     }
 
@@ -783,56 +823,22 @@ namespace AW.LLBLGen.DataContextDriver.Static
       }
       catch (FileLoadException e)
       {
-        if (e.FileName.Contains(DomainIsolator.LlblgenProNameSpace) && !e.Message.Contains(Constants.LLBLVersion))
-        {
-          var assemblyName = new AssemblyName(e.FileName);
-          //MessageBox.Show(string.Format("An implementation of {0} was found <{1}>, but it was not for {2}", interfaceTypeName,
-          //                    customType,
-          //                    Constants.LLBLGenNameVersion));
-          //MessageBox.Show(string.Format("An implementation of {0} was found <{1}>, but it was not for {2} instead it was for version {3}",
-          //        IdataAccessAdapterType.FullName, customType, Constants.LLBLGenNameVersion,
-          //        assemblyName.Version));
-          return Enumerable.Empty<string>();
-        }
         e.LogException();
       }
       catch (ReflectionTypeLoadException ex)
       {
-        var loaderException = ex.LoaderExceptions[0];
-        if (loaderException.Message.Contains(DomainIsolator.LlblgenProNameSpace) && !loaderException.Message.Contains(Constants.LLBLVersion))
-          MessageBox.Show(String.Format("The assembly {0} is not for {1}", dataAccessAdapterAssembly.Location, Constants.LLBLGenNameVersion));
-        else
-          //Dialogs.PickFromList("An array of assemblies in this application domain.",
-          //             AppDomain.CurrentDomain.GetAssemblies().OrderBy(a => a.FullName).ToArray());
-          MessageBox.Show(ex.Message + Environment.NewLine + Environment.NewLine +
-                          ex.LoaderExceptions.Select(le => le.Message).Distinct().JoinAsString(Environment.NewLine),
-            "Error obtaining adapter types");
+        MessageBox.Show(ex.Message + Environment.NewLine + Environment.NewLine +
+                        ex.LoaderExceptions.Select(le => le.Message).Distinct().JoinAsString(Environment.NewLine),
+          "Error obtaining adapter types");
       }
       return Enumerable.Empty<string>();
     }
 
     private static IEnumerable<string> GetDataAccessAdapterTypeNames(IEnumerable<Type> types)
     {
-      var implementers = types.FilterByClassIsAssignableTo(IdataAccessAdapterType);
+      var implementers = types.FilterByImplements(DataAccessAdapterTypeName).ToList();
       if (!implementers.Any())
-      {
-        implementers = types.FilterByImplements(IdataAccessAdapterType.FullName);
-        if (implementers.Any())
-        {
-          var implementer = implementers.First();
-
-          var assembly = implementer.GetInterface(IdataAccessAdapterType.FullName).Assembly;
-          var assemblyName = new AssemblyName(assembly.FullName);
-          MessageBox.Show(String.Format("An implementation of {0} was found <{1}>, but it was not for {2} instead it was for version {3}",
-            IdataAccessAdapterType.FullName, implementer.FullName, Constants.LLBLGenNameVersion,
-            assemblyName.Version));
-          implementers = Enumerable.Empty<Type>();
-        }
-        else
-        {
-          MessageBox.Show("There are no public types in that assembly that implement IDataAccessAdapter.");
-        }
-      }
+        MessageBox.Show("There are no public types in that assembly that implement IDataAccessAdapter.");
       return implementers.Select(t => t.FullName);
     }
 
@@ -931,14 +937,8 @@ namespace AW.LLBLGen.DataContextDriver.Static
       }
       catch (ReflectionTypeLoadException ex)
       {
-        var loaderException = ex.LoaderExceptions[0];
-        if (loaderException.Message.Contains(DomainIsolator.LlblgenProNameSpace) && !loaderException.Message.Contains(Constants.LLBLVersion))
-          errorMessage = String.Format("The assembly {0} is not for {1}", assemPath, Constants.LLBLGenNameVersion);
-        else
-          //Dialogs.PickFromList("An array of assemblies in this application domain.",
-          //             AppDomain.CurrentDomain.GetAssemblies().OrderBy(a => a.FullName).ToArray());
-          errorMessage = ex.Message + Environment.NewLine + Environment.NewLine +
-                         ex.LoaderExceptions.Select(le => le.Message).Distinct().JoinAsString(Environment.NewLine);
+        errorMessage = ex.Message + Environment.NewLine + Environment.NewLine +
+                       ex.LoaderExceptions.Select(le => le.Message).Distinct().JoinAsString(Environment.NewLine);
         errorMessageTitle = "Error obtaining adapter types";
       }
       catch (Exception ex)
@@ -1007,22 +1007,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
           var count = validMethods.Count();
           if (count == 1)
           {
-            var methodInfo = validMethods.Single();
-            if (IdataAccessAdapterType.IsAssignableFrom(methodInfo.ReturnType))
-            {
-              AppDomain.CurrentDomain.SetData(ElementNameFactoryMethod, methodInfo.Name);
-            }
-            else
-            {
-              var assembly = methodInfo.ReturnType.GetInterface(IdataAccessAdapterType.FullName).Assembly;
-              var assemblyName = new AssemblyName(assembly.FullName);
-              MessageBox.Show(
-                String.Format(
-                  "A method with a return type of {0} was found <{1}>, but it was not for {2} instead it was for version {3}",
-                  IdataAccessAdapterType.FullName, methodInfo.Name, Constants.LLBLGenNameVersion,
-                  assemblyName.Version));
-              AppDomain.CurrentDomain.SetData(ElementNameFactoryMethod, "");
-            }
+            AppDomain.CurrentDomain.SetData(ElementNameFactoryMethod, validMethods.Single().Name);
           }
           else
           {
@@ -1063,7 +1048,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
         let ps = m.GetParameters()
         where
           ps.Length == 1 && ps.Single().ParameterType == typeof (string) &&
-          m.ReturnType.Implements(IdataAccessAdapterType)
+          (m.ReturnType.FullName == DataAccessAdapterTypeName || m.ReturnType.Implements(DataAccessAdapterTypeName))
         select m;
       return validMethods;
     }
@@ -1106,23 +1091,22 @@ namespace AW.LLBLGen.DataContextDriver.Static
         throw new ApplicationException(String.Format("Factory type: {0} could not be loaded from: {1}!", adapterTypeName,
           factoryAssemblyPath));
       }
-      var functionMappingStoreType = typeof (FunctionMappingStore);
       var memberInfos = adapterType.FindMembers(MemberTypes.Method | MemberTypes.Property | MemberTypes.Field,
-        BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static, ReturnTypeFilter, functionMappingStoreType);
+        BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static, ReturnTypeFilter, FunctionMappingStoreTypeName);
       return memberInfos.FirstOrDefault(m => m.DeclaringType == adapterType);
     }
 
     private static bool ReturnTypeFilter(MemberInfo memberInfo, object filterCriteria)
     {
-      var functionMappingStoreType = (Type) filterCriteria;
+      var typeName = (string) filterCriteria;
       var propertyInfo = memberInfo as PropertyInfo;
-      if (propertyInfo != null && propertyInfo.PropertyType == functionMappingStoreType)
+      if (propertyInfo != null && propertyInfo.PropertyType.FullName == typeName)
         return true;
       var methodInfo = memberInfo as MethodInfo;
-      if (methodInfo != null && methodInfo.ReturnType == functionMappingStoreType)
+      if (methodInfo != null && methodInfo.ReturnType.FullName == typeName)
         return true;
       var fieldInfo = memberInfo as FieldInfo;
-      return fieldInfo != null && fieldInfo.FieldType == functionMappingStoreType;
+      return fieldInfo != null && fieldInfo.FieldType.FullName == typeName;
     }
 
     #endregion

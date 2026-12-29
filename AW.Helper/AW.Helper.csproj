@@ -1,173 +1,54 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{FFC5B55E-9157-4CE6-81BD-E593E4C08422}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>AW.Helper</RootNamespace>
-    <AssemblyName>AW.Helper</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
+    <UseWindowsForms>true</UseWindowsForms>
     <SignAssembly>true</SignAssembly>
-    <AssemblyOriginatorKeyFile>..\Ancillary\AdventureWorks.snk</AssemblyOriginatorKeyFile>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <OldToolsVersion>3.5</OldToolsVersion>
-    <UpgradeBackupLocation />
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
-    <RestorePackages>true</RestorePackages>
-    <SccProjectName>SAK</SccProjectName>
-    <SccLocalPath>SAK</SccLocalPath>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccProvider>SAK</SccProvider>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
-    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Humanizer, Version=2.5.0.0, Culture=neutral, PublicKeyToken=979442b78dfc278e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Humanizer.Core.2.5.16\lib\netstandard1.0\Humanizer.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.VisualStudio.Setup.Configuration.Interop, Version=1.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.VisualStudio.Setup.Configuration.Interop.1.16.30\lib\net35\Microsoft.VisualStudio.Setup.Configuration.Interop.dll</HintPath>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="SD.Tools.BCLExtensions, Version=1.2.2.0, Culture=neutral, PublicKeyToken=a3f87088dcb994e1, processorArchitecture=MSIL">
-      <HintPath>..\packages\SD.Tools.BCLExtensions.1.2.2\lib\net452\SD.Tools.BCLExtensions.dll</HintPath>
-    </Reference>
-    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
-      <HintPath>..\packages\Serilog.2.7.1\lib\net45\Serilog.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.Composition" />
-    <Reference Include="System.ComponentModel.DataAnnotations">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Configuration" />
-    <Reference Include="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Data.Linq" />
-    <Reference Include="System.Data.SqlLocalDb, Version=1.15.0.0, Culture=neutral, PublicKeyToken=9a192a7522c9e1a0, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Data.SqlLocalDb.1.15.0\lib\net40\System.Data.SqlLocalDb.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.IO.Compression" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.ServiceModel" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Data.DataSetExtensions">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
+    <!-- Not part of the build -->
+    <Compile Remove="EnumerableTransporter.cs" />
+    <None Include="EnumerableTransporter.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\Ancillary\GlobalAssemblyInfo.cs">
-      <Link>GlobalAssemblyInfo.cs</Link>
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="..\Ancillary\GlobalAssemblyVersion.cs">
-      <Link>GlobalAssemblyVersion.cs</Link>
+      <Link>Properties\GlobalAssemblyVersion.cs</Link>
     </Compile>
     <Compile Include="..\Ancillary\ToolsAssemblyInfo.cs">
-      <Link>ToolsAssemblyInfo.cs</Link>
+      <Link>Properties\ToolsAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="Annotations\Annotations.cs" />
-    <Compile Include="AnonymousComparer.cs" />
-    <Compile Include="AssemblyFileInfo.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ChannelFactory2.cs" />
-    <Compile Include="CommandToExecutableSQL.cs" />
-    <Compile Include="CSharpSerializer.cs" />
-    <Compile Include="DataEditorPersister.cs" />
-    <Compile Include="DataHelper.cs" />
-    <Compile Include="LinqHelper.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="PropertyDescriptors\ChainingPropertyDescriptor.cs" />
-    <Compile Include="PropertyDescriptors\DictionaryItemMemberDescriptor.cs" />
-    <Compile Include="PropertyDescriptors\FieldMemberDescriptor.cs" />
-    <Compile Include="PropertyDescriptors\FieldsToPropertiesTypeDescriptionProvider.cs" />
-    <Compile Include="PropertyDescriptors\ListItemMemberDescriptor.cs" />
-    <Compile Include="PropertyDescriptors\SubstitutingTypeDescriptor.cs" />
-    <Compile Include="Settings.cs" />
-    <Compile Include="StaticMembersDynamicWrapper.cs" />
-    <Compile Include="TypeConverters\BaseEnumConverter.cs" />
-    <Compile Include="TypeConverters\HumanizedEnumConverter.cs" />
-    <Compile Include="GeneralHelper.cs" />
-    <Compile Include="HiearchicalQueryableExtensions.cs" />
-    <Compile Include="MemberName.cs" />
-    <Compile Include="MetaDataHelper.cs" />
-    <Compile Include="ObjectShredder.cs" />
-    <Compile Include="ProfilerHelper.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="StaticReflection.cs" />
-    <Compile Include="TypeConverters\BaseNumericConverter.cs" />
-    <Compile Include="TypeConverters\SystemTypeConverters.cs" />
-    <Compile Include="TypeConverters\NumericConverters.cs" />
-    <Compile Include="TypeConverters\SpecificTypeConverter.cs" />
-    <Compile Include="TypeConverters\SingleValueCollectionConverter.cs" />
-    <Compile Include="TypeConverters\SystemTypeConverterBase.cs" />
-    <Compile Include="TypeConverters\TypeConverterHelper.cs" />
-    <Compile Include="TypeExtensions.cs" />
-    <Compile Include="ValueTypeWrapper.cs" />
-    <Compile Include="VisualStudioHelper.cs" />
-    <Compile Include="WcfUtility.cs" />
-    <Compile Include="XmlSchemaHelper.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Ancillary\AdventureWorks.snk">
-      <Link>AdventureWorks.snk</Link>
-    </None>
-    <None Include="app.config" />
-    <None Include="packages.config" />
-    <None Include="Properties\Settings.settings">
+    <None Update="Properties\Settings.settings">
       <Generator>PublicSettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.ServiceModel" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Humanizer.Core" />
+    <PackageReference Include="Microsoft.VisualStudio.Setup.Configuration.Interop" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <!-- Embedded so that the visualizers and the LINQPad driver don't have to deploy it -->
+  <Target Name="EmbedSetupInterop" AfterTargets="ResolvePackageDependenciesForBuild">
+    <ItemGroup>
+      <Reference Condition="'%(Reference.NuGetPackageId)' == 'Microsoft.VisualStudio.Setup.Configuration.Interop'" EmbedInteropTypes="true" />
+    </ItemGroup>
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

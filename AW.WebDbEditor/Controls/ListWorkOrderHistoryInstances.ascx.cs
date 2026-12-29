@@ -119,7 +119,6 @@ public partial class Controls_ListWorkOrderHistoryInstances : System.Web.UI.User
 	/// <param name="name">the field name mapped on the relation from the containing entity with this entity</param>
 	public void SetContainingEntity(IEntityCore containingEntity, string name)
 	{
-IPredicateExpression dsFilter;
 		switch(containingEntity.LLBLGenProEntityName)
 		{
 			default:

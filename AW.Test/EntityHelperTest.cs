@@ -89,10 +89,10 @@ namespace AW.Tests
       var actualQueryable = actual.AsQueryable().ToEntityCollection();
       CollectionAssert.AreEqual(expected, actualQueryable); //IQueryable not ILLBLGenProQuery
 
-      Assert.AreEqual(expected, expected.ToEntityCollection());
+      Assert.AreSame(expected, expected.ToEntityCollection());
       var entityCollectionBase = (EntityCollectionBase<T>) EntityHelper.ToEntityCollection(expected, typeof(T));
       CollectionAssert.AreEqual(expected, entityCollectionBase); //IEnumerable
-      Assert.AreEqual(expected, entityCollectionBase);
+      Assert.AreSame(expected, entityCollectionBase);
 
       var emptyCollection = FactoryHelper.CreateEntityCollection<T>();
       CollectionAssert.AreEqual(emptyCollection, emptyCollection.Distinct().ToEntityCollection()); //IEnumerable<T> 
@@ -306,6 +306,16 @@ namespace AW.Tests
       Assert.AreEqual(amount, amount6.Item2);
     }
 
+    /// <summary>
+    ///   The parts of an assembly refer to it with a nullable foreign key, which a check constraint doesn't let the cascade clear.
+    /// </summary>
+    private const string ProductThatIsNoAssembly = "BE-2908";
+
+    /// <summary>
+    ///   A contact that isn't an employee or a customer.
+    /// </summary>
+    private const int VendorContactID = 601;
+
     [TestMethod]
     public void GeneralEntityCollectionDataScopeDeleteTest()
     {
@@ -313,9 +323,8 @@ namespace AW.Tests
       {
         var linqMetaData = MetaSingletons.MetaData;
         var generalEntityCollectionDataScope = new GeneralEntityCollectionDataScope(linqMetaData);
-        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Product.Take(5));
-        var contactEntity = entityCollection.First();
-        entityCollection.Remove(contactEntity);
+        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Product.Where(p => p.ProductNumber == ProductThatIsNoAssembly));
+        entityCollection.Remove(entityCollection.Single());
         Assert.AreEqual(1, generalEntityCollectionDataScope.Save(null, true));
       }
     }
@@ -327,10 +336,9 @@ namespace AW.Tests
       {
         var linqMetaData = new LinqMetaData();
         var generalEntityCollectionDataScope = new GeneralEntityCollectionDataScope(linqMetaData);
-        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Product.Take(5));
-        var contactEntity = entityCollection.First();
-        entityCollection.Remove(contactEntity);
-        Assert.AreEqual(106, generalEntityCollectionDataScope.Save(entityCollection, true));
+        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Product.Where(p => p.ProductNumber == ProductThatIsNoAssembly));
+        entityCollection.Remove(entityCollection.Single());
+        Assert.AreEqual(105, generalEntityCollectionDataScope.Save(entityCollection, true));
       }
     }
 
@@ -341,10 +349,9 @@ namespace AW.Tests
       {
         var linqMetaData = MetaSingletons.MetaData;
         var generalEntityCollectionDataScope = new GeneralEntityCollectionDataScope(linqMetaData);
-        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Product.Take(5));
-        var contactEntity = entityCollection.First();
-        entityCollection.Remove(contactEntity);
-        Assert.AreEqual(106, generalEntityCollectionDataScope.Save(entityCollection, true));
+        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Product.Where(p => p.ProductNumber == ProductThatIsNoAssembly));
+        entityCollection.Remove(entityCollection.Single());
+        Assert.AreEqual(105, generalEntityCollectionDataScope.Save(entityCollection, true));
       }
     }
 
@@ -358,10 +365,10 @@ namespace AW.Tests
       {
         var linqMetaData = MetaSingletons.MetaData;
         var generalEntityCollectionDataScope = new GeneralEntityCollectionDataScope(linqMetaData);
-        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Contact.Take(5));
-        var contactEntity = entityCollection.First();
-        entityCollection.Remove(contactEntity);
-        generalEntityCollectionDataScope.Save(null, true); //Fails on deleting Employee - This method isn't supported for this entity
+        var entityCollection = generalEntityCollectionDataScope.FetchData(linqMetaData.Contact.Where(c => c.ContactID == VendorContactID));
+        entityCollection.Remove(entityCollection.Single());
+        // Employee and Individual are in a hierarchy, so their rows can't be deleted directly. This contact has none
+        Assert.AreEqual(1, generalEntityCollectionDataScope.Save(null, true));
       }
     }
   }

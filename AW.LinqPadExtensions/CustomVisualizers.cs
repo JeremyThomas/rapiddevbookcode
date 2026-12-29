@@ -186,7 +186,7 @@ namespace LINQPad
     /// <summary>
     ///   Browse the properties of an object and any objects it references in the LINQPad output panel.
     /// </summary>
-    /// <remarks>https://rapiddevbookcode.codeplex.com/wikipage?title=ObjectInspector</remarks>
+    /// <remarks>https://github.com/JeremyThomas/rapiddevbookcode/wiki/ObjectInspector</remarks>
     /// <param name="objectToBrowse">The object to browse.</param>
     /// <returns>The object to browse.</returns>
     public static object Inspect(this object objectToBrowse)

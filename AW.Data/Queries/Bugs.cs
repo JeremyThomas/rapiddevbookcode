@@ -95,23 +95,6 @@ namespace AW.Data.Queries
     }
 
     /// <summary>
-    /// Fails with a ORMQueryConstructionException.
-    /// </summary>
-    public static void EmployeeAddressesEmployeeContactIndividuals()
-    {
-      var k=  from EmployeeAddresses in MetaSingletons.MetaData.EmployeeAddress
-             select EmployeeAddresses.Employee.Contact.Individuals;
-
-      k.ToList(); //Application_ThreadException: SD.LLBLGen.Pro.ORMSupportClasses.ORMQueryConstructionException: A nested query relies on a correlation filter which refers to the field 'EmployeeID', however this field wasn't found in the projection of the entity.
-
-      var h = from address in MetaSingletons.MetaData.Address
-              from EmployeeAddresses in address.EmployeeAddresses
-              select EmployeeAddresses.Employee.Contact.Individuals;
-
-      h.ToList();
-    }
-
-    /// <summary>
     /// Test fetching the CustomerID, SalesOrderID, AddressId of all customers which have addresses and may have orders
     /// http://www.llblgen.com/TinyForum/Messages.aspx?ThreadID=14210
     /// </summary>

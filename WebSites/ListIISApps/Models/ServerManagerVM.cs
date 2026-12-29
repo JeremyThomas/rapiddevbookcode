@@ -31,6 +31,8 @@ namespace ListIISApps.Models
       get { return _application; }
     }
 
+    public string SiteName { get; private set; }
+
     public string PhysicalPath
     {
       get { return Environment.ExpandEnvironmentVariables(Application.VirtualDirectories.First().PhysicalPath); }
@@ -199,7 +201,8 @@ namespace ListIISApps.Models
       {
         if (SectionGroups == null) return Enumerable.Empty<ConfigurationSection>();
         //AppDomain.CurrentDomain.AssemblyResolve += MetaDataHelper.LoadedAssemblyResolver;
-        ResolveEventHandler currentDomainOnAssemblyResolve = (sender, args) => MetaDataHelper.LoadFrom(BinPath, args.Name);
+        var binPath = BinPath;
+        ResolveEventHandler currentDomainOnAssemblyResolve = (sender, args) => binPath == null ? null : MetaDataHelper.LoadFrom(binPath, args.Name);
         AppDomain.CurrentDomain.AssemblyResolve += currentDomainOnAssemblyResolve;
         try
         {
@@ -275,8 +278,9 @@ namespace ListIISApps.Models
     {
     }
 
-    private ServerManagerVM(Application application)
+    private ServerManagerVM(string siteName, Application application)
     {
+      SiteName = siteName;
       _application = application;
       Exceptions = new List<Exception>();
       WebConfiguration = application.GetWebConfiguration();
@@ -305,7 +309,7 @@ namespace ListIISApps.Models
     {
       return from site in new ServerManager().Sites
         from application in site.Applications
-        let smvm = new ServerManagerVM(application)
+        let smvm = new ServerManagerVM(site.Name, application)
         where smvm.WebConfiguration != null
         select smvm;
     }

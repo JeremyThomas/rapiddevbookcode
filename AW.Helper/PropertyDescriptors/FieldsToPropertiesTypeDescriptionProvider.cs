@@ -483,7 +483,8 @@ namespace AW.Helper.PropertyDescriptors
       {
         var filtering = attributes != null && attributes.Length > 0;
 
-        foreach (var prop in type.GetProperties(_bindingFlags | BindingFlags.FlattenHierarchy))
+        // Like TypeDescriptor, leave out indexers, as they have no value to show
+        foreach (var prop in type.GetProperties(_bindingFlags | BindingFlags.FlattenHierarchy).Where(p => p.GetIndexParameters().Length == 0))
         {
           var fieldDesc = new MyReflectedPropertyDescriptor(prop);
           if (!filtering || fieldDesc.Attributes.Contains(attributes))

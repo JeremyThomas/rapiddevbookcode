@@ -279,11 +279,18 @@ namespace AW.Helper
       return assembly.GetTypes().Where(x => x.IsInterface).Where(IsServiceContract);
     }
 
+    /// <summary>
+    ///   Creates the service in this process, or a channel to it if usenTier is true or the application doesn't have the
+    ///   service's assembly.
+    /// </summary>
     public static Tuple<T, Action> CreateService<T>(bool usenTier, string serviceAssembly, string serviceImplementationType)
     {
       ChannelFactory<T> channelFactory = null;
       T service;
-      if (usenTier || !File.Exists(serviceAssembly))
+      // Not relative to the current folder, as for a web application that isn't its bin folder
+      var appDomain = AppDomain.CurrentDomain;
+      var serviceAssemblyPath = Path.Combine(appDomain.BaseDirectory, appDomain.RelativeSearchPath ?? "", serviceAssembly);
+      if (usenTier || !File.Exists(serviceAssemblyPath))
       {
         // Open a channel with the WCF service endpoint, and keep it alive till the end of the program.
         //channelFactory = new ChannelFactory<INorthwindService>("WCFServer");
@@ -292,7 +299,7 @@ namespace AW.Helper
       }
       else
       {
-        var objectHandle = Activator.CreateInstanceFrom(serviceAssembly, serviceImplementationType);
+        var objectHandle = Activator.CreateInstance(Path.GetFileNameWithoutExtension(serviceAssembly), serviceImplementationType);
         service = (T) objectHandle.Unwrap();
       }
       return new Tuple<T, Action>(service, () =>

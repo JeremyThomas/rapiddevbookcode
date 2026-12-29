@@ -7,8 +7,7 @@ using SD.LLBLGen.Pro.ORMSupportClasses;
 using AW.Data;
 using AW.Data.Linq;
 using AW.Helper.LLBL;
-using AW.Winforms.Helpers.QueryRunner;
-using AW.Winforms.Helpers.LLBL;
+using AW.Winforms.Helpers.DataEditor;
 
 public class Script
 {
@@ -18,11 +17,7 @@ public class Script
                    where contact.FirstName.Contains("Albert")
                    select contact;
 
-    return contacts.AsEnumerable().ShowInGrid(20);
-    //var t= x.ToList();
-    //return  AW.Winforms.Helpers.AWHelper.ViewInDataGridView(x);
-    //return AW.Winforms.Helpers.AWHelper.EditInDataGridView(t, MetaSingletons.Save, typeof(IEntity));
-    //return AW.Winforms.Helpers.DataEditor.DataEditorExtensions.EditInDataGridView(contacts, EntityHelper.Save, EntityHelper.Delete);
+    return FrmDataEditor.ShowInGrid(contacts, new DataEditorLLBLSelfServicingPersister(), 20);
   }
 
 }

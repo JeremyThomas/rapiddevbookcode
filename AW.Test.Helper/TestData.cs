@@ -6,12 +6,14 @@ using System.DirectoryServices;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Schema;
 using System.Xml.Serialization;
 using AW.Data;
 using AW.Helper.LLBL;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SD.LLBLGen.Pro.ORMSupportClasses;
 
 namespace AW.Test.Helpers
@@ -198,20 +200,30 @@ namespace AW.Test.Helpers
       get { return ThreeStrings.Distinct(); }
     }
 
-    public const string LdapUserName = "guest1";
-    public const string LdapUserNameWildCard = "guest*";
+    public const string LdapUserName = "einstein";
+    public const string LdapUserNameWildCard = "n*";
 
     /// <summary>
-    /// Creates the LDAP directory entry. LDAP://www.zflexldap.com"
+    /// Connects to a public LDAP test server. Skips the test when the server can't be reached.
     /// </summary>
     /// <remarks>
-    /// http://www.zflexldapadministrator.com/index.php/blog/82-free-online-ldap
-    /// http://www.forumsys.com/en/tutorials/integration-how-to/ldap/online-ldap-test-server/
+    /// https://www.forumsys.com/2022/05/10/online-ldap-test-server/
     /// </remarks>
     /// <returns></returns>
     public static DirectoryEntry CreateLdapDirectoryEntry()
     {
-      return new DirectoryEntry("LDAP://www.zflexldap.com", "cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com", "zflexpass", AuthenticationTypes.None);
+      const int serverDown = unchecked((int) 0x8007203A);
+      var entry = new DirectoryEntry("LDAP://ldap.forumsys.com/dc=example,dc=com", "cn=read-only-admin,dc=example,dc=com", "password", AuthenticationTypes.None);
+      try
+      {
+        entry.RefreshCache(); // Connects
+        return entry;
+      }
+      catch (COMException e) when (e.ErrorCode == serverDown)
+      {
+        entry.Dispose();
+        throw new AssertInconclusiveException("The LDAP test server can't be reached: " + e.Message, e);
+      }
     }
   }
 

@@ -90,7 +90,7 @@ namespace AW.Winforms.Helpers.Forms
 
     public static void ShowAboutBox(IWin32Window owner = null)
     {
-      ShowAboutBox(owner, Environment.NewLine + Environment.NewLine + "https://rapiddevbookcode.codeplex.com/documentation" + Environment.NewLine);
+      ShowAboutBox(owner, Environment.NewLine + Environment.NewLine + "https://github.com/JeremyThomas/rapiddevbookcode/wiki/Documentation" + Environment.NewLine);
     }
 
     public static void ShowAboutBoxWithVersion(IWin32Window owner, string productVersion, params object[] lines)

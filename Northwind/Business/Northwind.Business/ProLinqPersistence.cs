@@ -62,7 +62,10 @@ namespace Northwind.Business
     public void Commit()
     {
       if (_unitOfWork != null)
+      {
         _persistence.Commit(_unitOfWork);
+        _unitOfWork = null;
+      }
     }
 
     private IEnumerable<PropertyInfo> _queryables;

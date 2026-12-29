@@ -9,49 +9,49 @@ namespace AW.Tests
   ///   http://pastebin.com/j0neZ478
   ///   http://joelabrahamsson.com/entry/getting-property-and-method-names-using-static-reflection-in-c-sharp
   /// </summary>
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class MemberNameTest
   {
     [TestMethod]
     public void FindsTheNameOfAVoidMethod()
     {
       var name = MemberName.For((List<string> x) => x.Reverse());
-      Assert.AreEqual(name, "Reverse");
+      Assert.AreEqual("Reverse", name);
     }
 
     [TestMethod]
     public void FindsTheNameOfAMethodReturningValue()
     {
       var name = MemberName.For((string x) => x.GetHashCode());
-      Assert.AreEqual(name, "GetHashCode");
+      Assert.AreEqual("GetHashCode", name);
     }
 
     [TestMethod]
     public void FindsTheNameOfAProperty()
     {
       var name = MemberName.For((string x) => x.Length);
-      Assert.AreEqual(name, "Length");
+      Assert.AreEqual("Length", name);
     }
 
     [TestMethod]
     public void FindsTheNameOfAMethodWithArguments()
     {
       var name = MemberName.For((string x) => x.LastIndexOf(','));
-      Assert.AreEqual(name, "LastIndexOf");
+      Assert.AreEqual("LastIndexOf", name);
     }
 
     [TestMethod]
     public void FindsTheNameOfAStaticMethod()
     {
       var name = MemberName.For(() => Console.WriteLine());
-      Assert.AreEqual(name, "WriteLine");
+      Assert.AreEqual("WriteLine", name);
     }
 
     [TestMethod]
     public void FindsTheNameOfAStaticProperty()
     {
       var name = MemberName.For(() => string.Empty);
-      Assert.AreEqual(name, "Empty");
+      Assert.AreEqual("Empty", name);
     }
 
     //[TestMethod]
@@ -65,7 +65,7 @@ namespace AW.Tests
     public void CanUseInstanceToGetMemberName()
     {
       var dummy = new Dummy();
-      Assert.AreEqual(dummy.Method(), "Method");
+      Assert.AreEqual("Method", dummy.Method());
     }
 
     private class Dummy

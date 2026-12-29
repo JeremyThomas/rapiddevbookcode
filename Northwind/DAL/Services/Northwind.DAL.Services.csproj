@@ -1,133 +1,40 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>8.0.30703</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{D2CBE87C-3EFC-40FA-AE82-1ED67C226AE5}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Northwind.DAL.Services</RootNamespace>
-    <AssemblyName>Northwind.DAL.Services</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
-    <SccProjectName>SAK</SccProjectName>
-    <SccLocalPath>SAK</SccLocalPath>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccProvider>SAK</SccProvider>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Microsoft.Data.Edm, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\Microsoft.Data.Edm.5.8.4\lib\net40\Microsoft.Data.Edm.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.OData, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\Microsoft.Data.OData.5.8.4\lib\net40\Microsoft.Data.OData.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.Services, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\Microsoft.Data.Services.5.8.4\lib\net40\Microsoft.Data.Services.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.Services.Client, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\Microsoft.Data.Services.Client.5.8.4\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
-    </Reference>
-    <Reference Include="SD.LLBLGen.Pro.ODataSupportClasses, Version=5.0.0.0, Culture=neutral, PublicKeyToken=ca73b74ba4e3ff27, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Lib\SD.LLBLGen.Pro.ODataSupportClasses.dll</HintPath>
-    </Reference>
-    <Reference Include="SD.LLBLGen.Pro.ORMSupportClasses, Version=5.2.0.0, Culture=neutral, PublicKeyToken=ca73b74ba4e3ff27, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\SD.LLBLGen.Pro.ORMSupportClasses.5.2.8\lib\net45\SD.LLBLGen.Pro.ORMSupportClasses.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.ServiceModel" />
-    <Reference Include="System.Spatial, Version=5.8.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\..\..\packages\System.Spatial.5.8.4\lib\net40\System.Spatial.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml" />
+    <!-- Not part of the build -->
+    <Compile Remove="RemoteAdapter.cs" />
+    <None Include="RemoteAdapter.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\..\Ancillary\GlobalAssemblyInfo.cs">
-      <Link>GlobalAssemblyInfo.cs</Link>
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="..\..\..\Ancillary\GlobalAssemblyVersion.cs">
-      <Link>GlobalAssemblyVersion.cs</Link>
+      <Link>Properties\GlobalAssemblyVersion.cs</Link>
     </Compile>
     <Compile Include="..\..\NorthwindAssemblyInfo.cs">
-      <Link>NorthwindAssemblyInfo.cs</Link>
+      <Link>Properties\NorthwindAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="Factories.cs" />
-    <Compile Include="NorthwindODataService .cs" />
-    <Compile Include="NorthwindPersistence.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\AW.Helper.LLBL\AW.Helper.LLBL.csproj">
-      <Project>{7919c746-73f3-4279-a53b-cc6c08f42318}</Project>
-      <Name>AW.Helper.LLBL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\AW.Helper\AW.Helper.csproj">
-      <Project>{FFC5B55E-9157-4CE6-81BD-E593E4C08422}</Project>
-      <Name>AW.Helper</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Dm.Persistence\Dm.Persistence.csproj">
-      <Project>{3CEACAB5-02F5-42C5-8929-A318E8C5B0B8}</Project>
-      <Name>Dm.Persistence</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Dm\Dm.csproj">
-      <Project>{625D2CF1-3929-4987-A069-6CCA00561AE7}</Project>
-      <Name>Dm</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Northwind.DAL.csproj">
-      <Project>{24fa312c-06e0-462d-97fa-709ac20d09ef}</Project>
-      <Name>Northwind.DAL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Oracle %28ODP.NET%29\Northwind.DAL.Oracle.csproj">
-      <Project>{D58E3608-5E8C-4CDD-96AB-621AB93B2D45}</Project>
-      <Name>Northwind.DAL.Oracle</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\SQL Server %28SqlClient%29\Northwind.DAL.SqlServer.csproj">
-      <Project>{0AAD790B-15C7-4119-9987-3137A0BB20B9}</Project>
-      <Name>Northwind.DAL.SqlServer</Name>
-    </ProjectReference>
+    <Reference Include="SD.LLBLGen.Pro.ODataSupportClasses">
+      <HintPath>..\..\..\Lib\SD.LLBLGen.Pro.ODataSupportClasses.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\Ancillary\AdventureWorks.snk">
-      <Link>AdventureWorks.snk</Link>
-    </None>
-    <None Include="app.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="packages.config" />
+    <PackageReference Include="Microsoft.Data.Services" />
+    <PackageReference Include="Microsoft.Data.Services.Client" />
+    <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\AW.Helper.LLBL\AW.Helper.LLBL.csproj" />
+    <ProjectReference Include="..\..\..\AW.Helper\AW.Helper.csproj" />
+    <ProjectReference Include="..\..\Dm.Persistence\Dm.Persistence.csproj" />
+    <ProjectReference Include="..\..\Dm\Dm.csproj" />
+    <ProjectReference Include="..\Northwind.DAL.csproj" />
+    <ProjectReference Include="..\Oracle (ODP.NET)\Northwind.DAL.Oracle.csproj" />
+    <ProjectReference Include="..\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj" />
+  </ItemGroup>
 </Project>

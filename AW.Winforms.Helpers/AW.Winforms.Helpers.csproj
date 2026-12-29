@@ -1,462 +1,94 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{D8041984-1823-4672-9B6E-3E99AB6A3A7A}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>AW.Winforms.Helpers</RootNamespace>
-    <AssemblyName>AW.Winforms.Helpers</AssemblyName>
-    <FileUpgradeFlags>
-    </FileUpgradeFlags>
-    <OldToolsVersion>3.5</OldToolsVersion>
-    <UpgradeBackupLocation>
-    </UpgradeBackupLocation>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
     <SignAssembly>true</SignAssembly>
-    <PublishUrl>http://localhost/href.Controls/</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Web</InstallFrom>
-    <UpdateEnabled>true</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>true</IsWebBootstrapper>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
-    <AssemblyOriginatorKeyFile>..\Ancillary\AdventureWorks.snk</AssemblyOriginatorKeyFile>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
-    <RestorePackages>true</RestorePackages>
-    <SccProjectName>%24/RapidDevBookCode/LLBL Pro v4.2/AW.Winforms.Helpers</SccProjectName>
-    <SccLocalPath>.</SccLocalPath>
-    <SccAuxPath>https://tfs.codeplex.com/tfs/tfs01</SccAuxPath>
-    <SccProvider>{4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}</SccProvider>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
-    <LangVersion>5</LangVersion>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
-    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AdvancedDataGridView, Version=0.1.0.10, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Lib\AdvancedDataGridView.dll</HintPath>
-    </Reference>
-    <Reference Include="CSScriptLibrary, Version=3.27.2.0, Culture=neutral, PublicKeyToken=70fcc3d18c749033, processorArchitecture=MSIL">
-      <HintPath>..\packages\CS-Script.bin.3.27.2.0\lib\net45\CSScriptLibrary.dll</HintPath>
-    </Reference>
-    <Reference Include="Dynamic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=68293a411f0cabcc, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\DynamicQuery.1.0\lib\35\Dynamic.dll</HintPath>
-    </Reference>
-    <Reference Include="FastColoredTextBox, Version=2.16.24.0, Culture=neutral, PublicKeyToken=fb8aa12b994ef61b, processorArchitecture=MSIL">
-      <HintPath>..\packages\FCTB.2.16.24\lib\FastColoredTextBox.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.Data.ConnectionUI, Version=0.0.0.0, Culture=neutral, PublicKeyToken=f4ca07f51760da93, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\DataConnectionDialog.1.2\Lib\Microsoft.Data.ConnectionUI.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Data.ConnectionUI.Dialog, Version=0.0.0.0, Culture=neutral, PublicKeyToken=f4ca07f51760da93, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\DataConnectionDialog.1.2\Lib\Microsoft.Data.ConnectionUI.Dialog.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.900.148\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.ReportViewer.WinForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.900.148\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.1016.290\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.VisualBasic" />
-    <Reference Include="Mono.CSharp, Version=4.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
-      <HintPath>..\packages\CS-Script.bin.3.27.2.0\lib\net45\Mono.CSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="PresentationCore" />
-    <Reference Include="PresentationFramework" />
-    <Reference Include="Serilog, Version=2.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
-      <HintPath>..\packages\Serilog.2.7.1\lib\net45\Serilog.dll</HintPath>
-    </Reference>
-    <Reference Include="sliver.Windows.Forms.StateBrowser, Version=2.0.0.0, Culture=neutral, PublicKeyToken=34afe62596d00324, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Lib\sliver.Windows.Forms.StateBrowser.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Data" />
-    <Reference Include="System.Data.DataSetExtensions">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Data.Linq" />
-    <Reference Include="System.DirectoryServices" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.ServiceModel" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xaml" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="WindowsBase" />
+    <!-- Not part of the build -->
+    <Compile Remove="Controls\DropDownTypeEditor.cs" />
+    <None Include="Controls\DropDownTypeEditor.cs" />
+    <Compile Remove="Controls\FieldTypeEditor.cs" />
+    <None Include="Controls\FieldTypeEditor.cs" />
+    <Compile Remove="Hosting\PropertyValueUIService.cs" />
+    <None Include="Hosting\PropertyValueUIService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\Ancillary\GlobalAssemblyInfo.cs">
-      <Link>GlobalAssemblyInfo.cs</Link>
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="..\Ancillary\GlobalAssemblyVersion.cs">
-      <Link>GlobalAssemblyVersion.cs</Link>
+      <Link>Properties\GlobalAssemblyVersion.cs</Link>
     </Compile>
     <Compile Include="..\Ancillary\ToolsAssemblyInfo.cs">
-      <Link>ToolsAssemblyInfo.cs</Link>
+      <Link>Properties\ToolsAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="AWHelper.cs" />
-    <Compile Include="ConnectionUI\DataConnectionConfiguration.cs" />
-    <Compile Include="ConnectionUI\IDataConnectionConfiguration.cs" />
-    <Compile Include="ConnectionUI\SqlCeDataProvider\SqlCeConnection.cs" />
-    <Compile Include="ConnectionUI\SqlCeDataProvider\SqlCeConnectionProperties.cs" />
-    <Compile Include="ConnectionUI\SqlCeDataProvider\SqlCeConnectionUIControl.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="ConnectionUI\SqlCeDataProvider\SqlCeConnectionUIControl.Designer.cs">
-      <DependentUpon>SqlCeConnectionUIControl.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\DataGridViewDateTimeColumn.cs" />
-    <Compile Include="Controls\HierarchyEditor.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controls\HierarchyEditor.Designer.cs">
-      <DependentUpon>HierarchyEditor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\DataTreeView.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Controls\GridDataEditor.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controls\GridDataEditor.Designer.cs">
-      <DependentUpon>GridDataEditor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\CSharpEditor.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controls\CSharpEditor.Designer.cs">
-      <DependentUpon>CSharpEditor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\ToolStripCheckBox.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Controls\ToolStripNumericUpDown.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="DataEditor\FrmDataEditor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="DataEditor\FrmDataEditor.Designer.cs">
-      <DependentUpon>FrmDataEditor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="BindingListHelper.cs" />
-    <Compile Include="Forms\AboutBox.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\AboutBox.Designer.cs">
-      <DependentUpon>AboutBox.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\FormDebuggerVisualizerInstaller.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\FormDebuggerVisualizerInstaller.Designer.cs">
-      <DependentUpon>FormDebuggerVisualizerInstaller.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\TextEditor.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\TextEditor.designer.cs">
-      <DependentUpon>TextEditor.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\WCFServiceManager.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\WCFServiceManager.Designer.cs">
-      <DependentUpon>WCFServiceManager.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmPersistantLocation.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmPersistantLocation.Designer.cs">
-      <DependentUpon>FrmPersistantLocation.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Controls\UsrCntrlThreePanelBase.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Controls\UsrCntrlThreePanelBase.Designer.cs">
-      <DependentUpon>UsrCntrlThreePanelBase.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmThreePanelBase.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmThreePanelBase.Designer.cs">
-      <DependentUpon>FrmThreePanelBase.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Misc\ConvertersAndDescriptors.cs" />
-    <Compile Include="QueryRunner\FrmQueryRunner.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="QueryRunner\FrmQueryRunner.Designer.cs">
-      <DependentUpon>FrmQueryRunner.cs</DependentUpon>
-    </Compile>
-    <Compile Include="QueryRunner\QueryRunner.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="QueryRunner\QueryRunner.Designer.cs">
-      <DependentUpon>QueryRunner.cs</DependentUpon>
-    </Compile>
-    <Compile Include="EntityViewer\FrmEntityViewer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="EntityViewer\FrmEntityViewer.Designer.cs">
-      <DependentUpon>FrmEntityViewer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Hosting\DummySite.cs" />
-    <Compile Include="Misc\Inflector.cs" />
-    <Compile Include="MostRecentlyUsedHandler\MRUHandler.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="MostRecentlyUsedHandler\MRUListFile.Designer.cs">
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="MostRecentlyUsedHandler\MRUListFile.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>MRUListFile.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Properties\Resources.Designer.cs">
+    <Compile Update="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Properties\Settings.Designer.cs">
+    <Compile Update="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="PropGridEx\PropertyGridEx.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="PropGridEx\RawMemberTab.cs" />
-    <Compile Include="Reporting\FrmReportViewer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Reporting\FrmReportViewer.designer.cs">
-      <DependentUpon>FrmReportViewer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Reporting\RdlGenerator.cs" />
-    <Compile Include="Reporting\ReportDefinition.cs" />
-    <Compile Include="Reporting\ReportOptionsDialog.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Reporting\ReportOptionsDialog.designer.cs">
-      <DependentUpon>ReportOptionsDialog.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Reporting\TableRdlGenerator.cs" />
-    <Compile Include="TextBoxTraceListener.cs" />
-    <Compile Include="WindowPlacement.cs" />
-    <Compile Include="WindowSettings.cs" />
-    <Compile Include="WPF\AnyConverter.cs" />
-    <Compile Include="WPF\AWVisualTreeHelper.cs" />
-    <Compile Include="WPF\EnumerationExtension.cs" />
-    <Compile Include="WPF\ConcreteLinkedConverters.cs" />
-    <Compile Include="WPF\EnumToBooleanConverter.cs" />
-    <Compile Include="WPF\LinkedConverter.cs" />
-    <Compile Include="WPF\StringToTypeConverter.cs" />
-    <Compile Include="WPF\UniversalValueConverter.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="ConnectionUI\SqlCeDataProvider\SqlCeConnectionUIControl.resx">
-      <DependentUpon>SqlCeConnectionUIControl.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controls\HierarchyEditor.resx">
-      <DependentUpon>HierarchyEditor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controls\DataTreeView.resx">
-      <DependentUpon>DataTreeView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controls\GridDataEditor.resx">
-      <DependentUpon>GridDataEditor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controls\CSharpEditor.resx">
-      <DependentUpon>CSharpEditor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="DataEditor\FrmDataEditor.resx">
-      <DependentUpon>FrmDataEditor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\AboutBox.resx">
-      <DependentUpon>AboutBox.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\FormDebuggerVisualizerInstaller.resx">
-      <DependentUpon>FormDebuggerVisualizerInstaller.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\TextEditor.resx">
-      <DependentUpon>TextEditor.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\WCFServiceManager.resx">
-      <DependentUpon>WCFServiceManager.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmPersistantLocation.resx">
-      <DependentUpon>FrmPersistantLocation.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Controls\UsrCntrlThreePanelBase.resx">
-      <DependentUpon>UsrCntrlThreePanelBase.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmThreePanelBase.resx">
-      <DependentUpon>FrmThreePanelBase.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="QueryRunner\FrmQueryRunner.resx">
-      <DependentUpon>FrmQueryRunner.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="QueryRunner\QueryRunner.resx">
-      <DependentUpon>QueryRunner.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="EntityViewer\FrmEntityViewer.resx">
-      <DependentUpon>FrmEntityViewer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="MostRecentlyUsedHandler\MRUHandler.resx">
-      <DependentUpon>MRUHandler.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <SubType>Designer</SubType>
+    <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reporting\FrmReportViewer.resx">
-      <DependentUpon>FrmReportViewer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reporting\ReportOptionsDialog.resx">
-      <DependentUpon>ReportOptionsDialog.cs</DependentUpon>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\Ancillary\AdventureWorks.snk">
-      <Link>AdventureWorks.snk</Link>
-    </None>
-    <None Include="app.config" />
-    <None Include="MostRecentlyUsedHandler\MRUListFile.xsc">
+    <None Update="MostRecentlyUsedHandler\MRUListFile.xsc">
       <DependentUpon>MRUListFile.xsd</DependentUpon>
     </None>
-    <None Include="MostRecentlyUsedHandler\MRUListFile.xsd">
+    <None Update="MostRecentlyUsedHandler\MRUListFile.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>MRUListFile.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
     </None>
-    <None Include="MostRecentlyUsedHandler\MRUListFile.xss">
+    <None Update="MostRecentlyUsedHandler\MRUListFile.xss">
       <DependentUpon>MRUListFile.xsd</DependentUpon>
     </None>
-    <None Include="MostRecentlyUsedHandler\MRUListFile.xsx">
+    <None Update="MostRecentlyUsedHandler\MRUListFile.xsx">
       <DependentUpon>MRUListFile.xsd</DependentUpon>
     </None>
-    <None Include="packages.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Properties\Settings.settings">
+    <None Update="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework Client Profile</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
+    <Reference Include="AdvancedDataGridView">
+      <HintPath>..\Lib\AdvancedDataGridView.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.ServiceModel" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\AW.Helper\AW.Helper.csproj">
-      <Project>{FFC5B55E-9157-4CE6-81BD-E593E4C08422}</Project>
-      <Name>AW.Helper</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ObjectListView\ObjectListView.csproj">
-      <Project>{3A62F36D-4E53-4532-B9EF-3B303A578B5E}</Project>
-      <Name>ObjectListView</Name>
-    </ProjectReference>
+    <!-- Private, so that projects that use this one only get the DLLs it needs and not all of the package's.
+         The LINQPad driver deploys everything in its output folder. -->
+    <PackageReference Include="CS-Script.bin" PrivateAssets="all" />
+    <PackageReference Include="DataConnectionDialog" />
+    <PackageReference Include="DynamicQuery" />
+    <PackageReference Include="FCTB" />
+    <!-- Only needed for CS-Script's Roslyn engine, which isn't used -->
+    <PackageReference Include="Microsoft.CodeAnalysis.Common;Microsoft.CodeAnalysis.CSharp;Microsoft.CodeAnalysis.CSharp.Scripting;Microsoft.CodeAnalysis.Scripting.Common;System.Collections.Immutable" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.SqlServer.Types" />
+    <PackageReference Include="Serilog" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="MostRecentlyUsedHandler\MRUHandler.bmp" />
-    <None Include="Resources\startwithoutdebugging_6556.png" />
-    <None Include="Resources\unsure.gif" />
-    <None Include="Resources\undo_16x16.png" />
-    <None Include="Resources\smile_16x16.png" />
-    <None Include="Resources\sad_16x16.png" />
-    <None Include="Resources\rolleyes.gif" />
-    <None Include="Resources\redo_16x16.png" />
-    <None Include="Resources\property.png" />
-    <None Include="Resources\backward0_16x16.png" />
-    <None Include="Resources\bookmark--plus.png" />
-    <None Include="Resources\box.png" />
-    <None Include="Resources\bye.gif" />
-    <None Include="Resources\class_libraries.png" />
-    <None Include="Resources\edit-padding-top.png" />
-    <None Include="Resources\forward_16x16.png" />
-    <None Include="Resources\layer--minus.png" />
-    <None Include="Resources\layer--plus.png" />
-    <None Include="Resources\lightning.png" />
-    <None Include="Resources\lol.gif" />
-    <Content Include="Resources\Members.png" />
+    <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />
+    <ProjectReference Include="..\ObjectListView\ObjectListView.csproj" />
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

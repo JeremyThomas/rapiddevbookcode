@@ -7,7 +7,7 @@ using ObjectAsSourceCodeVisualizer;
 
 namespace AW.DebugVisualizers.Tests
 {
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class ObjectSourceVisualizerTest
   {
     private static readonly List<Version> Versions = new List<Version> {new Version(1, 0), new Version(2, 0)};
