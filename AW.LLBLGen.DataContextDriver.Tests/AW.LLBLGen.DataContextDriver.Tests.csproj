@@ -48,7 +48,9 @@
     <PackageReference Include="FluentAssertions" />
     <PackageReference Include="LINQPad" ExcludeAssets="all" GeneratePathProperty="true" />
     <PackageReference Include="Moq" />
-    <PackageReference Include="MSTest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
   </ItemGroup>
   <ItemGroup>

@@ -44,7 +44,9 @@
     <PackageReference Include="fasterflect" />
     <PackageReference Include="FluentAssertions" />
     <PackageReference Include="Humanizer.Core" />
-    <PackageReference Include="MSTest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
     <PackageReference Include="SD.LLBLGen.Pro.DQE.SqlServer" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
     <PackageReference Include="SD.Tools.Algorithmia" />

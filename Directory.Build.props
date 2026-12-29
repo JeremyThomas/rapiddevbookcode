@@ -9,7 +9,7 @@
     <!-- Name a form's resources after its class, not its file. The default is only on for .NET Core -->
     <EmbeddedResourceUseDependentUponConvention>true</EmbeddedResourceUseDependentUponConvention>
     <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Ancillary\AdventureWorks.snk</AssemblyOriginatorKeyFile>
-    <!-- ILMerge can't read portable symbols -->
+    <!-- Chosen for ILMerge, which couldn't read portable symbols. ILRepack can -->
     <DebugType>full</DebugType>
     <!-- For the web applications. The default packages of MSBuild.SDK.SystemWeb replace the compiler and need changes in web.config -->
     <ExcludeSDKDefaultPackages>true</ExcludeSDKDefaultPackages>

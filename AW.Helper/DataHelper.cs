@@ -4,7 +4,6 @@ using System.Data;
 using System.Data.Common;
 using System.Data.OleDb;
 using System.Data.SqlClient;
-using System.Data.SqlLocalDb;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -382,8 +381,7 @@ namespace AW.Helper
 
     public static IEnumerable<string> GetSqlLocalDBInstanceNames()
     {
-      var sqlLocalDbProvider = new SqlLocalDbProvider();
-      return sqlLocalDbProvider.GetInstances().Where(sldb => !sldb.ConfigurationCorrupt).OrderByDescending(sldb => sldb.IsRunning).Select(GetInstanceName);
+      return SqlLocalDb.GetInstances().Where(sldb => !sldb.ConfigurationCorrupted).OrderByDescending(sldb => sldb.IsRunning).Select(sldb => LocalDBInstancePrefix + sldb.Name);
     }
 
     /// <summary>
@@ -400,11 +398,6 @@ namespace AW.Helper
     ///   Microsoft\Microsoft SQL Server\Instance Names\SQL
     /// </summary>
     private const string MicrosoftMicrosoftSQLServerInstanceNamesSQL = @"Microsoft\Microsoft SQL Server\Instance Names\SQL";
-
-    private static string GetInstanceName(ISqlLocalDbInstanceInfo localDbInstanceDataSource)
-    {
-      return LocalDBInstancePrefix + localDbInstanceDataSource.Name;
-    }
 
     public static string GetSqlDatabaseName(string connectionString)
     {

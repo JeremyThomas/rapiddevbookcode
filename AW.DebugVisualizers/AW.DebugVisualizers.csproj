@@ -22,7 +22,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="DynamicQuery" />
-    <PackageReference Include="ILMerge" />
+    <PackageReference Include="ILRepack" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />

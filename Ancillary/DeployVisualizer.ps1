@@ -51,12 +51,12 @@ $dependencyFiles = $dependencies | ForEach-Object { Join-Path $outputDir "$_.dll
 $unmergeableFile = Join-Path $outputDir "$unmergeable.dll"
 if ($MergedName) {
   $merged = Join-Path $outputDir "$MergedName.exe"
-  # Defined by the ILMerge package
-  $ilMerge = (& $msbuild $Project -getProperty:ILMergeConsolePath @properties | Out-String).Trim()
-  if (-not $ilMerge -or -not (Test-Path $ilMerge)) { throw 'The ILMerge package was not found' }
+  # Defined by the ILRepack package
+  $ilRepack = (& $msbuild $Project -getProperty:ILRepack @properties | Out-String).Trim()
+  if (-not $ilRepack -or -not (Test-Path $ilRepack)) { throw 'The ILRepack package was not found' }
   $framework = Join-Path ${env:ProgramFiles(x86)} 'Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8'
-  & $ilMerge "/out:$merged" "/targetplatform:v4,$framework" "/lib:$outputDir" "/keyfile:$PSScriptRoot\AdventureWorks.snk" $target @dependencyFiles
-  if ($LASTEXITCODE) { throw "ILMerge failed: $LASTEXITCODE" }
+  & $ilRepack "/out:$merged" "/targetplatform:v4,$framework" "/lib:$outputDir" "/keyfile:$PSScriptRoot\AdventureWorks.snk" $target @dependencyFiles
+  if ($LASTEXITCODE) { throw "ILRepack failed: $LASTEXITCODE" }
   $files = @($merged, $unmergeableFile)
 }
 else {

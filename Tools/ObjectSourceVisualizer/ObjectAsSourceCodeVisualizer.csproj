@@ -17,7 +17,7 @@
     <Reference Include="System.configuration" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ILMerge" />
+    <PackageReference Include="ILRepack" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\AW.Helper\AW.Helper.csproj" />

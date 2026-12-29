@@ -44,7 +44,6 @@
   <ItemGroup>
     <PackageReference Include="Humanizer.Core" />
     <PackageReference Include="Microsoft.VisualStudio.Setup.Configuration.Interop" PrivateAssets="all" ExcludeAssets="runtime" />
-    <PackageReference Include="System.Data.SqlLocalDb" />
   </ItemGroup>
   <!-- Embedded so that the visualizers and the LINQPad driver don't have to deploy it -->
   <Target Name="EmbedSetupInterop" AfterTargets="ResolvePackageDependenciesForBuild">

@@ -95,7 +95,7 @@ namespace AW.Winforms.Helpers.Forms
 
     private void FormDebuggerVisualizerInstaller_Shown(object sender, EventArgs e)
     {
-      Task.Run(() => MetaDataHelper.LoadReferencedAssemblies("CSScriptLibrary", "Microsoft.Data.ConnectionUI", "System.Data.SqlLocalDb"));
+      Task.Run(() => MetaDataHelper.LoadReferencedAssemblies("CSScriptLibrary", "Microsoft.Data.ConnectionUI"));
       var titlebarHeight = Height - ClientSize.Height;
       Width = buttonRegistered.Width + linkLabelWebSite.Width + 20;
       Height = tableLayoutPanel.Height + linkLabelWebSite.Height + titlebarHeight;
