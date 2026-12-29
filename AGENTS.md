@@ -39,8 +39,8 @@ Before you change a model, regenerate code, move to another LLBLGen version or w
 In Git Bash, set `MSYS2_ARG_CONV_EXCL='*'` first. `MSBuild.exe` is the one from Visual Studio 2026.
 
 ```
-MSBuild "AW with Everything.sln" -t:Restore -p:RestorePackagesConfig=true
-MSBuild "AW with Everything.sln" -m -p:DeployPlugin=false
+MSBuild "AW with Everything.slnx" -t:Restore -p:RestorePackagesConfig=true
+MSBuild "AW with Everything.slnx" -m -p:DeployPlugin=false
 ```
 
 - `DeployPlugin=false` stops the build from installing the LINQPad driver, the LINQPad extensions and the designer plug-in on your machine.

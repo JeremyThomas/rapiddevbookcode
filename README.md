@@ -35,7 +35,7 @@ You need:
 - Visual Studio 2026 with the .NET Framework 4.8 targeting pack
 - The LLBLGen Pro designer of the branch's version, but only for the `AW.LLBLGen.Plugins` project or to regenerate code
 
-Open `AW with Everything.sln` and build. In Visual Studio this also installs what it builds: the LINQPad driver and extensions into LINQPad's folders, and the plug-in into the designer if it is there. To build without installing anything, use the command line in [AGENTS.md](AGENTS.md#build).
+Open `AW with Everything.slnx` and build. In Visual Studio this also installs what it builds: the LINQPad driver and extensions into LINQPad's folders, and the plug-in into the designer if it is there. To build without installing anything, use the command line in [AGENTS.md](AGENTS.md#build).
 
 Smaller solutions cover one part each:
 
