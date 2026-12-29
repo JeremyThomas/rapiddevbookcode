@@ -30,9 +30,6 @@
       <HintPath>..\Lib\AdvancedDataGridView.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="sliver.Windows.Forms.StateBrowser">
-      <HintPath>..\Lib\sliver.Windows.Forms.StateBrowser.dll</HintPath>
-    </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Data.Services" />

@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $vsMajorVersion = 18 # VS 2026
 
 # Not listed: Microsoft.VisualStudio.DebuggerVisualizers, which VS supplies, and ReportViewer, which is only used for reports.
-$dependencies = 'AW.Helper', 'AW.Winforms.Helpers', 'Dynamic', 'ObjectListView', 'sliver.Windows.Forms.StateBrowser', 'Humanizer',
+$dependencies = 'AW.Helper', 'AW.Winforms.Helpers', 'Dynamic', 'ObjectListView', 'Humanizer',
   'AdvancedDataGridView', 'FastColoredTextBox'
 # Used to run scripts in the query runner. Can't be merged because it references Mono.Posix, which it doesn't come with.
 $unmergeable = 'CSScriptLibrary'
