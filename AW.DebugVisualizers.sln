@@ -98,27 +98,6 @@ Global
 		{D8041984-1823-4672-9B6E-3E99AB6A3A7A} = {EA055BCE-A899-4FC3-BF42-99A430D881B6}
 		{3A62F36D-4E53-4532-B9EF-3B303A578B5E} = {03118276-B7ED-412A-89E5-4E09D03BC017}
 	EndGlobalSection
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 5
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccTeamFoundationServer = https://tfs.codeplex.com/tfs/tfs01
-		SccLocalPath0 = .
-		SccProjectUniqueName1 = AW.Helper\\AW.Helper.csproj
-		SccProjectTopLevelParentUniqueName1 = AW.DebugVisualizers.sln
-		SccProjectName1 = AW.Helper
-		SccLocalPath1 = AW.Helper
-		SccProjectUniqueName2 = AW.Winforms.Helpers\\AW.Winforms.Helpers.csproj
-		SccProjectTopLevelParentUniqueName2 = AW.DebugVisualizers.sln
-		SccProjectName2 = AW.Winforms.Helpers
-		SccLocalPath2 = AW.Winforms.Helpers
-		SccProjectUniqueName3 = AW.DebugVisualizers\\AW.DebugVisualizers.csproj
-		SccProjectName3 = AW.DebugVisualizers
-		SccLocalPath3 = AW.DebugVisualizers
-		SccProjectUniqueName4 = ObjectListView\\ObjectListView.csproj
-		SccProjectTopLevelParentUniqueName4 = AW.DebugVisualizers.sln
-		SccProjectName4 = ObjectListView
-		SccLocalPath4 = ObjectListView
-	EndGlobalSection
 	GlobalSection(SpecExplorer.ActivityCompletionStatus) = preSolution
 		SpecExplorer.ActivityCompletionStatus = 
 	EndGlobalSection

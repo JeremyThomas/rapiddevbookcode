@@ -79,38 +79,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3rd Party", "3rd Party", "{FE63E5D2-AA5E-4F28-9B93-C3B48F324909}"
 EndProject
 Global
-	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccLocalPath0 = .
-		SccLocalPath1 = AW.Win
-		SccLocalPath2 = AW.Data
-		SccLocalPath3 = AW.Helper
-		SccLocalPath4 = AW.Winforms.Helpers
-		SccLocalPath5 = AW.Winforms.Helpers.LLBL
-		SccLocalPath6 = AW.Helper.LLBL
-		SccLocalPath7 = ObjectListView
-		SccNumberOfProjects = 8
-		SccProjectName1 = AW.Win
-		SccProjectName2 = AW.Data
-		SccProjectName3 = AW.Helper
-		SccProjectName4 = AW.Winforms.Helpers
-		SccProjectName5 = AW.Winforms.Helpers.LLBL
-		SccProjectName6 = AW.Helper.LLBL
-		SccProjectName7 = ObjectListView
-		SccProjectTopLevelParentUniqueName3 = AW-NoTests.sln
-		SccProjectTopLevelParentUniqueName4 = AW-NoTests.sln
-		SccProjectTopLevelParentUniqueName5 = AW-NoTests.sln
-		SccProjectTopLevelParentUniqueName6 = AW-NoTests.sln
-		SccProjectTopLevelParentUniqueName7 = AW-NoTests.sln
-		SccProjectUniqueName1 = AW.Win\\AW.Win.csproj
-		SccProjectUniqueName2 = AW.Data\\AW.Data.csproj
-		SccProjectUniqueName3 = AW.Helper\\AW.Helper.csproj
-		SccProjectUniqueName4 = AW.Winforms.Helpers\\AW.Winforms.Helpers.csproj
-		SccProjectUniqueName5 = AW.Winforms.Helpers.LLBL\\AW.Winforms.Helpers.LLBL.csproj
-		SccProjectUniqueName6 = AW.Helper.LLBL\\AW.Helper.LLBL.csproj
-		SccProjectUniqueName7 = ObjectListView\\ObjectListView.csproj
-		SccTeamFoundationServer = https://tfs.codeplex.com/tfs/tfs01
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release - Test|Any CPU = Release - Test|Any CPU
