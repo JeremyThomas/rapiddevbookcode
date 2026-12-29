@@ -7,7 +7,7 @@
   </DMEOptions>
   <DBParams>
     <SqlDialect>MS SQL</SqlDialect>
-    <ConnectionString>Data Source=DD-DEV-CW7-11\SQLEXPRESS;Initial Catalog=AdventureWorks;Integrated Security=True</ConnectionString>
+    <ConnectionString>Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=AdventureWorks;Integrated Security=True</ConnectionString>
     <LoginPrompt>False</LoginPrompt>
     <GateClass>Korzh.EasyQuery.DataGates.SqlClientGate</GateClass>
   </DBParams>
