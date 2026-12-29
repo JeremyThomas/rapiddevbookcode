@@ -11,6 +11,8 @@
   A vstest filter, such as 'TestCategory=Winforms' or 'Name=GetMasterNodeTest'.
 .PARAMETER NoDatabase
   Runs only the tests that need no database.
+.PARAMETER Northwind
+  With -NoDatabase: also runs the tests that need only the Northwind database, as the build on GitHub does.
 .EXAMPLE
   Ancillary\Invoke-Tests.ps1 -Project AW.Test -Filter 'TestCategory=LLBLGen bug'
 #>
@@ -20,11 +22,14 @@ param(
   [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test'),
   [string]$Filter,
   [switch]$NoDatabase,
+  [switch]$Northwind,
   [string]$Configuration = 'Debug',
   [string]$ResultsDirectory = (Join-Path ([IO.Path]::GetTempPath()) "rapiddevbookcode-tests-$PID")
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
+if ($Northwind -and -not $NoDatabase) { throw 'Use -Northwind with -NoDatabase. Without them all the tests run.' }
+$categories = if ($Northwind) { '(TestCategory=No database|TestCategory=Northwind)' } else { 'TestCategory=No database' }
 
 if ($NoDatabase) {
   # The others all need a database
@@ -48,7 +53,7 @@ foreach ($name in $Project) {
   # Without /InIsolation MSTest 4 gives the tests no AppDomain of their own, so they don't find their app.config
   $arguments = @($dll, '/InIsolation', "/ResultsDirectory:$ResultsDirectory", "/Logger:trx;LogFileName=$name.trx")
   # None of the ObjectListView tests need a database, so they don't have the category
-  $filters = @(if ($NoDatabase -and $name -ne 'ObjectListView.Test') { 'TestCategory=No database' }; if ($Filter) { "($Filter)" })
+  $filters = @(if ($NoDatabase -and $name -ne 'ObjectListView.Test') { $categories }; if ($Filter) { "($Filter)" })
   if ($filters) { $arguments += "/TestCaseFilter:$($filters -join '&')" }
   Push-Location (Split-Path $dll)
   # vstest writes to stderr when a test fails, and Windows PowerShell would stop at that

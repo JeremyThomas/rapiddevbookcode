@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace AW.Web.Tests
 {
   [TestClass]
+  [TestCategory("Northwind")]
   public class NorthwindMvcTests : WebTestBase
   {
     protected override WebSite Site => WebSite.NorthwindMvc;

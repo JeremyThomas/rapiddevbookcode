@@ -33,6 +33,32 @@ jobs:
           if (-not $msbuild) { throw 'This runner image has no Visual Studio 2026.' }
           Split-Path $msbuild >> $env:GITHUB_PATH
 
+      # Before the build, as LocalDB can take minutes to start on a runner that is busy, and sometimes fails
+      # (https://github.com/actions/runner-images/issues/8164). Windows PowerShell has the SqlClient that this uses
+      - name: Start LocalDB with Northwind
+        shell: powershell
+        timeout-minutes: 15
+        run: |
+          $sqlLocalDB = Get-ChildItem "$env:ProgramFiles\Microsoft SQL Server\*\Tools\Binn\SqlLocalDB.exe" | Sort-Object { [int]$_.Directory.Parent.Parent.Name } | Select-Object -Last 1 -ExpandProperty FullName
+          if (-not $sqlLocalDB) { throw 'This runner image has no LocalDB.' }
+          foreach ($attempt in 1..3) {
+            & $sqlLocalDB start MSSQLLocalDB
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 3) { throw 'LocalDB did not start.' }
+            Start-Sleep -Seconds 10
+          }
+          $file = Join-Path $env:RUNNER_TEMP 'Northwind.mdf'
+          Copy-Item Databases\NORTHWND.MDF $file
+          $connection = New-Object System.Data.SqlClient.SqlConnection 'Data Source=(localdb)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=60'
+          $connection.Open()
+          $command = $connection.CreateCommand()
+          $command.CommandTimeout = 180
+          $command.CommandText = "CREATE DATABASE Northwind ON (FILENAME = '$file') FOR ATTACH_REBUILD_LOG"
+          $command.ExecuteNonQuery() | Out-Null
+          $command.CommandText = 'SELECT CONCAT(SERVERPROPERTY(''ProductVersion''), '', '', COUNT(*), '' customers'') FROM Northwind.dbo.Customers'
+          $command.ExecuteScalar()
+          $connection.Close()
+
       - name: Restore
         run: MSBuild.exe "AW with Everything.slnx" -t:Restore -p:RestorePackagesConfig=true -v:minimal
 
@@ -41,8 +67,8 @@ jobs:
       - name: Build
         run: MSBuild.exe "AW with Everything.slnx" -m -v:minimal -p:DeployPlugin=false -warnaserror '-warnnotaserror:NU1901;NU1902;NU1903;NU1904'
 
-      - name: Tests without a database
-        run: ./Ancillary/Invoke-Tests.ps1 -NoDatabase -ResultsDirectory "$env:RUNNER_TEMP\tests"
+      - name: Tests that need no database or only Northwind
+        run: ./Ancillary/Invoke-Tests.ps1 -NoDatabase -Northwind -ResultsDirectory "$env:RUNNER_TEMP\tests"
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -72,7 +98,7 @@ jobs:
         with:
           name: linqpad-driver
 
-      # A draft, as the tests that need LINQPad and the databases don't run here
+      # A draft, as the tests that need LINQPad or AdventureWorks don't run here
       - name: Create a draft release
         env:
           GH_TOKEN: ${{ github.token }}

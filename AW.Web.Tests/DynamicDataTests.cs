@@ -46,7 +46,7 @@ namespace AW.Web.Tests
     [TestMethod, TestCategory("No database")]
     public Task HomePageListsTables() => HomePageLists("Northwind Dynamic Data Site", "CategoryEntity", "ProductEntity");
 
-    [TestMethod]
+    [TestMethod, TestCategory("Northwind")]
     public Task ListOpensDetails() => OpenDetailsFromList("CategoryEntity", "Beverages");
   }
 }

@@ -23,6 +23,7 @@ namespace AW.Web.Tests
   ///   They use a temporary copy of the Northwind database.
   /// </summary>
   [TestClass]
+  [TestCategory("Northwind")]
   public class WcfHostTests
   {
     private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(60);
