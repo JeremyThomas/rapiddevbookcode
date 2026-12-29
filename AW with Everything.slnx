@@ -303,7 +303,7 @@
       <Build Solution="Debug no unit tests|Any CPU" Project="false" />
       <Build Solution="Debug No Web|Any CPU" Project="false" />
     </Project>
-    <Project Path="AW.WebDbEditor/" Type="Website" DisplayName="AW.WebDbEditor">
+    <Project Path="AW.WebDbEditor/" Type="Website" DisplayName="AW.WebDbEditor" Id="42c77892-62d0-4a8a-82ca-6e06d08f2b2e">
       <BuildType Project="Debug" />
       <Properties Name="WebsiteProperties">
         <Property Name="Debug.AspNetCompiler.Debug" Value="&quot;True&quot;" />
