@@ -38,10 +38,13 @@ namespace ListIISApps.Controllers
         PreviousUrl = HttpContext.Request.RawUrl;
     }
 
-    public ActionResult Details(string path)
+    /// <param name="path">The path of the application.</param>
+    /// <param name="site">The name of its site, as each site has an application with the path "/". Without it the first match is shown.</param>
+    public ActionResult Details(string path, string site = null)
     {
       HandleRefresh();
-      return View(ServerManagerVM.ServerManagerVms.FirstOrDefault(s => s.Application.Path == path));
+      var application = ServerManagerVM.ServerManagerVms.FirstOrDefault(s => s.Application.Path == path && (site == null || s.SiteName == site));
+      return application == null ? (ActionResult) HttpNotFound() : View(application);
     }
   }
 }

@@ -12,7 +12,6 @@ public class Script
 {
   public static IEnumerable Query()
   {
-       AW.Data.DaoClasses.CommonDaoBase.ActualConnectionString = @"data source=(local)\sqlexpress;initial catalog=AdventureWorks;integrated security=SSPI";
         return (from soh in MetaSingletons.MetaData.SalesOrderHeader
            where ((IndividualEntity)soh.Customer).Contact.FirstName.Contains("Albert") && soh.Customer.CustomerAddresses.Any(ca => ca.Address.City == "Perth")
            select soh).Take(2).PrefetchCustomerViewRelated().ToEntityCollection(); 

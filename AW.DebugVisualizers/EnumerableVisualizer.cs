@@ -24,7 +24,7 @@ namespace AW.DebugVisualizers
   {
     private IDialogVisualizerService _modalService;
 
-    public const string VisualizerWebSite = "https://rapiddevbookcode.codeplex.com/wikipage?title=EnumerableDebugVisualizer";
+    public const string VisualizerWebSite = "https://github.com/JeremyThomas/rapiddevbookcode/wiki/EnumerableDebugVisualizer";
 
     /// <summary>
     ///   The data is sent by <see cref="DataTableTransport" />, so the policy isn't used to serialize, but the default,

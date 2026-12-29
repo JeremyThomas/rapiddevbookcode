@@ -11,7 +11,6 @@ public class Script
 {
   public static IEnumerable Query()
   {
-    AW.Data.DaoClasses.CommonDaoBase.ActualConnectionString = @"data source=(local)\sqlexpress;initial catalog=AdventureWorks;integrated security=SSPI";
     return from contact in MetaSingletons.MetaData.Contact
            where contact.FirstName.Contains("Albert")
            select contact;

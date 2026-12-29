@@ -155,18 +155,11 @@ namespace AW.LLBLGen.DataContextDriver
         var probePaths = AppDomain.CurrentDomain.GetData(ProbePaths) as IEnumerable<string>;
         if (probePaths != null)
           return (from probePath in probePaths
-            where IfLLBLVersionIsCorrect(assemblyName)
             select MetaDataHelper.GetAssemblyLocation(probePath, assemblyName.Name)
             into path
             where File.Exists(path)
             select Assembly.LoadFrom(path)).FirstOrDefault();
         return null;
-      }
-
-      private static bool IfLLBLVersionIsCorrect(AssemblyName assemblyName)
-      {
-        return assemblyName.Name.IndexOf(LlblgenProNameSpace, StringComparison.Ordinal) < 0
-               || assemblyName.Version.ToString().Contains(Constants.LLBLVersion);
       }
 
       public void Go()

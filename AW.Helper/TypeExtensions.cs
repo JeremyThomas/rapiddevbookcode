@@ -89,7 +89,9 @@ namespace AW.Helper
         isBasic = false;
         var name = type.Name;
         var index = name.IndexOf('`');
-        name = name.Substring(0, index);
+        // A type nested in a generic one is generic too, but doesn't have to have type parameters of its own
+        if (index >= 0)
+          name = name.Substring(0, index);
         if (type.IsSealed && type.Namespace == null && name.Contains("AnonymousType"))
         {
           builder.Append(name);

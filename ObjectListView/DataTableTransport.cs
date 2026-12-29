@@ -16,7 +16,7 @@ namespace JesseJohnston
   ///   Only simple column types are sent; any other type is sent as a string. That way the debugger side never has to load
   ///   types from the program being debugged, and DataTable.ReadXml's restriction on the allowed column types is not hit.
   /// </remarks>
-  /// <see cref="https://learn.microsoft.com/visualstudio/debugger/create-custom-visualizers-of-data" />
+  /// <see href="https://learn.microsoft.com/visualstudio/debugger/create-custom-visualizers-of-data" />
   public static class DataTableTransport
   {
     private static readonly HashSet<Type> TransportableTypes = new HashSet<Type>

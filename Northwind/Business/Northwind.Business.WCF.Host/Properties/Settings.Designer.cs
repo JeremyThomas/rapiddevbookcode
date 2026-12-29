@@ -26,7 +26,7 @@ namespace Northwind.Business.WCF.Host.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=DD-DEV-CW7-11\\SQLEXPRESS;Initial Catalog=Northwind;Integrated Securit" +
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=Northwind;Integrated Securit" +
             "y=True")]
         public string Setting {
             get {

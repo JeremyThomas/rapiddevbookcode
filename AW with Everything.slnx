@@ -1,0 +1,391 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Debug no unit tests" />
+    <BuildType Name="Debug No Web" />
+    <BuildType Name="Release" />
+    <BuildType Name="Release - Test" />
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/.nuget/">
+    <File Path=".nuget/NuGet.Config" />
+  </Folder>
+  <Folder Name="/3rd Party/">
+    <Project Path="ObjectListView.Test/ObjectListView.Test.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+    </Project>
+    <Project Path="ObjectListView/ObjectListView.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/Helpers/">
+    <Project Path="AW.Helper.LLBL/AW.Helper.LLBL.csproj" Id="7919c746-73f3-4279-a53b-cc6c08f42318">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="AW.Helper/AW.Helper.csproj" Id="ffc5b55e-9157-4ce6-81bd-e593e4c08422">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="AW.Test.Helper/AW.Test.Helpers.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="AW.Winforms.Helpers.LLBL/AW.Winforms.Helpers.LLBL.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="AW.Winforms.Helpers/AW.Winforms.Helpers.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/Lib/">
+    <File Path="Lib/SD.LLBLGen.Pro.ODataSupportClasses.dll" />
+    <File Path="Lib/SD.LLBLGen.Pro.ODataSupportClasses.pdb" />
+  </Folder>
+  <Folder Name="/Lib/Hawkeye/">
+    <File Path="Lib/ACorns.Hawkeye.Core.dll" />
+    <File Path="Lib/ACorns.Hawkeye.Core.pdb" />
+    <File Path="Lib/ACorns.Hawkeye.CoreUI.dll" />
+    <File Path="Lib/ACorns.Hawkeye.CoreUI.pdb" />
+    <File Path="Lib/ACorns.Hawkeye.Injector.dll" />
+    <File Path="Lib/ACorns.Hawkeye.Injector.pdb" />
+    <File Path="Lib/ACorns.PropertyGridExtender.dll" />
+  </Folder>
+  <Folder Name="/Lib/KorzhEasyQuery/">
+    <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.Db.NET45.dll" />
+    <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.NET45.dll" />
+    <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.WebControls.NET45.dll" />
+    <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.WinControls.NET45.dll" />
+    <File Path="Lib/KorzhEasyQuery/Korzh.Utils.Db.NET45.dll" />
+  </Folder>
+  <Folder Name="/Licenses/">
+    <File Path="Documentation/AdvancedDataGridView MPL License.txt" />
+    <File Path="Documentation/DynamicQueryable-CSharpSamples MPL License.txt" />
+    <File Path="Documentation/Hawkeye MPL License.txt" />
+    <File Path="Documentation/llblgenlinqpad - New BSD License.txt" />
+    <File Path="Documentation/NUnitForms BSD License.txt" />
+    <File Path="Documentation/ObjectListView MIT License.txt" />
+    <File Path="Documentation/PropertyGridEx CPOL License.html" />
+    <File Path="Documentation/TextBox TraceListener MIT License.txt" />
+  </Folder>
+  <Folder Name="/NorthWind/">
+    <File Path="Northwind/Northwind form icon.ico" />
+    <File Path="Northwind/Northwind Traders company logo.jpg" />
+    <File Path="Northwind/README.md" />
+    <Project Path="Northwind/Business/Northwind.Business.WCF.Host/Northwind.Business.WCF.Host.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Business/Northwind.Business/Northwind.Business.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Clients/Desktop/Northwind.Client.Winforms.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Clients/Web/GH.Northwind.Web/GH.Northwind.Web.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
+    <Project Path="Northwind/DAL/Northwind.DAL.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/DAL/Oracle (ODP.NET)/Northwind.DAL.Oracle.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/DAL/Services/Northwind.DAL.Services.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/DAL/Services.WCF.Host/Northwind.DAL.Services.WCF.Host.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/DAL/SQL Server (SqlClient)/Northwind.DAL.SqlServer.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Dm/Dm.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Dm.Persistence/Dm.Persistence.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Northwind/Dynamic Data/Dynamic Data.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
+    <Project Path="Northwind/Northwind.Win/Northwind.Win.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/packages/">
+    <File Path="packages/repositories.config" />
+  </Folder>
+  <Folder Name="/SampleQueryFiles/">
+    <File Path="SampleQueryFiles/Alberts.cs" />
+    <File Path="SampleQueryFiles/EditInDataGridView - Northwind - Contacts.linq" />
+    <File Path="SampleQueryFiles/EditInDataGridView - NutShell - Customers.linq" />
+    <File Path="SampleQueryFiles/EditInDataGridView AddressType.linq" />
+    <File Path="SampleQueryFiles/EditInDataGridView.cs" />
+    <File Path="SampleQueryFiles/EmployeeEntity.GetEmployees.cs" />
+    <File Path="SampleQueryFiles/GetCustomerListAnonymousLinq.cs" />
+    <File Path="SampleQueryFiles/GetCustomerViewRelatedCollection.cs" />
+    <File Path="SampleQueryFiles/GetCustomerViewTypedView.cs" />
+    <File Path="SampleQueryFiles/GetEntitiesTypes.cs" />
+    <File Path="SampleQueryFiles/LINQToSQL_ShowEmployeesInTree.linq" />
+    <File Path="SampleQueryFiles/LLBL_AWcustomerlist.linq" />
+    <File Path="SampleQueryFiles/LLBL_AW_Alberts.linq" />
+    <File Path="SampleQueryFiles/LLBL_AW_EditInDataGridView.linq" />
+    <File Path="SampleQueryFiles/LLBL_AW_ShowLinqMetaData.linq" />
+    <File Path="SampleQueryFiles/LLBL_ShowEmployeesInTree.linq" />
+    <File Path="SampleQueryFiles/Northwind - Product left Join Orders.cs" />
+    <File Path="SampleQueryFiles/Northwind - Product.cs" />
+    <File Path="SampleQueryFiles/README.md" />
+    <File Path="SampleQueryFiles/SalesOrderHeader_Albert_Perth.cs" />
+    <File Path="SampleQueryFiles/ShowEntitiesAndFields.cs" />
+    <File Path="SampleQueryFiles/ShowEntitiesAndFields.linq" />
+    <File Path="SampleQueryFiles/ShowHierarchyInTree - Northwind - Employees.linq" />
+    <File Path="SampleQueryFiles/ShowInGrid - Northwind - Contacts.linq" />
+    <File Path="SampleQueryFiles/ShowInGrid - NutShell - Customers.linq" />
+    <File Path="SampleQueryFiles/ShowLinqMetaData.cs" />
+    <File Path="SampleQueryFiles/ViewInDataGridView.cs" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="AGENTS.md" />
+    <File Path="Ancillary/Adventure Works Cycle company logo.gif" />
+    <File Path="Ancillary/AdventureWorks.snk" />
+    <File Path="Ancillary/AdventureWorksAssemblyInfo.cs" />
+    <File Path="Ancillary/AW.llblgenproj" />
+    <File Path="Ancillary/AW.llblgenproj.layout" />
+    <File Path="Ancillary/GlobalAssemblyInfo.cs" />
+    <File Path="Ancillary/GlobalAssemblyVersion.cs" />
+    <File Path="Ancillary/SignAdvancedDataGridView.ps1" />
+    <File Path="Ancillary/ToolsAssemblyInfo.cs" />
+    <File Path="AW with Everything.sln.DotSettings" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="license.md" />
+    <File Path="Northwind/DAL/Northwind.llblgenproj" />
+    <File Path="Northwind/NorthwindAssemblyInfo.cs" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Solution Items/llblgen skill/">
+    <File Path=".claude/skills/llblgen/linqpad-driver.md" />
+    <File Path=".claude/skills/llblgen/queries.md" />
+    <File Path=".claude/skills/llblgen/regenerating.md" />
+    <File Path=".claude/skills/llblgen/scripts/Invoke-LLBLGen.ps1" />
+    <File Path=".claude/skills/llblgen/SKILL.md" />
+    <File Path=".claude/skills/llblgen/testing.md" />
+    <File Path=".claude/skills/llblgen/upgrading.md" />
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="AW.DebugVisualizers.Tests/AW.DebugVisualizers.Tests.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+    </Project>
+    <Project Path="AW.DebugVisualizers/AW.DebugVisualizers.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="AW.LinqPadExtensions/AW.LinqPadExtensions.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="Release - Test|Any CPU" Project="false" />
+    </Project>
+    <Project Path="AW.LLBLGen.DataContextDriver.Tests/AW.LLBLGen.DataContextDriver.Tests.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+    </Project>
+    <Project Path="AW.LLBLGen.DataContextDriver/AW.LLBLGen.DataContextDriver.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+    </Project>
+    <Project Path="AW.LLBLGen.Plugins/AW.LLBLGen.Plugins.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="NuGetPackWithVersion/NuGetPackWithVersion.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Tools/CsScriptQueryPad/CSScriptQueryPad.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+    </Project>
+    <Project Path="Tools/LLBLGen.EntityBrowser/LLBLGen.EntityExplorer.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+    <Project Path="Tools/ObjectSourceVisualizer/ObjectAsSourceCodeVisualizer.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/Web/">
+    <Project Path="AW Dynamic Data/AW Dynamic Data.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
+    <Project Path="AW.Web.Tests/AW.Web.Tests.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
+    <Project Path="AW.WebDbEditor/" Type="Website" DisplayName="AW.WebDbEditor" Id="42c77892-62d0-4a8a-82ca-6e06d08f2b2e">
+      <BuildType Project="Debug" />
+      <Properties Name="WebsiteProperties">
+        <Property Name="Debug.AspNetCompiler.Debug" Value="&quot;True&quot;" />
+        <Property Name="Debug.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />
+        <Property Name="Debug.AspNetCompiler.ForceOverwrite" Value="&quot;true&quot;" />
+        <Property Name="Debug.AspNetCompiler.PhysicalPath" Value="&quot;AW.WebDbEditor\&quot;" />
+        <Property Name="Debug.AspNetCompiler.TargetPath" Value="&quot;PrecompiledWeb\localhost_54069\&quot;" />
+        <Property Name="Debug.AspNetCompiler.Updateable" Value="&quot;true&quot;" />
+        <Property Name="Debug.AspNetCompiler.VirtualPath" Value="&quot;/localhost_54069&quot;" />
+        <Property Name="ProjectReferences" Value="&quot;{47f52527-a001-405b-9cec-fcbf7fa10855}|AW.Data.dll;{FFC5B55E-9157-4CE6-81BD-E593E4C08422}|AW.Helper.dll;{7919C746-73F3-4279-A53B-CC6C08F42318}|AW.Helper.LLBL.dll;&quot;" />
+        <Property Name="Release.AspNetCompiler.Debug" Value="&quot;False&quot;" />
+        <Property Name="Release.AspNetCompiler.FixedNames" Value="&quot;false&quot;" />
+        <Property Name="Release.AspNetCompiler.ForceOverwrite" Value="&quot;true&quot;" />
+        <Property Name="Release.AspNetCompiler.PhysicalPath" Value="&quot;AW.WebDbEditor\&quot;" />
+        <Property Name="Release.AspNetCompiler.TargetPath" Value="&quot;PrecompiledWeb\localhost_54069\&quot;" />
+        <Property Name="Release.AspNetCompiler.Updateable" Value="&quot;true&quot;" />
+        <Property Name="Release.AspNetCompiler.VirtualPath" Value="&quot;/localhost_54069&quot;" />
+        <Property Name="SlnRelativePath" Value="&quot;AW.WebDbEditor\&quot;" />
+        <Property Name="TargetFrameworkMoniker" Value="&quot;.NETFramework,Version%3Dv4.8&quot;" />
+        <Property Name="VWDPort" Value="&quot;54069&quot;" />
+      </Properties>
+    </Project>
+    <Project Path="DynamicDataSupportClasses/SD.LLBLGen.Pro.DynamicDataSupportClasses.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
+    <Project Path="WebSites/ListIISApps/ListIISApps.csproj">
+      <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+      <BuildType Solution="Debug No Web|*" Project="Debug" />
+      <BuildType Solution="Release - Test|*" Project="Release" />
+      <Build Solution="*|x86" Project="false" />
+      <Build Solution="Debug No Web|Any CPU" Project="false" />
+    </Project>
+  </Folder>
+  <Project Path="AW.Data/AW.Data.csproj" Id="47f52527-a001-405b-9cec-fcbf7fa10855">
+    <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+    <BuildType Solution="Debug No Web|*" Project="Debug" />
+    <BuildType Solution="Release - Test|*" Project="Release" />
+    <Build Solution="*|x86" Project="false" />
+  </Project>
+  <Project Path="AW.LinqToSQL/AW.LinqToSQL.csproj">
+    <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+    <BuildType Solution="Debug No Web|*" Project="Debug" />
+    <BuildType Solution="Release - Test|*" Project="Release" />
+    <Build Solution="*|x86" Project="false" />
+  </Project>
+  <Project Path="AW.Test/AW.Tests.csproj">
+    <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+    <BuildType Solution="Debug No Web|*" Project="Debug" />
+    <BuildType Solution="Release - Test|*" Project="Release" />
+    <Build Solution="*|x86" Project="false" />
+    <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+  </Project>
+  <Project Path="AW.Win.Tests/AW.Win.Tests.csproj">
+    <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+    <BuildType Solution="Debug No Web|*" Project="Debug" />
+    <BuildType Solution="Release - Test|*" Project="Release" />
+    <Build Solution="*|x86" Project="false" />
+    <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+  </Project>
+  <Project Path="AW.Win/AW.Win.csproj">
+    <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+    <BuildType Solution="Debug No Web|*" Project="Debug" />
+    <BuildType Solution="Release - Test|*" Project="Release" />
+    <Build Solution="*|x86" Project="false" />
+  </Project>
+  <Properties Name="SpecExplorer.ActivityCompletionStatus">
+    <Property Name="SpecExplorer.ActivityCompletionStatus" />
+  </Properties>
+</Solution>

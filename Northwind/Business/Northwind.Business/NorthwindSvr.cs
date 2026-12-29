@@ -36,7 +36,7 @@ namespace Northwind.Business
       var useWcfDataService = ConfigurationManager.AppSettings["UseWcfDataService"];
       if (useWcfDataService.ToLower() == "true")
       {
-        var dataServiceUrl = ConfigurationSettings.AppSettings["WcfDataServiceNorthwindLLBLPersistenceUrl"];
+        var dataServiceUrl = ConfigurationManager.AppSettings["WcfDataServiceNorthwindLLBLPersistenceUrl"];
         //DataCxt.Cxt = new DataServiceContext(new Uri(dataServiceUrl));
         PersistSvr.PersistenceProvider = new ProLinqPersistence(dataServiceUrl);
         // PersistSvr
@@ -93,12 +93,9 @@ namespace Northwind.Business
 
     public void CreateOrder(OrderEntity orderEntity, OrderDetailEntity[] details)
     {
+      // Saved together, as the new OrderId doesn't come back when another host does the saving
+      orderEntity.OrderDetails.AddRange(details);
       PersistSvr.Insert(orderEntity, true);
-      foreach (var od in details)
-      {
-        od.OrderId = orderEntity.OrderId;
-        PersistSvr.Insert(od, true);
-      }
     }
 
     public void UpdateOrder(OrderEntity currentOrder, OrderDetailEntity[] details, bool commit)

@@ -15,7 +15,7 @@ public static class Script
 {
   public static IEnumerable Query()
   {
-    return (from p in (new LinqMetaData(new DataAccessAdapter("Data Source=(local);Initial Catalog=Northwind;Integrated Security=True"))).Product
+    return (from p in (new LinqMetaData(new DataAccessAdapter(@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=Northwind;Integrated Security=True"))).Product
            from od in p.OrderDetails.DefaultIfEmpty()
            where od.Quantity < 2
            select p).ToEntityCollection2();

@@ -1,0 +1,16 @@
+<Project>
+  <!-- Visual Studio looks for tests in every .NET Framework project that doesn't say it has none.
+       This is in a .targets file, as it comes after the test packages, which set IsTestProject to true. -->
+  <PropertyGroup Condition="'$(IsTestProject)' == ''">
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+  <!-- The .NET Framework build of LLBLGen uses the SqlClient of .NET itself. Its package lists this dependency only for
+       .NET Standard, but NuGet uses that list for net48 too. So take nothing from it -->
+  <ItemGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true' And '$(TargetFrameworkIdentifier)' == '.NETFramework'">
+    <PackageReference Include="System.Data.SqlClient" ExcludeAssets="all" />
+  </ItemGroup>
+  <!-- NUnit adds this to AW.Test.Helpers, which has no tests of its own -->
+  <ItemGroup Condition="'$(IsTestProject)' != 'true'">
+    <ProjectCapability Remove="TestContainer" />
+  </ItemGroup>
+</Project>

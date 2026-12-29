@@ -15,7 +15,6 @@ public class Script
 {
   public static IEnumerable Query()
   {
-    AW.Data.DaoClasses.CommonDaoBase.ActualConnectionString = @"data source=(local)\sqlexpress;initial catalog=AdventureWorks;integrated security=SSPI";
     //Copy of CustomerQueries.GetCustomerListAnonymousLinq
     var customerlist = from individual in MetaSingletons.MetaData.Individual
                        from customerAddress in individual.CustomerAddresses

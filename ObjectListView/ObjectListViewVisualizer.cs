@@ -4,6 +4,20 @@ using Microsoft.VisualStudio.DebuggerVisualizers;
 namespace JesseJohnston
 {
   /// <summary>
+  /// The visualizer's types, for the DebuggerVisualizer attributes.
+  /// </summary>
+  /// <remarks>
+  /// With typeof, reading the attributes of a view would load Microsoft.VisualStudio.DebuggerVisualizers.dll,
+  /// which is part of Visual Studio and isn't distributed with this assembly.
+  /// </remarks>
+  internal static class VisualizerTypeNames
+  {
+    private const string AssemblyName = ", ObjectListView, Version=1.0.0.12, Culture=neutral, PublicKeyToken=30e1e0e3428e39e5";
+    public const string Visualizer = "JesseJohnston.ObjectListViewVisualizer" + AssemblyName;
+    public const string ObjectSource = "JesseJohnston.ObjectListViewVisualizerObjectSource" + AssemblyName;
+  }
+
+  /// <summary>
   /// A debugger visualizer for ObjectListView.
   /// </summary>
   /// <remarks>This class is used by Visual Studio, and is not intended to be called from your code.</remarks>

@@ -7,7 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AW.DebugVisualizers.Tests
 {
-  [TestClass]
+  [TestClass, TestCategory("No database")]
   public class DataTableTransportTest
   {
     private static DataTable Transport(DataTable source)

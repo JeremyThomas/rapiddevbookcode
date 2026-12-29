@@ -27,7 +27,7 @@ namespace Northwind.Business
       {
         _dataServiceContext.UpdateObject(entity);
       }
-      catch (ArgumentException e) // this usually means Context didn't track this entity, so we need to detach the old one and attach this one
+      catch (ArgumentException) // this usually means Context didn't track this entity, so we need to detach the old one and attach this one
       {
         try
         {
@@ -35,7 +35,7 @@ namespace Northwind.Business
           _dataServiceContext.AttachTo(entitySetName, entity);
           _dataServiceContext.UpdateObject(entity);
         }
-        catch (Exception exx)
+        catch (Exception)
         {
           //Roll back
           _dataServiceContext.Detach(entity);
@@ -59,7 +59,7 @@ namespace Northwind.Business
           _dataServiceContext.MergeOption = oldOp;
         }
       }
-      catch (Exception ex)
+      catch (Exception)
       {
         //Need to restore back the original data in the client side if _dataServiceContext._dataServiceContext.SaveChanges() fails; otherwise, next time, these bad data is still here
         var oldOp = _dataServiceContext.MergeOption;

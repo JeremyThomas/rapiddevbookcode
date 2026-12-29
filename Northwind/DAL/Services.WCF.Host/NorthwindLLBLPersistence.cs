@@ -36,6 +36,11 @@ namespace Northwind.DAL.Services.WCF.Host
       get { return _linqMetaData.Value.Order; }
     }
 
+    public IQueryable<OrderDetailEntity> OrderDetail
+    {
+      get { return _linqMetaData.Value.OrderDetail; }
+    }
+
     public IQueryable<ProductEntity> Product
     {
       get
