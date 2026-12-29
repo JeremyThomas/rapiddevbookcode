@@ -216,7 +216,7 @@ namespace Northwind.DAL.Linq.Filters
     }
 
     public static IQueryable<SupplierEntity> FilterByIProductGenericJoinQuery<T>(this IQueryable<SupplierEntity> supplierQuery, IQueryable<T> productQuery)
-       where T : IProduct
+       where T : class, IProduct // Without class, LLBLGen can't translate the join
     {
       return from s in supplierQuery
              join p in productQuery on s.SupplierId equals p.SupplierId
