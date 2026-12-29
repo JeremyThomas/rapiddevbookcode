@@ -46,7 +46,8 @@ MSBuild "AW with Everything.sln" -m -p:DeployPlugin=false
 - `DeployPlugin=false` stops the build from installing the LINQPad driver, the LINQPad extensions and the designer plug-in on your machine.
 - `RestorePackagesConfig` is for the `AW.WebDbEditor` website.
 - `Directory.Solution.targets` restores the packages of the `AW.WebDbEditor` website and copies its `.refresh` DLLs. Visual Studio does that itself and ignores the file.
-- `AW.LLBLGen.Plugins` needs the LLBLGen Pro designer of the branch's version. Without it the project builds an empty assembly and gives a warning.
+- `AW.LLBLGen.Plugins` needs the LLBLGen Pro designer of the branch's version. Without it the project builds an empty assembly and gives a warning, or only a message with `-p:DeployPlugin=false`.
+- The solutions build without warnings. The GitHub build treats warnings as errors.
 - `.github/workflows/build.yml` builds that solution and `Northwind.sln` on GitHub and runs the tests that need no database.
 
 ## Test

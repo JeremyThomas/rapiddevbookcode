@@ -36,13 +36,14 @@ jobs:
       - name: Restore
         run: MSBuild.exe "AW with Everything.sln" -t:Restore -p:RestorePackagesConfig=true -v:minimal
 
-      # The runner has no LLBLGen Pro designer, so the designer plug-in is built empty
+      # The runner has no LLBLGen Pro designer, so the designer plug-in is built empty.
+      # New warnings fail the build, except the ones about vulnerable packages, as those can start without a change here
       - name: Build
-        run: MSBuild.exe "AW with Everything.sln" -m -v:minimal -p:DeployPlugin=false
+        run: MSBuild.exe "AW with Everything.sln" -m -v:minimal -p:DeployPlugin=false -warnaserror '-warnnotaserror:NU1901;NU1902;NU1903;NU1904'
 
       # Has the Northwind services and clients, which the main solution doesn't
       - name: Build Northwind
-        run: MSBuild.exe Northwind.sln -restore -m -v:minimal
+        run: MSBuild.exe Northwind.sln -restore -m -v:minimal -warnaserror '-warnnotaserror:NU1901;NU1902;NU1903;NU1904'
 
       - name: Tests without a database
         run: ./Ancillary/Invoke-Tests.ps1 -NoDatabase -ResultsDirectory "$env:RUNNER_TEMP\tests"

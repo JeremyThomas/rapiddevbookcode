@@ -39,8 +39,17 @@
     <EmbeddedResource Remove="**" />
     <Reference Remove="SD.LLBLGen.Pro.ApplicationCore;SD.LLBLGen.Pro.Core;SD.LLBLGen.Pro.DBDriverCore" />
   </ItemGroup>
+  <PropertyGroup Condition="!Exists('$(LLBLGenDesignerFolder)')">
+    <!-- No source files -->
+    <NoWarn>$(NoWarn);CS2008</NoWarn>
+  </PropertyGroup>
+  <!-- Only a message for a build that doesn't want the plug-in, as the build server treats warnings as errors -->
   <Target Name="WarnNoDesigner" BeforeTargets="CoreCompile" Condition="!Exists('$(LLBLGenDesignerFolder)')">
-    <Warning Text="The plug-in is empty, as the LLBLGen Pro designer isn't in $(LLBLGenDesignerFolder)." />
+    <PropertyGroup>
+      <NoDesignerText>The plug-in is empty, as the LLBLGen Pro designer isn't in $(LLBLGenDesignerFolder).</NoDesignerText>
+    </PropertyGroup>
+    <Warning Condition="'$(DeployPlugin)' != 'false'" Text="$(NoDesignerText)" />
+    <Message Condition="'$(DeployPlugin)' == 'false'" Text="$(NoDesignerText)" Importance="high" />
   </Target>
   <Target Name="DeployPlugin" AfterTargets="Build" Condition="'$(DeployPlugin)' != 'false' And Exists('$(LLBLGenDesignerFolder)\Plugins')">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(LLBLGenDesignerFolder)\Plugins" Retries="0" ContinueOnError="true" />
