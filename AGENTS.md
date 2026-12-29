@@ -24,7 +24,7 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 
 The projects in the solutions are SDK-style:
 
-- `Directory.Build.props` has the shared settings, `Directory.Packages.props` the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
+- `Directory.Build.props` has the shared settings, `Directory.Build.targets` tells Visual Studio which projects have no tests, `Directory.Packages.props` has the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
