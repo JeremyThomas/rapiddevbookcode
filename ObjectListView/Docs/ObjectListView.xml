@@ -1505,6 +1505,15 @@
             This is called when the list is cleared, or when "much of the list has changed".
             </remarks>
         </member>
+        <member name="T:JesseJohnston.VisualizerTypeNames">
+            <summary>
+            The visualizer's types, for the DebuggerVisualizer attributes.
+            </summary>
+            <remarks>
+            With typeof, reading the attributes of a view would load Microsoft.VisualStudio.DebuggerVisualizers.dll,
+            which is part of Visual Studio and isn't distributed with this assembly.
+            </remarks>
+        </member>
         <member name="T:JesseJohnston.ObjectListViewVisualizer">
             <summary>
             A debugger visualizer for ObjectListView.

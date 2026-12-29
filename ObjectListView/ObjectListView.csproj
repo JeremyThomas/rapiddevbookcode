@@ -20,6 +20,8 @@
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Microsoft.VisualStudio.DebuggerVisualizers">
       <HintPath>$(VsInstallRoot)\Common7\IDE\PublicAssemblies\Microsoft.VisualStudio.DebuggerVisualizers.dll</HintPath>
+      <!-- Visual Studio has it. A copy would end up in everything that uses this project, such as the LINQPad driver -->
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
 </Project>
