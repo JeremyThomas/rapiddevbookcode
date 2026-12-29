@@ -47,15 +47,25 @@ jobs:
             if ($attempt -eq 3) { throw 'LocalDB did not start.' }
             Start-Sleep -Seconds 10
           }
-          $file = Join-Path $env:RUNNER_TEMP 'Northwind.mdf'
+          # LocalDB doesn't get the administrator rights of the runner's user, so that user needs access of its own to the folders with
+          # the databases. WcfHostTests makes a copy below AW.Web.Tests
+          $folder = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'Northwind') | Select-Object -ExpandProperty FullName
+          icacls $folder
+          $user = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+          foreach ($path in $folder, 'AW.Web.Tests') {
+            icacls $path /grant "*${user}:(OI)(CI)F" /Q
+            if ($LASTEXITCODE -ne 0) { throw "No access to $path." }
+          }
+          $file = Join-Path $folder 'Northwind.mdf'
           Copy-Item Databases\NORTHWND.MDF $file
+          Set-ItemProperty $file IsReadOnly $false
           $connection = New-Object System.Data.SqlClient.SqlConnection 'Data Source=(localdb)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=60'
           $connection.Open()
           $command = $connection.CreateCommand()
           $command.CommandTimeout = 180
           $command.CommandText = "CREATE DATABASE Northwind ON (FILENAME = '$file') FOR ATTACH_REBUILD_LOG"
           $command.ExecuteNonQuery() | Out-Null
-          $command.CommandText = 'SELECT CONCAT(SERVERPROPERTY(''ProductVersion''), '', '', COUNT(*), '' customers'') FROM Northwind.dbo.Customers'
+          $command.CommandText = 'SELECT CONCAT(CONVERT(varchar(20), SERVERPROPERTY(''ProductVersion'')), '', '', COUNT(*), '' customers'') FROM Northwind.dbo.Customers'
           $command.ExecuteScalar()
           $connection.Close()
 
