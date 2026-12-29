@@ -4,12 +4,9 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Not part of the build -->
-    <Compile Remove="ExpectedExceptionAttribute.cs" />
-    <None Include="ExpectedExceptionAttribute.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="NUnit" VersionOverride="2.6.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ObjectListView\ObjectListView.csproj" />

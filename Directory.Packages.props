@@ -32,14 +32,19 @@
     <PackageVersion Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.900.148" />
     <PackageVersion Include="Microsoft.SqlServer.Types" Version="14.0.1016.290" />
     <PackageVersion Include="Microsoft.VisualStudio.Setup.Configuration.Interop" Version="1.16.30" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.2" />
     <PackageVersion Include="Moq" Version="4.10.1" />
     <PackageVersion Include="MSTest" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageVersion Include="NUnit" Version="3.11.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="4.6.0" />
+    <PackageVersion Include="ProLinq" Version="1.0.4" />
+    <PackageVersion Include="ProLinq.Wcf" Version="1.0.6" />
     <PackageVersion Include="SD.Tools.Algorithmia" Version="1.3.6" />
     <PackageVersion Include="SD.Tools.BCLExtensions" Version="1.2.2" />
     <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NET45" Version="1.5.20150715" />
     <PackageVersion Include="SD.Tools.OrmProfiler.Interceptor.NetFull" Version="2.0.0" />
+    <PackageVersion Include="Serialize.Linq" Version="1.2.3" />
     <PackageVersion Include="Serilog" Version="2.7.1" />
     <PackageVersion Include="Serilog.Sinks.Debug" Version="1.0.1" />
     <PackageVersion Include="Serilog.Sinks.TextWriter" Version="2.1.0" />

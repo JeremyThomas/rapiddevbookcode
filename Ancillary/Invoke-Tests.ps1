@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Runs the MSTest projects one after another and compares the failures with the known ones.
+  Runs the test projects one after another and compares the failures with the known ones.
 .DESCRIPTION
   Build first. The known failures are the list in .claude\skills\llblgen\testing.md.
   Exits with 1 if a test fails that isn't in the list, or if a run gives no results or doesn't finish.
@@ -16,8 +16,8 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests')]
-  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests'),
+  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test')]
+  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test'),
   [string]$Filter,
   [switch]$NoDatabase,
   [string]$Configuration = 'Debug',
@@ -27,9 +27,8 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 
 if ($NoDatabase) {
-  # Only these two have tests in the category
-  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.DebugVisualizers.Tests' })
-  $Filter = (@('TestCategory=No database') + @($Filter | Where-Object { $_ } | ForEach-Object { "($_)" })) -join '&'
+  # The others all need a database
+  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test' })
 }
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -49,7 +48,9 @@ foreach ($name in $Project) {
 
   # Without /InIsolation MSTest 4 gives the tests no AppDomain of their own, so they don't find their app.config
   $arguments = @($dll, '/InIsolation', "/ResultsDirectory:$ResultsDirectory", "/Logger:trx;LogFileName=$name.trx")
-  if ($Filter) { $arguments += "/TestCaseFilter:$Filter" }
+  # None of the ObjectListView tests need a database, so they don't have the category
+  $filters = @(if ($NoDatabase -and $name -ne 'ObjectListView.Test') { 'TestCategory=No database' }; if ($Filter) { "($Filter)" })
+  if ($filters) { $arguments += "/TestCaseFilter:$($filters -join '&')" }
   Push-Location (Split-Path $dll)
   # vstest writes to stderr when a test fails, and Windows PowerShell would stop at that
   $ErrorActionPreference = 'Continue'
@@ -65,7 +66,7 @@ foreach ($name in $Project) {
   }
   if (-not $results) {
     # Some projects have no test that matches a filter, but all of them have tests without one
-    if ($Filter -and -not $NoDatabase -and $run -and -not $runErrors) { "${name}: no matching tests"; continue }
+    if ($Filter -and $run -and -not $runErrors) { "${name}: no matching tests"; continue }
     $output
     "${name}: no results"
     $failed = $true
