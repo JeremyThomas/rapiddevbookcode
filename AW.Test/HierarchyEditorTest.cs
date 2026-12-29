@@ -200,7 +200,7 @@ namespace AW.Tests
     {
       IEnumerable<T> actual = null;
       ModalFormRunner.ShowAndClose(() => actual = ShowHierarchyInTree(enumerable, iDPropertyName, parentIDPropertyName, nameColumn), whileShown);
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       CollectionAssert.AreEqual(enumerable.ToList(), actual.ToList());
       return actual;
     }
@@ -210,7 +210,7 @@ namespace AW.Tests
     {
       IEnumerable<T> actual = null;
       ModalFormRunner.ShowAndClose(() => actual = ShowHierarchyInTree(enumerable, iDPropertyExpression, parentIDPropertyExpression, namePropertyExpression), whileShown);
-      Assert.AreEqual(enumerable, actual);
+      Assert.AreSame(enumerable, actual);
       CollectionAssert.AreEqual(enumerable.ToList(), actual.ToList());
       return actual;
     }

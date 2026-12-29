@@ -222,7 +222,7 @@ namespace SD.LLBLGen.Pro.DynamicDataSupportClasses
       }
 
       // custom properties
-#warning TODO: add custom property handling code as well. 
+      // TODO: add custom property handling code as well.
 
       _entityFieldProviders = new ReadOnlyCollection<ColumnProvider>(entityFieldProviders);
     }

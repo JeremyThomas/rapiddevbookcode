@@ -292,7 +292,7 @@ namespace AW.Tests
       ModalFormHandler = Handler;
       var actual = ShowInGrid(awDataClassesDataContext.AddressTypes);
       Assert.AreEqual(ExpectedColumnCount, ActualColumnCount);
-      Assert.AreEqual(awDataClassesDataContext.AddressTypes, actual);
+      Assert.AreSame(awDataClassesDataContext.AddressTypes, actual);
     }
 
     [TestCategory("Winforms"), TestCategory("Slow"), TestMethod]

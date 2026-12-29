@@ -89,10 +89,10 @@ namespace AW.Tests
       var actualQueryable = actual.AsQueryable().ToEntityCollection();
       CollectionAssert.AreEqual(expected, actualQueryable); //IQueryable not ILLBLGenProQuery
 
-      Assert.AreEqual(expected, expected.ToEntityCollection());
+      Assert.AreSame(expected, expected.ToEntityCollection());
       var entityCollectionBase = (EntityCollectionBase<T>) EntityHelper.ToEntityCollection(expected, typeof(T));
       CollectionAssert.AreEqual(expected, entityCollectionBase); //IEnumerable
-      Assert.AreEqual(expected, entityCollectionBase);
+      Assert.AreSame(expected, entityCollectionBase);
 
       var emptyCollection = FactoryHelper.CreateEntityCollection<T>();
       CollectionAssert.AreEqual(emptyCollection, emptyCollection.Distinct().ToEntityCollection()); //IEnumerable<T> 
