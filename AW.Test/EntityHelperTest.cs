@@ -10,6 +10,7 @@ using AW.Data.HelperClasses;
 using AW.Data.Linq;
 using AW.Helper;
 using AW.Helper.LLBL;
+using AW.Test.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Northwind.DAL.EntityClasses;
 using Northwind.DAL.SqlServer;
@@ -115,6 +116,37 @@ namespace AW.Tests
         return expected;
       }
       return null;
+    }
+
+    /// <summary>
+    ///   The model marks a saved entity as fetched, so a default of the database shows if it really was.
+    /// </summary>
+    [TestMethod, TestCategory("Northwind")]
+    [DataRow("Entity")]
+    [DataRow("List")]
+    [DataRow("Collection")]
+    public void SaveFetchesAdapterEntityTest(string kind)
+    {
+      var product = new Northwind.DAL.EntityClasses.ProductEntity {ProductName = "Test"};
+      object dataToSave = product;
+      if (kind == "List")
+        dataToSave = new List<Northwind.DAL.EntityClasses.ProductEntity> {product};
+      else if (kind == "Collection")
+        dataToSave = new Northwind.DAL.HelperClasses.EntityCollection<Northwind.DAL.EntityClasses.ProductEntity> {product};
+
+      using (var adapter = new DataAccessAdapter(NorthwindDatabase.ConnectionString))
+      {
+        adapter.StartTransaction(System.Data.IsolationLevel.ReadCommitted, "Test");
+        try
+        {
+          Assert.AreEqual(1, EntityHelper.Save(dataToSave, adapter));
+          Assert.AreEqual((short) 0, product.UnitsInStock);
+        }
+        finally
+        {
+          adapter.Rollback();
+        }
+      }
     }
 
     [TestMethod, Description("A test for ToEntityCollection")]
