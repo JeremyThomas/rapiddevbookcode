@@ -50,11 +50,11 @@ Read the page before you decompile LINQPad or decide that it can't do something.
 | [Editions](https://www.linqpad.net/Purchase.aspx) | What needs a licence. Check it before you build on a feature |
 | [What's new in LINQPad 9](https://www.linqpad.net/LINQPad9.aspx) | Changes since the guides |
 
-## LINQPad 9
+## LINQPad 8 and 9
 
-Only from 5.3. `AW.LLBLGen.LINQPad9Driver` is a separate driver on .NET 8, for models of LLBLGen 5.3 and later. It compiles some files of the LINQPad 5 driver too, so a change to those needs the tests of both. The rules for members that differ between versions apply here as well, but the ones about the runtime don't:
+Only from 5.3. `AW.LLBLGen.LINQPadDriver.NetCore` is a separate driver on .NET 8, for models of LLBLGen 5.3 and later. It works in LINQPad 8 and 9: LINQPad 7 has no .NET 8, and LINQPad 6 only has .NET 5. It compiles some files of the LINQPad 5 driver too, so a change to those needs the tests of both. The rules for members that differ between versions apply here as well, but the ones about the runtime don't:
 
-- **Ship `SD.LLBLGen.Pro.ORMSupportClasses.dll` with it.** LINQPad 9 uses the highest version of each assembly, so a newer model gets its own.
+- **Reference the oldest `SD.LLBLGen.Pro.ORMSupportClasses`, but don't put it in the `.lpx6` file**, as its licence is commercial. LINQPad gets it from NuGet, as it is in the driver's `.deps.json` file, and asks the user first. It uses the highest version of each assembly, so a newer model gets its own.
 - **Don't ship `SD.LLBLGen.Pro.DQE.SqlServer.dll`.** LINQPad then used it with the 5.12 runtime of a model, and the SQL had `LIMIT` in it. The driver loads the one beside the model, with its full path, as the name alone can give null.
 - The runtime reads no config file on .NET. `LLBLGenConfigurator` gives it the settings, through reflection because the type is in the DQE.
 - From LLBLGen 5.7 the driver leaves `AW.Helper.LLBL` out of queries, so that `With` isn't ambiguous.
@@ -68,4 +68,7 @@ Only from 5.3. `AW.LLBLGen.LINQPad9Driver` is a separate driver on .NET 8, for m
 - An Adapter entity can't be read after a save, unless it is fetched again or the model sets `MarkSavedEntitiesAsFetched`. The Northwind model does set it, so try changes to saving with another model too.
 - An entity that was added in the grid can only be edited or deleted there if the model knows its key. `AddressType` has a key from the database that isn't mapped as an identity, so run the query again first.
 - `LINQPad.Reference` only has reference assemblies. A unit test can't use a type that derives from or has LINQPad's types, so test those through `LPRun9`.
+- A portable copy of LINQPad has its own drivers, but shows the connections of the user.
+- To release it, raise `Version` in the project and push the tag `netcore-driver-v` with that version. GitHub makes a draft. Don't let it become the latest release, as LINQPad's link to the LINQPad 5 driver needs that. A new DLL must be in `ThirdPartyNotices.txt`, or it isn't packed.
+- LINQPad keeps the assembly name in each connection, so don't change it.
 - In the dialog, bind a `ComboBox` to `SelectedValue`. With `SelectedItem` it can show nothing although it has an item.

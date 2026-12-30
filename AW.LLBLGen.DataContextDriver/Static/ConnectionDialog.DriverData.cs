@@ -9,7 +9,7 @@ using LINQPad.Extensibility.DataContext;
 namespace AW.LLBLGen.DataContextDriver.Static
 {
   /// <summary>
-  ///   What the driver keeps in a connection. In a file of its own, as the LINQPad 9 driver compiles it too.
+  ///   What the driver keeps in a connection. In a file of its own, as the LINQPad 8 and 9 driver compiles it too.
   /// </summary>
   public partial class ConnectionDialog
   {
