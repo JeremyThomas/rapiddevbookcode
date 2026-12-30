@@ -13,6 +13,7 @@ namespace JesseJohnston
   {
     private static readonly string[] StringsToQuoteForCsv = {",", Environment.NewLine};
 
+#if NETFRAMEWORK
     /// <summary>
     ///   Creates the visualizer form filled with either a ObjectListView or a ObjectListView&lt;T&gt;.
     /// </summary>
@@ -23,6 +24,7 @@ namespace JesseJohnston
       var snapshot = ObjectListViewSnapshot.Create(data);
       return snapshot == null ? null : new VisualizerForm(snapshot);
     }
+#endif
 
     /// <summary>
     ///   Removed Quotes put in by ADGV.

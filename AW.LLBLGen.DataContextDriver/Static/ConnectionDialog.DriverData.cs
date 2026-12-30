@@ -32,7 +32,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
     public const string ElementNameMembersUseSchema = "UseSchema";
     public const string ElementNameMembersTablePrefixesToGroupBy = "TablePrefixesToGroupBy";
     public const string ElementNameMembersTablePrefixDelimiterToGroupBy = "TablePrefixDelimiterToGroupBy";
-    private const string ElementNameDisplayInGrid = "DisplayInGrid";
+    public const string ElementNameDisplayInGrid = "DisplayInGrid";
     private const string ElementNameMembersToExclude = "MembersToExclude";
     public const string FunctionMappingStoreMember = "FunctionMappingStoreMember";
 

@@ -4,7 +4,7 @@ The commands, databases and test DLLs are in `AGENTS.md`. AdventureWorks is case
 
 ## AW.Tests
 
-Expected on 5.0 to 5.3: 239 passed, 3 skipped. Compare the names, not only the numbers.
+Expected on 5.0 to 5.3: 242 passed, 3 skipped. Compare the names, not only the numbers.
 
 No failures are known on 5.0 to 5.3. When a branch has one that can't be fixed, add a line here that starts with `- ` and the test name in backticks. `Ancillary\Invoke-Tests.ps1` reads those lines.
 
@@ -40,7 +40,7 @@ Only from 5.3. Expect 111 passed. It runs the .NET Standard build of the models 
 
 ## LINQPad 9 driver
 
-Only from 5.3. Expect 35 passed. `LPRunTest` in `AW.LLBLGen.LINQPad9Driver.Tests` runs the same queries as the one for LINQPad 5, through `LPRun9.exe`. The other classes don't need LINQPad.
+Only from 5.3. Expect 37 passed. `LPRunTest` in `AW.LLBLGen.LINQPad9Driver.Tests` runs the same queries as the one for LINQPad 5, through `LPRun9.exe`. The other classes don't need LINQPad.
 
 - `ArrayContains.linq` checks that `Contains` on an array works. See [linqpad-driver.md](linqpad-driver.md#linqpad-9).
-- `LPRun9` can't run LINQPad's own Schema Explorer code or show SQL or a grid, so `Schema.linq`, `SqlTranslation.linq` and `SaveChanges.linq` call the driver directly. Look at those in LINQPad itself when you change them.
+- `LPRun9` can't run LINQPad's own Schema Explorer code or show SQL or a grid, so `Schema.linq`, `SqlTranslation.linq` and `SaveChanges.linq` call the driver directly. `Controls.linq` makes the driver's controls, but gets the data written. Look at those in LINQPad itself when you change them.
