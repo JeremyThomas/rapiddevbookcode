@@ -78,7 +78,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
 
 - The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, also across worktrees, as they share AdventureWorks.
-- Each worktree has its own Northwind for the tests, `Databases/Local/NORTHWND.MDF`. `NorthwindDatabase` in `AW.Test.Helper` copies it from `Databases/NORTHWND.MDF` if it isn't there, and Git ignores it. Never attach the original, as LocalDB upgrades it. Only the `LPRun` queries of the driver tests use the shared database `Northwind`.
+- Each worktree has its own Northwind for the tests, `Databases/Local/NORTHWND.MDF`. `NorthwindDatabase` in `AW.Test.Helper` copies it from `Databases/NORTHWND.MDF` if it isn't there, and Git ignores it. Never attach the original, as LocalDB upgrades it. No test uses the shared database `Northwind`.
 - To start again with a new Northwind, run `DROP DATABASE [<full path of the file>]` on LocalDB, which deletes the file too.
 - No test is known to fail on 5.0 to 5.3. `.claude/skills/llblgen/testing.md` has the expected results, and how the tests for LLBLGen bugs work.
 - `AW.Web.Tests` runs copies of the sites, in its `bin\Debug\Sites`, with the connection string changed to LocalDB. It runs copies of the Northwind WCF hosts too.
