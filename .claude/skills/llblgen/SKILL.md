@@ -1,6 +1,6 @@
 ---
 name: llblgen
-description: Work with LLBLGen Pro in this repository. Use when regenerating entity code, editing a .llblgenproj file, moving a branch to another LLBLGen version, writing or debugging LLBLGen LINQ or QuerySpec queries, finding out which LLBLGen version fixed or changed something, handling type converter or mapping validation errors, or looking into failing tests in AW.Tests or the LINQPad driver tests.
+description: Work with LLBLGen Pro in this repository. Use when regenerating entity code, editing a .llblgenproj file, moving a branch to another LLBLGen version, writing or debugging LLBLGen LINQ or QuerySpec queries, finding out which LLBLGen version fixed or changed something, handling type converter or mapping validation errors, changing the LINQPad drivers or finding LINQPad's documentation, or looking into failing tests in AW.Tests or the LINQPad driver tests.
 ---
 
 # LLBLGen Pro
