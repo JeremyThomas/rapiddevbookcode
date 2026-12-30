@@ -9,6 +9,11 @@
     <None Include="DebugJSVisualizersTest.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\AW.Test.Helper\NorthwindDatabase.cs">
+      <Link>Properties\NorthwindDatabase.cs</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
     <Compile Update="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>

@@ -73,7 +73,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
 | `AW.Web.Tests` | `AW.Web.Tests.dll` | AdventureWorks, Northwind, IIS Express, Edge |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
-| `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | |
+| `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | AdventureWorks, Northwind |
 | `AW.NetStandard.Tests` (from 5.3) | `AW.NetStandard.Tests.dll` | AdventureWorks, Northwind |
 | `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
 
