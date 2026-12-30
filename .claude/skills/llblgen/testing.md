@@ -40,7 +40,7 @@ Only from 5.3. Expect 111 passed. It runs the .NET Standard build of the models 
 
 ## LINQPad 9 driver
 
-Only from 5.3. Expect 32 passed. `LPRunTest` in `AW.LLBLGen.LINQPad9Driver.Tests` runs the same queries as the one for LINQPad 5, through `LPRun9.exe`. The other classes don't need LINQPad.
+Only from 5.3. Expect 33 passed. `LPRunTest` in `AW.LLBLGen.LINQPad9Driver.Tests` runs the same queries as the one for LINQPad 5, through `LPRun9.exe`. The other classes don't need LINQPad.
 
-- `Contains` on an array gives a `NotSupportedException` with LLBLGen 5.3, because of C# 14. See `ArrayContainsResult`.
+- `ArrayContains.linq` checks that `Contains` on an array works. See [linqpad-driver.md](linqpad-driver.md#linqpad-9).
 - `LPRun9` can't run LINQPad's own Schema Explorer code or show SQL, so `Schema.linq` and `SqlTranslation.linq` call the driver directly. Look at those two in LINQPad itself when you change them.
