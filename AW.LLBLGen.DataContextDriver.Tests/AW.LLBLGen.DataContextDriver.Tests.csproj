@@ -15,12 +15,18 @@
     <Compile Include="..\AW.Test.Helper\ModalFormRunner.cs">
       <Link>Properties\ModalFormRunner.cs</Link>
     </Compile>
+    <Compile Include="..\AW.Test.Helper\NorthwindDatabase.cs">
+      <Link>Properties\NorthwindDatabase.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="LPRun\AdventureWorksQueries.linq">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="LPRun\AdventureWorksSelfServicing.linq">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="LPRun\Northwind.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="LPRun\NorthwindQueries.linq">

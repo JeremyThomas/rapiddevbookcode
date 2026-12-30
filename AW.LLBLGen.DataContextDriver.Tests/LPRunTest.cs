@@ -3,8 +3,10 @@ using System.Data.SqlClient;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Security;
 using System.Xml.Linq;
 using AW.LLBLGen.DataContextDriver.Static;
+using AW.Test.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AW.LLBLGen.DataContextDriver.Tests
@@ -36,6 +38,8 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     private const string TypedListWithTwoJoinsResult = "Right addresses";
 
     private static readonly string OutputFolder = AppDomain.CurrentDomain.BaseDirectory;
+
+    private static readonly string QueryFolder = Path.Combine(OutputFolder, "LPRun");
 
     /// <summary>
     ///   Not below OutputFolder, as LINQPad's long driver folder names could then exceed the maximum path length.
@@ -207,10 +211,12 @@ namespace AW.LLBLGen.DataContextDriver.Tests
 
     private static string ReadQuery(string queryFileName)
     {
-      return File.ReadAllText(Path.Combine(OutputFolder, "LPRun", queryFileName))
+      return File.ReadAllText(Path.Combine(QueryFolder, queryFileName))
         .Replace("{DriverAssembly}", typeof (LLBLGenStaticDriver).Assembly.GetName().Name)
         .Replace("{DriverPublicKeyToken}", PublicKeyToken)
-        .Replace("{ModelFolder}", ModelFolder);
+        .Replace("{ModelFolder}", ModelFolder)
+        .Replace("{QueryFolder}", QueryFolder)
+        .Replace("{NorthwindConnectionString}", SecurityElement.Escape(NorthwindDatabase.ConnectionString));
     }
 
     private static void AssertOutput(string queryPath, params string[] expectedLines)
@@ -243,7 +249,10 @@ namespace AW.LLBLGen.DataContextDriver.Tests
     {
       try
       {
-        using (var connection = new SqlConnection(string.Format(@"data source=(localdb)\MSSQLLocalDB;initial catalog={0};integrated security=SSPI", database)))
+        var connectionString = database == "Northwind"
+          ? NorthwindDatabase.ConnectionString
+          : $"data source={NorthwindDatabase.Server};initial catalog={database};integrated security=SSPI";
+        using (var connection = new SqlConnection(connectionString))
           connection.Open();
       }
       catch (SqlException e)

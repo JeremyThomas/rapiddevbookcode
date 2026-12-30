@@ -34,5 +34,6 @@ Only from 5.3. Expect 111 passed. It runs the .NET Standard build of the models 
 
 `LPRunTest` runs the `.linq` files in `LPRun` through LINQPad 5's `LPRun.exe`, so it tests the driver in the real host. Expect 25 passed.
 
+- The Northwind connections use the worktree's copy: `LPRunTest` fills in the connection string, and `LPRun/Northwind.config` has the catalog overwrite.
 - Each file compares its results with expected values. Some differ by LLBLGen version: see the constants in `LPRunTest.cs`. They conflict when you merge 5.1 into 5.2; keep the 5.2 values.
 - Don't put the model DLLs in the same folder as another `LINQPad.exe`. `LPRun` then exits with 0 without running the query.
