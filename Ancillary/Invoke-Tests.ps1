@@ -6,7 +6,7 @@
   Exits with 1 if a test fails that isn't in the list, or if a run gives no results or doesn't finish.
   Otherwise exits with 0.
 .PARAMETER Project
-  The projects to test. The default is all of them.
+  The projects to test. The default is all that the branch has.
 .PARAMETER Filter
   A vstest filter, such as 'TestCategory=Winforms' or 'Name=GetMasterNodeTest'.
 .PARAMETER NoDatabase
@@ -18,8 +18,8 @@
 #>
 [CmdletBinding()]
 param(
-  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test')]
-  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test'),
+  [ValidateSet('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'AW.NetStandard.Tests', 'ObjectListView.Test')]
+  [string[]]$Project = @('AW.Test', 'AW.Win.Tests', 'AW.Web.Tests', 'AW.LLBLGen.DataContextDriver.Tests', 'AW.DebugVisualizers.Tests', 'AW.NetStandard.Tests', 'ObjectListView.Test'),
   [string]$Filter,
   [switch]$NoDatabase,
   [switch]$Northwind,
@@ -29,11 +29,15 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 if ($Northwind -and -not $NoDatabase) { throw 'Use -Northwind with -NoDatabase. Without them all the tests run.' }
+if (-not $PSBoundParameters.ContainsKey('Project')) {
+  # Only the branches from 5.3 have AW.NetStandard.Tests
+  $Project = @($Project | Where-Object { Test-Path (Join-Path $root "$_\*.csproj") })
+}
 $categories = if ($Northwind) { '(TestCategory=No database|TestCategory=Northwind)' } else { 'TestCategory=No database' }
 
 if ($NoDatabase) {
   # The others all need a database
-  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.Web.Tests', 'AW.DebugVisualizers.Tests', 'ObjectListView.Test' })
+  $Project = @($Project | Where-Object { $_ -in 'AW.Test', 'AW.Web.Tests', 'AW.DebugVisualizers.Tests', 'AW.NetStandard.Tests', 'ObjectListView.Test' })
 }
 
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'

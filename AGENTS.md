@@ -22,11 +22,14 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
 | `AW.Web.Tests` | Playwright tests of the web applications, and tests of the Northwind WCF hosts |
+| `AW.NetStandard.Tests` | From 5.3: tests of the .NET Standard build of the models and helpers, on .NET 10 |
 
 The projects in the solutions are SDK-style:
 
 - `Directory.Build.props` has the shared settings, `Directory.Build.targets` tells Visual Studio which projects have no tests, `Directory.Packages.props` has the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
+- From 5.3, the helpers and the SQL Server models also target `netstandard2.0`, as LLBLGen does from that version. That build is in `bin\Debug\netstandard2.0`, and the .NET Framework one stays in `bin\Debug`. What it leaves out is in the project files.
+- `AW.Helper/NetStandard` has replacements for what .NET Standard doesn't have. They are empty in the .NET Framework build. The source of the helpers is the same on every branch, except that `NumericConverters.cs` has one more class from 5.2, so change it on the oldest one, even for .NET Standard.
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
 - `AW.Business` is old-style and in no solution, so nothing builds it.
@@ -71,10 +74,11 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `AW.Web.Tests` | `AW.Web.Tests.dll` | AdventureWorks, Northwind, IIS Express, Edge |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
 | `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | |
+| `AW.NetStandard.Tests` (from 5.3) | `AW.NetStandard.Tests.dll` | AdventureWorks, Northwind |
 | `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
 
 - The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
-- No test is known to fail on 5.0 to 5.2. `.claude/skills/llblgen/testing.md` has the expected results, and how the tests for LLBLGen bugs work.
+- No test is known to fail on 5.0 to 5.3. `.claude/skills/llblgen/testing.md` has the expected results, and how the tests for LLBLGen bugs work.
 - `AW.Web.Tests` runs copies of the sites, in its `bin\Debug\Sites`, with the connection string changed to LocalDB. It runs copies of the Northwind WCF hosts too.
 - Put `[TestCategory("No database")]` on a test class or method that needs no database, so that the build on GitHub runs it. Use `Northwind` for one that needs only that database: the build attaches a copy of `Databases/NORTHWND.MDF`. Tests fall back to any LocalDB instance they can find, so passing with a wrong connection string proves nothing.
 - Tests must not wait for a person. Show dialogs through `ModalFormRunner` in `AW.Test.Helper`.
