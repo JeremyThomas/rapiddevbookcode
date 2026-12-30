@@ -154,6 +154,25 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
     }
 
     [TestMethod, TestCategory("LINQPad")]
+    [DataRow("AdventureWorksQueries.linq", AdventureWorks, "ProductCategory, c => c.Name", "ModifiedDate Name50 Rowguid")]
+    [DataRow("NorthwindQueries.linq", Northwind, "Shipper, s => s.CompanyName", "CompanyName40 Phone24")]
+    public void GridSavesChanges(string connectionQueryFileName, string database, string query, string expectedMembers)
+    {
+      AssertConnectionOutput("SaveChanges.linq", connectionQueryFileName, database, query,
+        "Step,Result",
+        "Members," + expectedMembers,
+        "Not an entity,True",
+        "Added,1",
+        "Edited,1",
+        "Readable,True",
+        "Delete with a row that isn't there,InvalidOperationException",
+        "Not deleted,1",
+        "Edited after that,1",
+        "Deleted,0",
+        "Save a deleted row,InvalidOperationException");
+    }
+
+    [TestMethod, TestCategory("LINQPad")]
     public void DialogFindsSelfServicingModel()
     {
       AssertConnectionOutput("Dialog.linq", "AdventureWorksQueries.linq", AdventureWorks, "",

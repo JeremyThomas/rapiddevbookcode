@@ -29,6 +29,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
     private const string SqlServerDQE = "SD.LLBLGen.Pro.DQE.SqlServer.dll";
 
     private IReadOnlyCollection<string> _membersToExclude = Array.Empty<string>();
+    private IConnectionInfo _connectionInfo;
 
     public override string Name => "LLBLGen Pro 5.3 and later (AW)";
 
@@ -99,6 +100,11 @@ namespace AW.LLBLGen.DataContextDriver.Static
       base.DisplayObjectInGrid(objectToDisplay, options);
     }
 
+    public override SaveChangesAdapter CreateSaveChangesAdapter(Type elementType, object dataSource, object elementSample, object parent)
+    {
+      return EntitySaveChangesAdapter.Create(elementType, () => LLBLGenDriverHelper.GetAdapter(_connectionInfo));
+    }
+
     public override List<ExplorerItem> GetSchema(IConnectionInfo cxInfo, Type customType)
     {
       ConfigureLLBLGen(cxInfo);
@@ -112,6 +118,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
 
     public override void InitializeContext(IConnectionInfo cxInfo, object context, QueryExecutionManager executionManager)
     {
+      _connectionInfo = cxInfo;
       _membersToExclude = ConnectionDialog.GetMembersToExclude(cxInfo).ToList();
       ConfigureLLBLGen(cxInfo);
       var daoBaseType = EntityHelper.GetDaoBaseImplementation(context.GetType().BaseType.Assembly);
