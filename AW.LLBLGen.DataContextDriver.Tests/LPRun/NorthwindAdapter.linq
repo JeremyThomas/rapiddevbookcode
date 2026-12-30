@@ -5,7 +5,8 @@
     <Driver Assembly="{DriverAssembly}" PublicKeyToken="{DriverPublicKeyToken}">AW.LLBLGen.DataContextDriver.Static.LLBLGenStaticDriver</Driver>
     <CustomAssemblyPath>{ModelFolder}\Northwind.DAL.dll</CustomAssemblyPath>
     <CustomTypeName>Northwind.DAL.Linq.LinqMetaData</CustomTypeName>
-    <CustomCxString>data source=(localdb)\MSSQLLocalDB;initial catalog=Northwind;integrated security=SSPI</CustomCxString>
+    <CustomCxString>{NorthwindConnectionString}</CustomCxString>
+    <AppConfigPath>{QueryFolder}\Northwind.config</AppConfigPath>
     <DriverData>
       <AdapterType>Northwind.DAL.SqlServer.DataAccessAdapter</AdapterType>
       <AdapterAssembly>{ModelFolder}\Northwind.DAL.SqlServer.dll</AdapterAssembly>
