@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Windows.Interop;
 using AW.Helper;
 using AW.Helper.LLBL;
+using AW.LLBLGen.DataContextDriver.Queries;
 using LINQPad;
 using LINQPad.Extensibility.DataContext;
 using SD.LLBLGen.Pro.LinqSupportClasses;
@@ -47,7 +48,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
 
     public override IEnumerable<string> GetAssembliesToAdd(IConnectionInfo cxInfo)
     {
-      return new[] {ModelInspector.RuntimeName + ".dll", "AW.Helper.dll"}
+      return new[] {ModelInspector.RuntimeName + ".dll", "AW.Helper.dll", typeof (ArrayExtensions).Assembly.GetName().Name + ".dll"}
         .Concat(CanUseHelper(cxInfo) ? new[] {HelperAssembly} : Array.Empty<string>())
         .Union(ConnectionDialog.GetDriverDataStringValues(cxInfo, ConnectionDialog.ElementNameAdditionalAssemblies))
         .Union(ConnectionDialog.GetAdapterAssemblies(cxInfo));
@@ -61,7 +62,8 @@ namespace AW.LLBLGen.DataContextDriver.Static
           "SD.LLBLGen.Pro.LinqSupportClasses",
           "SD.LLBLGen.Pro.QuerySpec",
           "LLBLGen.Linq.Prefetch",
-          "AW.Helper"
+          "AW.Helper",
+          typeof (ArrayExtensions).Namespace
         }
         .Concat(CanUseHelper(cxInfo) ? new[] {HelperNamespace} : Array.Empty<string>())
         .Union(ConnectionDialog.GetDriverDataStringValues(cxInfo, ConnectionDialog.ElementNameAdditionalNamespaces));

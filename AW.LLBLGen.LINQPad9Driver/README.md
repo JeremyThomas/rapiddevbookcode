@@ -38,8 +38,6 @@ Query the entities as in any LINQPad connection:
 Customer.Where(c => c.City == "London")
 ```
 
-With LLBLGen 5.3, `Contains` on an array gives "Specified method is not supported", because C# 14 translates it to a method that LLBLGen doesn't know. Use a `List` instead. In LLBLGen 5.12 both work.
-
 ## Code
 
 The driver shares the schema, SQL and settings code with the LINQPad 5 driver: see the linked files in the project file. What is different is here:
@@ -49,6 +47,7 @@ The driver shares the schema, SQL and settings code with the LINQPad 5 driver: s
 | `LLBLGenStaticDriver.cs` | The driver: what LINQPad calls |
 | `ConnectionDialog.xaml`, `ConnectionViewModel.cs` | The connection dialog |
 | `ModelInspector.cs` | Finds the types in a model, in an `AssemblyLoadContext` |
+| `ArrayExtensions.cs` | Makes `Contains` on an array work in queries, for LLBLGen before 5.12.2 |
 | `LLBLGenSettings.cs`, `LLBLGenConfigurator.cs` | Read the config file, and give the settings to LLBLGen |
 
 Before you change the driver, read [linqpad-driver.md](../.claude/skills/llblgen/linqpad-driver.md#linqpad-9). The tests are in `AW.LLBLGen.LINQPad9Driver.Tests`: see [testing.md](../.claude/skills/llblgen/testing.md#linqpad-9-driver).

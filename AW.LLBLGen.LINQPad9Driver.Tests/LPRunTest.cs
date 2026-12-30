@@ -25,11 +25,6 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
     private const string AdventureWorks = "AdventureWorks";
     private const string Northwind = "Northwind";
 
-    /// <summary>
-    ///   C# 14 translates Contains on an array to MemoryExtensions.Contains, which LLBLGen 5.3 doesn't know. On a List it works.
-    /// </summary>
-    private const string ArrayContainsResult = "NotSupportedException: Specified method is not supported.";
-
     private static readonly string QueryFolder = Path.Combine(AppContext.BaseDirectory, "LPRun");
 
     private static readonly string LPRunFolder = Path.Combine(Path.GetTempPath(), DriverName + ".LPRunTest");
@@ -92,7 +87,7 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
         "Check,Result",
         "Filter on related entity,England",
         "Prefetch related entity,5",
-        "Any on subtype with Contains," + ArrayContainsResult,
+        "Any on subtype with Contains,True",
         "Join gives the same as navigator,True",
         "Wrapped join with target-per-entity,Rowguid of Customer",
         "Wrapped join with subtype,Rowguid of Store",
@@ -125,6 +120,19 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
         "Left join finds missing rows,True",
         "Projection to ValueTuple,True",
         "Conditional date arithmetic,True");
+    }
+
+    [TestMethod, TestCategory("LINQPad")]
+    public void ContainsWorksOnArrays()
+    {
+      AssertConnectionOutput("ArrayContains.linq", "NorthwindQueries.linq", Northwind, "",
+        "Type,Same",
+        "Int32,True",
+        "Nullable,True",
+        "String,True",
+        "Not,True",
+        "Date,True",
+        "In memory,True");
     }
 
     [TestMethod, TestCategory("LINQPad")]
