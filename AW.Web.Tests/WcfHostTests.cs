@@ -10,6 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using AW.Helper;
+using AW.Test.Helpers;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Northwind.DAL.EntityClasses;
@@ -283,16 +284,16 @@ namespace AW.Web.Tests
       DropDatabaseCopy();
       var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, DatabaseCopy);
       Query($@"
-DECLARE @data sysname = (SELECT name FROM Northwind.sys.database_files WHERE type = 0), @log sysname = (SELECT name FROM Northwind.sys.database_files WHERE type = 1);
-BACKUP DATABASE Northwind TO DISK = '{path}.bak' WITH COPY_ONLY, INIT;
-RESTORE DATABASE {DatabaseCopy} FROM DISK = '{path}.bak' WITH MOVE @data TO '{path}.mdf', MOVE @log TO '{path}.ldf', REPLACE;", "master");
+DECLARE @source sysname = DB_NAME(), @data sysname = (SELECT name FROM sys.database_files WHERE type = 0), @log sysname = (SELECT name FROM sys.database_files WHERE type = 1);
+BACKUP DATABASE @source TO DISK = '{path}.bak' WITH COPY_ONLY, INIT;
+RESTORE DATABASE {DatabaseCopy} FROM DISK = '{path}.bak' WITH MOVE @data TO '{path}.mdf', MOVE @log TO '{path}.ldf', REPLACE;", NorthwindDatabase.ConnectionString);
       File.Delete(path + ".bak");
       Query($"INSERT Customers (CustomerID, CompanyName) VALUES ('{MarkerCustomer}', 'Only in the copy')");
     }
 
     private static void DropDatabaseCopy()
     {
-      Query($"IF DB_ID('{DatabaseCopy}') IS NOT NULL BEGIN ALTER DATABASE {DatabaseCopy} SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE {DatabaseCopy}; END", "master");
+      Query($"IF DB_ID('{DatabaseCopy}') IS NOT NULL BEGIN ALTER DATABASE {DatabaseCopy} SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE {DatabaseCopy}; END", GetConnectionString("master"));
     }
 
     private static int CountCustomers(string customerId)
@@ -300,10 +301,14 @@ RESTORE DATABASE {DatabaseCopy} FROM DISK = '{path}.bak' WITH MOVE @data TO '{pa
       return (int) Query($"SELECT COUNT(*) FROM Customers WHERE CustomerID = '{customerId}'");
     }
 
-    private static object Query(string sql, string database = DatabaseCopy)
+    private static string GetConnectionString(string database)
     {
-      var connectionString = new SqlConnectionStringBuilder {DataSource = WebSite.DatabaseServer, InitialCatalog = database, IntegratedSecurity = true, Pooling = false};
-      using (var connection = new SqlConnection(connectionString.ConnectionString))
+      return new SqlConnectionStringBuilder {DataSource = NorthwindDatabase.Server, InitialCatalog = database, IntegratedSecurity = true, Pooling = false}.ConnectionString;
+    }
+
+    private static object Query(string sql, string connectionString = null)
+    {
+      using (var connection = new SqlConnection(connectionString ?? GetConnectionString(DatabaseCopy)))
       using (var command = new SqlCommand(sql, connection))
       {
         connection.Open();
@@ -315,7 +320,7 @@ RESTORE DATABASE {DatabaseCopy} FROM DISK = '{path}.bak' WITH MOVE @data TO '{pa
     {
       // Uses the configuration, Debug or Release, that the tests were built with
       var configuration = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory).Name;
-      var source = Path.Combine(WebSite.FindRepository(), folder, "bin", configuration);
+      var source = Path.Combine(NorthwindDatabase.FindRepository(), folder, "bin", configuration);
       if (!File.Exists(Path.Combine(source, name + ".exe")))
         throw new InvalidOperationException($"{folder} hasn't been built. Build the main solution first.");
 
@@ -343,7 +348,7 @@ RESTORE DATABASE {DatabaseCopy} FROM DISK = '{path}.bak' WITH MOVE @data TO '{pa
     {
       foreach (var setting in config.Root.Element("connectionStrings").Elements("add"))
       {
-        var connectionString = new SqlConnectionStringBuilder((string) setting.Attribute("connectionString")) {DataSource = WebSite.DatabaseServer, InitialCatalog = DatabaseCopy};
+        var connectionString = new SqlConnectionStringBuilder((string) setting.Attribute("connectionString")) {DataSource = NorthwindDatabase.Server, InitialCatalog = DatabaseCopy};
         setting.SetAttributeValue("connectionString", connectionString.ConnectionString);
       }
     }
