@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="Directory.CrossTargeting.targets" Condition="'$(IsCrossTargetingBuild)' == 'true'" />
   <!-- Visual Studio looks for tests in every .NET Framework project that doesn't say it has none.
        This is in a .targets file, as it comes after the test packages, which set IsTestProject to true. -->
   <PropertyGroup Condition="'$(IsTestProject)' == ''">

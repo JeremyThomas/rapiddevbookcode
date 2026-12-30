@@ -7,7 +7,7 @@
   <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
     <TargetFramework>net48</TargetFramework>
     <!-- Other tools and saved LINQPad connections use bin\Debug without a framework folder -->
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendTargetFrameworkToOutputPath Condition="'$(TargetFramework)' == 'net48'">false</AppendTargetFrameworkToOutputPath>
     <!-- The attributes are in AssemblyInfo.cs and Ancillary\*Assembly*.cs -->
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <!-- Name a form's resources after its class, not its file. The default is only on for .NET Core -->

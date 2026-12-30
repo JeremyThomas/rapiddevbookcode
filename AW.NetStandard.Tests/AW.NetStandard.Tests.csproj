@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- To compare the ListBindingHelper of AW.Helper with the one of Windows Forms -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- For the attribute that says that this is only for Windows -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AW.Data\AW.Data.csproj" />
+    <ProjectReference Include="..\Northwind\DAL\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj" />
+    <ProjectReference Include="..\Northwind\Dm.Persistence\Dm.Persistence.csproj" />
+  </ItemGroup>
+</Project>

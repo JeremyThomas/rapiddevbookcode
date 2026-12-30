@@ -6,7 +6,11 @@ using SD.LLBLGen.Pro.ORMSupportClasses;
 
 namespace Northwind.DAL.Linq
 {
-  partial class LinqMetaData: INorthwindLinqMetaData, IContextAwareElement
+#if NETFRAMEWORK
+  partial class LinqMetaData : INorthwindLinqMetaData, IContextAwareElement
+#else
+  partial class LinqMetaData : IContextAwareElement
+#endif
   {
     static LinqMetaData()
     {

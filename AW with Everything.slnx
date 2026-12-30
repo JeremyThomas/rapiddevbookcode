@@ -365,6 +365,13 @@
     <BuildType Solution="Release - Test|*" Project="Release" />
     <Build Solution="*|x86" Project="false" />
   </Project>
+  <Project Path="AW.NetStandard.Tests/AW.NetStandard.Tests.csproj">
+    <BuildType Solution="Debug no unit tests|*" Project="Debug" />
+    <BuildType Solution="Debug No Web|*" Project="Debug" />
+    <BuildType Solution="Release - Test|*" Project="Release" />
+    <Build Solution="*|x86" Project="false" />
+    <Build Solution="Debug no unit tests|Any CPU" Project="false" />
+  </Project>
   <Project Path="AW.Test/AW.Tests.csproj">
     <BuildType Solution="Debug no unit tests|*" Project="Debug" />
     <BuildType Solution="Debug No Web|*" Project="Debug" />

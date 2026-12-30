@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <UseWindowsForms>true</UseWindowsForms>
+    <TargetFramework />
+    <TargetFrameworks>net48;netstandard2.0</TargetFrameworks>
+    <UseWindowsForms Condition="'$(TargetFramework)' == 'net48'">true</UseWindowsForms>
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
@@ -30,7 +32,17 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <!-- WCF, LINQ to SQL and Visual Studio are only for .NET Framework -->
+    <Compile Remove="ChannelFactory2.cs;DataEditorLinqtoSQLPersister.cs;VisualStudioHelper.cs;WcfUtility.cs" />
+    <PackageReference Include="Microsoft.CSharp" />
+    <PackageReference Include="Microsoft.Win32.Registry" />
+    <PackageReference Include="System.ComponentModel.Annotations" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" />
+    <PackageReference Include="System.Data.OleDb" />
+    <PackageReference Include="System.Data.SqlClient" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -43,7 +55,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Humanizer.Core" />
-    <PackageReference Include="Microsoft.VisualStudio.Setup.Configuration.Interop" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Condition="'$(TargetFramework)' == 'net48'" Include="Microsoft.VisualStudio.Setup.Configuration.Interop" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
   <!-- Embedded so that the visualizers and the LINQPad driver don't have to deploy it -->
   <Target Name="EmbedSetupInterop" AfterTargets="ResolvePackageDependenciesForBuild">

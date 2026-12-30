@@ -1,0 +1,9 @@
+<Project>
+  <!-- A project with more than one target framework has no output path of its own, but the build of the AW.WebDbEditor website asks
+       for it. So give it the one of .NET Framework. -->
+  <Target Name="GetTargetPath" Returns="@(NetFrameworkTargetPath)">
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="GetTargetPath" Properties="TargetFramework=net48">
+      <Output TaskParameter="TargetOutputs" ItemName="NetFrameworkTargetPath" />
+    </MSBuild>
+  </Target>
+</Project>

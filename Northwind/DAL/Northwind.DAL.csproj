@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>net48;netstandard2.0</TargetFrameworks>
     <SignAssembly>true</SignAssembly>
     <DefaultItemExcludes>$(DefaultItemExcludes);Oracle (ODP.NET)\**;SQL Server (SqlClient)\**;Services\**;Services.WCF.Host\**</DefaultItemExcludes>
   </PropertyGroup>
@@ -19,7 +21,17 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <!-- The WCF contracts are only for .NET Framework -->
+    <Compile Remove="Interfaces\INorthwindService.cs;Interfaces\INorthwindSvr.cs;Interfaces\IRemotableLLBLPersistance.cs;Linq\INorthwindLinqMetaData.cs" />
+    <Compile Include="..\..\AW.Helper\NetStandard\MetadataTypeAttribute.cs">
+      <Link>Properties\MetadataTypeAttribute.cs</Link>
+    </Compile>
+    <!-- Microsoft.Data.Services.Client asks for versions with known vulnerabilities -->
+    <PackageReference Include="System.Net.Http" />
+    <PackageReference Include="System.Security.Cryptography.X509Certificates" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.ServiceModel" />
   </ItemGroup>
