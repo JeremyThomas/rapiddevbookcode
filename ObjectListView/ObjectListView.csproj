@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
     <RootNamespace>JesseJohnston</RootNamespace>
     <UseWindowsForms>true</UseWindowsForms>
-    <DocumentationFile>docs\ObjectListView.xml</DocumentationFile>
+    <DocumentationFile Condition="'$(TargetFramework)' == 'net48'">docs\ObjectListView.xml</DocumentationFile>
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
@@ -16,7 +18,13 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <Compile Include="..\AW.Winforms.Helpers\NetCore\WindowsOnly.cs" Link="Properties\WindowsOnly.cs" />
+    <!-- Debugger visualizers are only for .NET Framework -->
+    <Compile Remove="ObjectListViewVisualizer.cs;VisualizerForm.cs;VisualizerForm.Designer.cs" />
+    <EmbeddedResource Remove="VisualizerForm.resx" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="Microsoft.VisualStudio.DebuggerVisualizers">
       <HintPath>$(VsInstallRoot)\Common7\IDE\PublicAssemblies\Microsoft.VisualStudio.DebuggerVisualizers.dll</HintPath>

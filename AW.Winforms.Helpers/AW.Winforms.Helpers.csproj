@@ -1,8 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
-    <SignAssembly>true</SignAssembly>
+    <!-- DG.AdvancedDataGridView has no strong name -->
+    <SignAssembly Condition="'$(TargetFramework)' == 'net48'">true</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
     <!-- Not part of the build -->
@@ -62,7 +65,14 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <!-- What the grid, the tree and the entity explorer don't use, or what needs packages that are only for .NET Framework.
+         NetCore has replacements for the rest. -->
+    <Compile Remove="ConnectionUI\**;Controls\CSharpEditor*.cs;Forms\AboutBox*.cs;Forms\FormDebuggerVisualizerInstaller*.cs;Forms\WCFServiceManager*.cs;MostRecentlyUsedHandler\**;QueryRunner\**;Reporting\**" />
+    <EmbeddedResource Remove="ConnectionUI\**;Controls\CSharpEditor.resx;Forms\AboutBox.resx;Forms\FormDebuggerVisualizerInstaller.resx;Forms\WCFServiceManager.resx;MostRecentlyUsedHandler\**;QueryRunner\**;Reporting\**" />
+    <PackageReference Include="DG.AdvancedDataGridView" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <Reference Include="AdvancedDataGridView">
       <HintPath>..\Lib\AdvancedDataGridView.dll</HintPath>
     </Reference>
@@ -75,17 +85,20 @@
     <Reference Include="System.ServiceModel" />
   </ItemGroup>
   <ItemGroup>
+    <!-- For .NET Framework, but works on .NET -->
+    <PackageReference Include="DynamicQuery" NoWarn="NU1701" />
+    <PackageReference Include="Serilog" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <!-- Private, so that projects that use this one only get the DLLs it needs and not all of the package's.
          The LINQPad driver deploys everything in its output folder. -->
     <PackageReference Include="CS-Script.bin" PrivateAssets="all" />
     <PackageReference Include="DataConnectionDialog" />
-    <PackageReference Include="DynamicQuery" />
     <PackageReference Include="FCTB" />
     <!-- Only needed for CS-Script's Roslyn engine, which isn't used -->
     <PackageReference Include="Microsoft.CodeAnalysis.Common;Microsoft.CodeAnalysis.CSharp;Microsoft.CodeAnalysis.CSharp.Scripting;Microsoft.CodeAnalysis.Scripting.Common;System.Collections.Immutable" PrivateAssets="all" ExcludeAssets="all" />
     <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" PrivateAssets="all" />
     <PackageReference Include="Microsoft.SqlServer.Types" />
-    <PackageReference Include="Serilog" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />

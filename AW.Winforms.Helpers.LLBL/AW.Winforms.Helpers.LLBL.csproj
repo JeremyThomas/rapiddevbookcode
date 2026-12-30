@@ -1,7 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
     <UseWindowsForms>true</UseWindowsForms>
-    <SignAssembly>true</SignAssembly>
+    <!-- Only for the image lists, which Windows Forms on .NET 9 and later can still read -->
+    <GenerateResourceWarnOnBinaryFormatterUse>false</GenerateResourceWarnOnBinaryFormatterUse>
+    <!-- DG.AdvancedDataGridView has no strong name -->
+    <SignAssembly Condition="'$(TargetFramework)' == 'net48'">true</SignAssembly>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\Ancillary\GlobalAssemblyInfo.cs">
@@ -14,6 +19,9 @@
       <Link>Properties\ToolsAssemblyInfo.cs</Link>
     </Compile>
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <Compile Include="..\AW.Winforms.Helpers\NetCore\WindowsOnly.cs" Link="Properties\WindowsOnly.cs" />
+  </ItemGroup>
   <ItemGroup>
     <Compile Update="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -25,7 +33,7 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <Reference Include="AdvancedDataGridView">
       <HintPath>..\Lib\AdvancedDataGridView.dll</HintPath>
     </Reference>

@@ -18,14 +18,16 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- LINQPad needs a driver's name and its schema code in the same types as the LINQPad 5 driver, and these files are the same for both -->
-    <Compile Include="..\AW.LLBLGen.DataContextDriver\DisplayInGrid.cs;
+    <Compile Include="..\AW.LinqPadExtensions\CustomVisualizers.cs" Link="Shared\LINQPad\CustomVisualizers.cs" />
+    <Compile Include="..\AW.LLBLGen.DataContextDriver\CustomVisualizers.cs;
+                      ..\AW.LLBLGen.DataContextDriver\DisplayInGrid.cs;
                       ..\AW.LLBLGen.DataContextDriver\LLBLMemberProvider.cs;
                       ..\AW.LLBLGen.DataContextDriver\ORMQueryExecutionListener.cs;
                       ..\AW.LLBLGen.DataContextDriver\Static\ConnectionDialog.DriverData.cs;
                       ..\AW.LLBLGen.DataContextDriver\Static\LLBLConnectionType.cs;
                       ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenDriverHelper.cs;
                       ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenStaticDriver.Context.cs;
-                      ..\AW.Winforms.Helpers.LLBL\LLBLWinformHelper.Text.cs"
+                      ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenStaticDriver.Grid.cs"
              LinkBase="Shared" />
     <InternalsVisibleTo Include="AW.LLBLGen.LINQPad9Driver.Tests" />
   </ItemGroup>
@@ -38,6 +40,8 @@
   <ItemGroup>
     <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />
     <ProjectReference Include="..\AW.Helper.LLBL\AW.Helper.LLBL.csproj" />
+    <ProjectReference Include="..\AW.Winforms.Helpers\AW.Winforms.Helpers.csproj" />
+    <ProjectReference Include="..\AW.Winforms.Helpers.LLBL\AW.Winforms.Helpers.LLBL.csproj" />
   </ItemGroup>
   <!-- Makes the file that LINQPad can install the driver from -->
   <Target Name="PackDriver" DependsOnTargets="Build">

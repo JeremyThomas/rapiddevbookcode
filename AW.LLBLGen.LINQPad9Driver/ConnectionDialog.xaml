@@ -95,6 +95,11 @@
               <Label Content="_Name" Target="{Binding ElementName=DisplayNameBox}" />
               <TextBox x:Name="DisplayNameBox" Text="{Binding DisplayName}" />
             </DockPanel>
+            <DockPanel>
+              <Label Content="_Results in a grid" Target="{Binding ElementName=GridChoiceBox}" />
+              <ComboBox x:Name="GridChoiceBox" ItemsSource="{Binding GridChoices, Mode=OneWay}" SelectedValue="{Binding HowToDisplayInGrid}"
+                        SelectedValuePath="Key" DisplayMemberPath="Value" ToolTip="LINQPad only allows editing in its own grid in the Premium edition" />
+            </DockPanel>
             <CheckBox Content="Show database _types and relations of the entities" IsChecked="{Binding UseFields}" />
             <CheckBox Content="Group entities by database sc_hema" IsChecked="{Binding UseSchema}" />
             <DockPanel>

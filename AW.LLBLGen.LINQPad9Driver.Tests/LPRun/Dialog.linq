@@ -24,7 +24,8 @@ string Shown(string box)
 	return comboBox.SelectedIndex < 0 ? "" : (string) comboBox.Items[comboBox.SelectedIndex];
 }
 void Step(string name) => steps.Add(new { Step = name, Type = connection.CustomTypeInfo.CustomTypeName, ShownType = Shown("QueryableTypeBox"), ConnectionType = (string) connection.DriverData.Element("ConnectionType"),
-	Adapter = (string) connection.DriverData.Element("AdapterType"), ShownAdapter = Shown("AdapterTypeBox"), ShownMethod = Shown("FactoryMethodBox"), Message = ((System.Windows.Controls.TextBlock) dialog.FindName("MessageText")).Text });
+	Adapter = (string) connection.DriverData.Element("AdapterType"), ShownAdapter = Shown("AdapterTypeBox"), ShownMethod = Shown("FactoryMethodBox"),
+	Grid = ((System.Windows.Controls.ComboBox) dialog.FindName("GridChoiceBox")).SelectedValue, Message = ((System.Windows.Controls.TextBlock) dialog.FindName("MessageText")).Text });
 
 dialog.Show();
 try
@@ -39,6 +40,8 @@ try
 	Step("Complete");
 
 	dialog.Close();
+	// A connection from before there was a choice must get the driver's grid too
+	connection.DriverData.Element("DisplayInGrid").Remove();
 	dialog = NewDialog(false);
 	dialog.Show();
 	Idle();

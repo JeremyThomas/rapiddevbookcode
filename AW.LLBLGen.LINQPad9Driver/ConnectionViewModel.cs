@@ -24,7 +24,10 @@ namespace AW.LLBLGen.DataContextDriver
       _connection = connection;
       if (isNewConnection)
         SetValue(ConnectionDialog.ElementNameUseFields, true.ToString());
-      else
+      // Before the upgrade, as that chooses LINQPad's grid
+      if (ConnectionDialog.GetHowToDisplayInGrid(connection) == null)
+        HowToDisplayInGrid = LLBLGenStaticDriver.DefaultDisplayInGrid;
+      if (!isNewConnection)
         ConnectionDialog.UpGradeDriverDataElements(connection);
       LoadModel(false);
       LoadAdapterAssembly(false);
@@ -244,6 +247,20 @@ namespace AW.LLBLGen.DataContextDriver
     {
       get => GetValue(ConnectionDialog.ElementNameMembersTablePrefixDelimiterToGroupBy);
       set => SetValue(ConnectionDialog.ElementNameMembersTablePrefixDelimiterToGroupBy, value);
+    }
+
+    public KeyValuePair<DisplayInGrid, string>[] GridChoices { get; } =
+    {
+      new KeyValuePair<DisplayInGrid, string>(DisplayInGrid.UseEditableGrid, "The driver's grid, where entities can be edited"),
+      new KeyValuePair<DisplayInGrid, string>(DisplayInGrid.UseEditableGridPaged, "The driver's grid, with 10 rows on a page"),
+      new KeyValuePair<DisplayInGrid, string>(DisplayInGrid.ExcludeEntityBaseProperties, "LINQPad's grid, without the properties of the LLBLGen base classes"),
+      new KeyValuePair<DisplayInGrid, string>(DisplayInGrid.AllProperties, "LINQPad's grid, with all properties")
+    };
+
+    public DisplayInGrid HowToDisplayInGrid
+    {
+      get => ConnectionDialog.GetHowToDisplayInGrid(_connection) ?? LLBLGenStaticDriver.DefaultDisplayInGrid;
+      set => SetValue(ConnectionDialog.ElementNameDisplayInGrid, value.ToString());
     }
 
     #endregion

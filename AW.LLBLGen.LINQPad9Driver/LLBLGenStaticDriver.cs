@@ -9,9 +9,9 @@ using System.Windows.Interop;
 using AW.Helper;
 using AW.Helper.LLBL;
 using AW.LLBLGen.DataContextDriver.Queries;
+using AW.Winforms.Helpers.LLBL;
 using LINQPad;
 using LINQPad.Extensibility.DataContext;
-using SD.LLBLGen.Pro.LinqSupportClasses;
 
 namespace AW.LLBLGen.DataContextDriver.Static
 {
@@ -26,7 +26,14 @@ namespace AW.LLBLGen.DataContextDriver.Static
   {
     private const string HelperAssembly = "AW.Helper.LLBL.dll";
     private const string HelperNamespace = "AW.Helper.LLBL";
+    private const string WinFormsHelperAssembly = "AW.Winforms.Helpers.dll";
+    private const string WinFormsHelperLLBLAssembly = "AW.Winforms.Helpers.LLBL.dll";
     private const string SqlServerDQE = "SD.LLBLGen.Pro.DQE.SqlServer.dll";
+
+    /// <summary>
+    ///   LINQPad on macOS has no WinForms, which the editable grid needs.
+    /// </summary>
+    internal static readonly DisplayInGrid DefaultDisplayInGrid = OperatingSystem.IsWindows() ? DisplayInGrid.UseEditableGrid : DisplayInGrid.ExcludeEntityBaseProperties;
 
     private IReadOnlyCollection<string> _membersToExclude = Array.Empty<string>();
     private IConnectionInfo _connectionInfo;
@@ -49,7 +56,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
 
     public override IEnumerable<string> GetAssembliesToAdd(IConnectionInfo cxInfo)
     {
-      return new[] {ModelInspector.RuntimeName + ".dll", "AW.Helper.dll", typeof (ArrayExtensions).Assembly.GetName().Name + ".dll"}
+      return new[] {ModelInspector.RuntimeName + ".dll", "AW.Helper.dll", WinFormsHelperAssembly, WinFormsHelperLLBLAssembly, typeof (ArrayExtensions).Assembly.GetName().Name + ".dll"}
         .Concat(CanUseHelper(cxInfo) ? new[] {HelperAssembly} : Array.Empty<string>())
         .Union(ConnectionDialog.GetDriverDataStringValues(cxInfo, ConnectionDialog.ElementNameAdditionalAssemblies))
         .Union(ConnectionDialog.GetAdapterAssemblies(cxInfo));
@@ -64,6 +71,7 @@ namespace AW.LLBLGen.DataContextDriver.Static
           "SD.LLBLGen.Pro.QuerySpec",
           "LLBLGen.Linq.Prefetch",
           "AW.Helper",
+          typeof (CustomVisualizers).Namespace,
           typeof (ArrayExtensions).Namespace
         }
         .Concat(CanUseHelper(cxInfo) ? new[] {HelperNamespace} : Array.Empty<string>())
@@ -93,13 +101,9 @@ namespace AW.LLBLGen.DataContextDriver.Static
       return LLBLMemberProvider.CreateCustomDisplayMemberProviderIfNeeded(objectToWrite, _membersToExclude);
     }
 
-    public override void DisplayObjectInGrid(object objectToDisplay, GridOptions options)
-    {
-      if (objectToDisplay != null)
-        options.MembersToExclude = MembersToExcludeCache.GetMembersToExclude(LinqUtils.DetermineSetElementType(objectToDisplay.GetType()), _membersToExclude);
-      base.DisplayObjectInGrid(objectToDisplay, options);
-    }
-
+    /// <summary>
+    ///   For LINQPad's own grid.
+    /// </summary>
     public override SaveChangesAdapter CreateSaveChangesAdapter(Type elementType, object dataSource, object elementSample, object parent)
     {
       return EntitySaveChangesAdapter.Create(elementType, () => LLBLGenDriverHelper.GetAdapter(_connectionInfo));
@@ -119,6 +123,9 @@ namespace AW.LLBLGen.DataContextDriver.Static
     public override void InitializeContext(IConnectionInfo cxInfo, object context, QueryExecutionManager executionManager)
     {
       _connectionInfo = cxInfo;
+      _howToDisplayInGrid = ConnectionDialog.GetHowToDisplayInGrid(cxInfo) ?? DefaultDisplayInGrid;
+      if (OperatingSystem.IsWindows())
+        LLBLWinformHelper.ForceInitialization();
       _membersToExclude = ConnectionDialog.GetMembersToExclude(cxInfo).ToList();
       ConfigureLLBLGen(cxInfo);
       var daoBaseType = EntityHelper.GetDaoBaseImplementation(context.GetType().BaseType.Assembly);

@@ -4,7 +4,7 @@ Query an LLBLGen Pro model in LINQPad 9. The driver works with models of LLBLGen
 
 It doesn't have everything the LINQPad 5 driver has:
 
-- No entity explorer, `DisplayHierarchyInTree`, `Inspect` or paged grid. To edit entities, it uses LINQPad's own grid.
+- In the grid, no printing and no query runner. **View as C#** shows the code as text.
 - No other databases than SQL Server, and only through `System.Data.SqlClient`.
 - There is no release yet.
 
@@ -38,24 +38,39 @@ Query the entities as in any LINQPad connection:
 Customer.Where(c => c.City == "London")
 ```
 
-To edit entities, show them in LINQPad's grid, with the grid button on LINQPad's toolbar or with `DisplayInGrid`:
+To edit entities, show them in a grid, with the grid button on LINQPad's toolbar or with `DisplayInGrid`:
 
 ```csharp
 Customer.Where(c => c.City == "London").DisplayInGrid()
 ```
 
-You can change, add and delete rows after you click `Edit Data` above the grid. LINQPad only allows that in its Premium edition; in the others the grid is read-only. This needs whole entities, as LLBLGen can't save a projection such as `select new {...}`. The edits are saved on a connection of their own, and not in a transaction of your query.
+This needs whole entities, as LLBLGen can't save a projection such as `select new {...}`. The edits aren't in a transaction of your query. In the connection dialog you choose the grid for LINQPad's grid button, and `DisplayInGrid` always uses the driver's:
+
+| Grid | Editing |
+|---|---|
+| The driver's, which is the default | In every edition of LINQPad. Choose **Save** on its toolbar |
+| LINQPad's | Only in the Premium edition, after you click **Edit Data** |
+
+You can also show:
+
+| Query | Shows |
+|---|---|
+| `this.Explore()` | All entities in a tree, with their rows in a grid |
+| `Employee.ToList().DisplayHierarchyInTree("EmployeeId", "ReportsTo", "LastName")` | Rows that have a parent, in a tree |
+| `Customer.First().Inspect()` | The properties of an object, and the objects it refers to |
+
+These need Windows, and LINQPad's window: `LPRun9` writes the data instead.
 
 ## Code
 
-The driver shares the schema, SQL and settings code with the LINQPad 5 driver: see the linked files in the project file. What is different is here:
+The driver shares the schema, SQL, settings and grid code with the LINQPad 5 driver: see the linked files in the project file. What is different is here:
 
 | File | What |
 |---|---|
 | `LLBLGenStaticDriver.cs` | The driver: what LINQPad calls |
 | `ConnectionDialog.xaml`, `ConnectionViewModel.cs` | The connection dialog |
 | `ModelInspector.cs` | Finds the types in a model, in an `AssemblyLoadContext` |
-| `EntitySaveChangesAdapter.cs`, `GridExtensions.cs` | Save what is edited in LINQPad's grid, and `DisplayInGrid` |
+| `EntitySaveChangesAdapter.cs` | Saves what is edited in LINQPad's own grid |
 | `ArrayExtensions.cs` | Makes `Contains` on an array work in queries, for LLBLGen before 5.12.2 |
 | `LLBLGenSettings.cs`, `LLBLGenConfigurator.cs` | Read the config file, and give the settings to LLBLGen |
 

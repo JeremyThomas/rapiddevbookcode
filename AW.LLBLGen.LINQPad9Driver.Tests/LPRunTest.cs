@@ -172,15 +172,36 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
         "Save a deleted row,InvalidOperationException");
     }
 
+    /// <summary>
+    ///   LPRun has no window, so the rows are written instead. It does make the controls, with their images.
+    /// </summary>
+    [TestMethod, TestCategory("LINQPad")]
+    [DataRow("AdventureWorksQueries.linq", AdventureWorks, "ProductCategory.Where(c => c.Name == \"Bikes\").Select(c => c.Name)", "Bikes")]
+    [DataRow("NorthwindQueries.linq", Northwind, "Shipper.Where(s => s.ShipperId == 1).Select(s => s.CompanyName)", "Speedy Express")]
+    public void ControlsWriteDataWithoutWindow(string connectionQueryFileName, string database, string query, string expectedRow)
+    {
+      AssertConnectionOutput("Controls.linq", connectionQueryFileName, database, query,
+        "Value",
+        expectedRow,
+        "The entity explorer needs a window.",
+        "Id,ParentId,Name",
+        "2,1,Child",
+        "{",
+        "  \"Id\": 3,",
+        "  \"ParentId\": 1,",
+        "  \"Name\": \"Inspected\"",
+        "}");
+    }
+
     [TestMethod, TestCategory("LINQPad")]
     public void DialogFindsSelfServicingModel()
     {
       AssertConnectionOutput("Dialog.linq", "AdventureWorksQueries.linq", AdventureWorks, "",
-        "Step,Type,ShownType,ConnectionType,Adapter,ShownAdapter,ShownMethod,Message",
-        "Model,AW.Data.Linq.LinqMetaData,AW.Data.Linq.LinqMetaData,1,,,,",
-        @"Missing,,,1,,,,C:\Missing.dll doesn't exist.",
-        "Complete,AW.Data.Linq.LinqMetaData,AW.Data.Linq.LinqMetaData,1,,,,",
-        "Existing,AW.Data.Linq.LinqMetaData,AW.Data.Linq.LinqMetaData,1,,,,");
+        "Step,Type,ShownType,ConnectionType,Adapter,ShownAdapter,ShownMethod,Grid,Message",
+        "Model,AW.Data.Linq.LinqMetaData,AW.Data.Linq.LinqMetaData,1,,,,UseEditableGrid,",
+        @"Missing,,,1,,,,UseEditableGrid,C:\Missing.dll doesn't exist.",
+        "Complete,AW.Data.Linq.LinqMetaData,AW.Data.Linq.LinqMetaData,1,,,,UseEditableGrid,",
+        "Existing,AW.Data.Linq.LinqMetaData,AW.Data.Linq.LinqMetaData,1,,,,UseEditableGrid,");
     }
 
     [TestMethod, TestCategory("LINQPad")]
@@ -189,12 +210,12 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
       const string model = "Northwind.DAL.Linq.LinqMetaData,Northwind.DAL.Linq.LinqMetaData";
       const string adapter = "Northwind.DAL.SqlServer.DataAccessAdapter";
       AssertConnectionOutput("Dialog.linq", "NorthwindQueries.linq", Northwind, "",
-        "Step,Type,ShownType,ConnectionType,Adapter,ShownAdapter,ShownMethod,Message",
-        "Model," + model + ",2,,,,",
-        @"Missing,,,2,,,,C:\Missing.dll doesn't exist.",
-        "Complete," + model + ",2," + adapter + "," + adapter + ",,",
-        "Existing," + model + ",2," + adapter + "," + adapter + ",,",
-        "Factory," + model + ",3," + adapter + "," + typeof (AdapterFactory).FullName + "," + nameof(AdapterFactory.Create) + ",");
+        "Step,Type,ShownType,ConnectionType,Adapter,ShownAdapter,ShownMethod,Grid,Message",
+        "Model," + model + ",2,,,,UseEditableGrid,",
+        @"Missing,,,2,,,,UseEditableGrid,C:\Missing.dll doesn't exist.",
+        "Complete," + model + ",2," + adapter + "," + adapter + ",,UseEditableGrid,",
+        "Existing," + model + ",2," + adapter + "," + adapter + ",,UseEditableGrid,",
+        "Factory," + model + ",3," + adapter + "," + typeof (AdapterFactory).FullName + "," + nameof(AdapterFactory.Create) + ",UseEditableGrid,");
     }
 
     [TestMethod, TestCategory("LINQPad")]
