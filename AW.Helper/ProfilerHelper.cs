@@ -131,6 +131,7 @@ namespace AW.Helper
       if (dotNet45Installed) //.NET45 installed
         interceptorType = Type.GetType(OrmProfilerInterceptorAssemblyQualifiedTypeNameFull) ?? Type.GetType(OrmProfilerInterceptorAssemblyQualifiedTypeName45);
       interceptorType = interceptorType ?? (Type.GetType(OrmProfilerInterceptorAssemblyQualifiedTypeName));
+#if NETFRAMEWORK // The files that are looked for only work on .NET Framework
       if (interceptorType == null)
       {
         var ormProfilerPath = GetOrmProfilerPath();
@@ -151,6 +152,7 @@ namespace AW.Helper
           interceptorType = interceptorAssembly.GetType(OrmProfilerInterceptorTypeName);
         }
       }
+#endif
 
       return interceptorType;
     }
@@ -205,6 +207,8 @@ namespace AW.Helper
     /// <returns></returns>
     public static string GetOrmProfilerPath()
     {
+      if (!GeneralHelper.IsWindows)
+        return null;
       var opsnapshotRegistration = Registry.GetValue("HKEY_CLASSES_ROOT\\.opsnapshot", string.Empty, null);
       var realRegistryKey = opsnapshotRegistration as string;
       if (realRegistryKey == null)

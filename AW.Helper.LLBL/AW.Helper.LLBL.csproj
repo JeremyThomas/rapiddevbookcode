@@ -20,7 +20,6 @@
     <Reference Include="System.ServiceModel" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DynamicQuery" />
     <PackageReference Include="fasterflect" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
   </ItemGroup>

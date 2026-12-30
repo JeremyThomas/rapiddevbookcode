@@ -4,12 +4,12 @@ using System.ComponentModel;
 using System.Data.Common;
 using System.Diagnostics;
 using System.Linq;
-using System.Linq.Dynamic;
 using System.Reflection;
 using System.Text;
 using AW.Helper.TypeConverters;
 using SD.LLBLGen.Pro.LinqSupportClasses;
 using SD.LLBLGen.Pro.ORMSupportClasses;
+using Expression = System.Linq.Expressions.Expression;
 
 namespace AW.Helper.LLBL
 {
@@ -150,9 +150,9 @@ namespace AW.Helper.LLBL
       {
         var q = query;
         if (forceTableAlias)
-          q = q.Where("null == null") as ILLBLGenProQuery; //To force an table alias
+          q = CallQueryable(q, nameof(Queryable.Where), NullEqualsNull(q.ElementType)) as ILLBLGenProQuery; //To force an table alias
         if (maxNumberOfItemsToReturn != 0)
-          q = q.Take(maxNumberOfItemsToReturn) as ILLBLGenProQuery;
+          q = CallQueryable(q, nameof(Queryable.Take), Expression.Constant((int) maxNumberOfItemsToReturn)) as ILLBLGenProQuery;
         ExecuteQueryAndReadEveryBindableProperty(q, errors);
       }
       catch (ORMQueryExecutionException e)
@@ -178,6 +178,19 @@ namespace AW.Helper.LLBL
         LogError(query, errors, e);
       }
       return initalErrorlength == errors.Length;
+    }
+
+    /// <summary>
+    ///   Calls a method of Queryable on a query whose element type is only known at run time.
+    /// </summary>
+    private static IQueryable CallQueryable(IQueryable query, string methodName, Expression argument)
+    {
+      return query.Provider.CreateQuery(Expression.Call(typeof (Queryable), methodName, new[] {query.ElementType}, query.Expression, argument));
+    }
+
+    private static Expression NullEqualsNull(Type elementType)
+    {
+      return Expression.Quote(Expression.Lambda(Expression.Equal(Expression.Constant(null), Expression.Constant(null)), Expression.Parameter(elementType)));
     }
 
     private static void LogError(IQueryable query, StringBuilder errors, Exception e)
