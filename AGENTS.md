@@ -1,6 +1,6 @@
 # RapidDevBookCode
 
-Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest 4. Supported tools are Visual Studio 2026 and LINQPad 5.
+Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest 4. Supported tools are Visual Studio 2026, LINQPad 5 and, from 5.3, LINQPad 9.
 
 ## Branches
 
@@ -18,6 +18,7 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.Helper`, `AW.Helper.LLBL` | General and LLBLGen helpers |
 | `AW.Winforms.Helpers`, `AW.Winforms.Helpers.LLBL` | Controls, grid editor, entity browser |
 | `AW.LLBLGen.DataContextDriver` | LINQPad 5 driver |
+| `AW.LLBLGen.LINQPad9Driver` | From 5.3: LINQPad 9 driver, on .NET 8 |
 | `AW.LLBLGen.Plugins` | LLBLGen designer plug-in |
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
@@ -73,6 +74,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
 | `AW.Web.Tests` | `AW.Web.Tests.dll` | AdventureWorks, Northwind, IIS Express, Edge |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
+| `AW.LLBLGen.LINQPad9Driver.Tests` (from 5.3) | `AW.LLBLGen.LINQPad9Driver.Tests.dll` | AdventureWorks, Northwind, LINQPad 9 |
 | `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | AdventureWorks, Northwind |
 | `AW.NetStandard.Tests` (from 5.3) | `AW.NetStandard.Tests.dll` | AdventureWorks, Northwind |
 | `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
