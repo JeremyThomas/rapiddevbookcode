@@ -3,8 +3,8 @@ name: Build
 on:
   push:
     branches: ['LLBL_Pro_v*', 'modernise/**']
-    # Makes a draft release of the LINQPad driver
-    tags: ['driver-v*']
+    # Makes a draft release of the LINQPad 5 driver, or of the one for LINQPad 8 and 9
+    tags: ['driver-v*', 'netcore-driver-v*']
   pull_request:
   workflow_dispatch:
 
@@ -78,13 +78,28 @@ jobs:
           if-no-files-found: ignore
 
       # Makes nothing on the branches after LLBL_Pro_v5.0
-      - name: Pack the LINQPad driver
+      - name: Pack the LINQPad 5 driver
         run: MSBuild.exe AW.LLBLGen.DataContextDriver\AW.LLBLGen.DataContextDriver.csproj -t:PackDriver -m -v:minimal -p:DeployPlugin=false -p:Configuration=Release
 
       - uses: actions/upload-artifact@v7
         with:
           name: linqpad-driver
           path: AW.LLBLGen.DataContextDriver/bin/Release/*.lpx
+          if-no-files-found: ignore
+
+      # Only the branches from LLBL_Pro_v5.3 have it
+      - name: Pack the LINQPad 8 and 9 driver
+        if: hashFiles('AW.LLBLGen.LINQPadDriver.NetCore/*.csproj') != ''
+        run: |
+          $project = 'AW.LLBLGen.LINQPadDriver.NetCore\AW.LLBLGen.LINQPadDriver.NetCore.csproj'
+          $version = MSBuild.exe $project -getProperty:Version
+          if ($env:GITHUB_REF_NAME -like 'netcore-driver-v*' -and $env:GITHUB_REF_NAME -ne "netcore-driver-v$version") { throw "The tag is $env:GITHUB_REF_NAME, but the driver has version $version." }
+          MSBuild.exe $project -t:PackDriver -m -v:minimal -p:DeployPlugin=false -p:Configuration=Release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linqpad-netcore-driver
+          path: AW.LLBLGen.LINQPadDriver.NetCore/bin/Release/*.lpx6
           if-no-files-found: ignore
 
   release:
@@ -107,3 +122,27 @@ jobs:
           gh release create "$GITHUB_REF_NAME" *.lpx --draft --verify-tag \
             --title "LINQPad 5 driver ${GITHUB_REF_NAME#driver-v}" \
             --notes "For LINQPad 5, and models of LLBLGen Pro 4.2 to 5.13. In LINQPad, choose Add connection, View more drivers, Browse, and select the .lpx file."
+
+  release-netcore:
+    if: startsWith(github.ref, 'refs/tags/netcore-driver-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linqpad-netcore-driver
+
+      # Never the latest release, as the link to the LINQPad 5 driver goes to that one. A version such as 1.0.0-beta.1 is a pre-release
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version="${GITHUB_REF_NAME#netcore-driver-v}"
+          prerelease=""
+          if [[ "$version" == *-* ]]; then prerelease="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" *.lpx6 --draft --verify-tag --latest=false $prerelease \
+            --title "LINQPad 8 and 9 driver $version" \
+            --notes "For LINQPad 8 and 9 on Windows, and models of LLBLGen Pro 5.3 and later on SQL Server. In LINQPad, choose Add connection, View more drivers, Install driver from .LPX6 file, and select the .lpx6 file. LINQPad then asks to download the packages that the driver needs."
