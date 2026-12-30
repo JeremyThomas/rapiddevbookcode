@@ -35,6 +35,21 @@ In a query, LINQPad uses the `AW.Helper` DLLs beside the model, not the driver's
 
 The model's folder must also have the LLBLGen runtime. The output folder of a .NET Standard class library doesn't, so choose the model in the output folder of an application or test project that uses it.
 
+## LINQPad's documentation
+
+Read the page before you decompile LINQPad or decide that it can't do something.
+
+| Page | Read it for |
+|---|---|
+| [Driver guide for LINQPad 6 and later](https://www.linqpad.net/DataContextDrivers8.docx) | Every method a driver can override. Written for LINQPad 8, there is none for 9. It says that everything works in the free edition, but editing in the grid doesn't |
+| [Driver guide that includes LINQPad 5](https://www.linqpad.net/DataContextDrivers6.docx) | The LINQPad 5 driver |
+| [Extensibility](https://www.linqpad.net/Extensibility.aspx) | Newer versions of the guides, and a sample driver |
+| [Custom visualizers](https://www.linqpad.net/CustomVisualizers.aspx) | Our own controls in the results, `PanelManager` |
+| [Customizing Dump](https://www.linqpad.net/CustomizingDump.aspx) | Which members are shown, `ToDump` |
+| [LPRun](https://www.linqpad.net/lprun.aspx) | The command line that the tests use |
+| [Editions](https://www.linqpad.net/Purchase.aspx) | What needs a licence. Check it before you build on a feature |
+| [What's new in LINQPad 9](https://www.linqpad.net/LINQPad9.aspx) | Changes since the guides |
+
 ## LINQPad 9
 
 Only from 5.3. `AW.LLBLGen.LINQPad9Driver` is a separate driver on .NET 8, for models of LLBLGen 5.3 and later. It compiles some files of the LINQPad 5 driver too, so a change to those needs the tests of both. The rules for members that differ between versions apply here as well, but the ones about the runtime don't:
@@ -44,5 +59,10 @@ Only from 5.3. `AW.LLBLGen.LINQPad9Driver` is a separate driver on .NET 8, for m
 - The runtime reads no config file on .NET. `LLBLGenConfigurator` gives it the settings, through reflection because the type is in the DQE.
 - From LLBLGen 5.7 the driver leaves `AW.Helper.LLBL` out of queries, so that `With` isn't ambiguous.
 - C# 14 chooses `MemoryExtensions.Contains` for `array.Contains(x)`, and LLBLGen before 5.12.2 then throws a `NotSupportedException`. The driver gives queries its own `Contains` for arrays (`ArrayExtensions`), which C# prefers. LLBLGen only looks at the name of the method, so it makes an `IN` of it. Other code in C# 14 still has the problem: use a `List` or `Enumerable.Contains` there.
+- A WinForms or WPF control that a query or driver dumps gets a panel of its own, also in the free edition. `PanelManager` does the same, but is in `LINQPad.Runtime.UI.dll` and not in the `LINQPad.Reference` package. `LPRun9` shows no controls, so test this in LINQPad.
+- `GridDataEditor` works in such a panel when it is built for .NET 8. `Lib/AdvancedDataGridView.dll` doesn't, as .NET 9 and later can't read its images, but the package `DG.AdvancedDataGridView` does. The driver doesn't use this yet.
+- LINQPad's own grid can edit entities, through `EntitySaveChangesAdapter`, but only in the Premium edition. The tests don't show that, as they call the adapter themselves. LINQPad 5 has such an adapter too, but only for LINQ to SQL, and a driver can't give it another.
+- The grid is still there when the query has ended and its `DataAccessAdapter` is disposed, so each save makes a new one from the connection.
+- An entity that was added in the grid can only be edited or deleted there if the model knows its key. `AddressType` has a key from the database that isn't mapped as an identity, so run the query again first.
 - `LINQPad.Reference` only has reference assemblies. A unit test can't use a type that derives from or has LINQPad's types, so test those through `LPRun9`.
 - In the dialog, bind a `ComboBox` to `SelectedValue`. With `SelectedItem` it can show nothing although it has an item.
