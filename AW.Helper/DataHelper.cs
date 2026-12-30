@@ -280,6 +280,7 @@ namespace AW.Helper
       var dbProviderFactory = GetFactoryIfExists(invariantName);
       if (dbProviderFactory != null)
         return dbProviderFactory;
+#if NETFRAMEWORK
       if (typeof (DbProviderFactories).GetMethod("GetProviderTable",
           BindingFlags.NonPublic | BindingFlags.Static)
         ?.Invoke(null, null) is DataTable dbProvidersFactoriesDataTable)
@@ -293,6 +294,10 @@ namespace AW.Helper
         return DbProviderFactories.GetFactory(row);
       }
       return null;
+#else
+      DbProviderFactories.RegisterFactory(invariantName, assemblyQualifiedName);
+      return GetFactoryIfExists(invariantName);
+#endif
     }
 
     /// <summary>
@@ -358,6 +363,8 @@ namespace AW.Helper
 
     public static IEnumerable<string> GetSqlInstanceNames()
     {
+      if (!GeneralHelper.IsWindows)
+        yield break;
       var baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);
       try
       {
