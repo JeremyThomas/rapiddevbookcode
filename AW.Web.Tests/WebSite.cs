@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.SqlClient;
 using System.Diagnostics;
 using System.IO;
@@ -10,6 +11,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Xml.Linq;
+using AW.Test.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace AW.Web.Tests
@@ -19,8 +21,6 @@ namespace AW.Web.Tests
   /// </summary>
   public sealed class WebSite
   {
-    internal const string DatabaseServer = @"(localdb)\MSSQLLocalDB";
-
     // The first request compiles the code that the pages share
     private static readonly TimeSpan StartTimeout = TimeSpan.FromMinutes(3);
 
@@ -130,7 +130,7 @@ namespace AW.Web.Tests
     /// </summary>
     private string CopySite()
     {
-      var source = Path.Combine(FindRepository(), _folder);
+      var source = Path.Combine(NorthwindDatabase.FindRepository(), _folder);
       var bin = new DirectoryInfo(Path.Combine(source, "bin"));
       if (!bin.Exists || !bin.EnumerateFiles("AW.Helper.dll").Any())
         throw new InvalidOperationException($"{_folder} hasn't been built. Build the main solution first.");
@@ -174,27 +174,42 @@ namespace AW.Web.Tests
       var config = XDocument.Load(source, LoadOptions.PreserveWhitespace);
       // Compile only the pages that are visited. A folder of AW.WebDbEditor has hundreds, which takes over a minute
       config.Root.Element("system.web").Element("compilation").SetAttributeValue("batch", false);
-      if (_connectionStringName != null) ChangeDatabaseServer(config);
+      if (_connectionStringName != null) ChangeDatabase(config);
 
       // Writing the file makes ASP.NET compile everything again
       var text = config.ToString(SaveOptions.DisableFormatting);
       if (!File.Exists(target) || File.ReadAllText(target) != text) File.WriteAllText(target, text);
     }
 
-    private void ChangeDatabaseServer(XContainer config)
+    private void ChangeDatabase(XDocument config)
     {
       var setting = config.Descendants("add").Single(e => (string) e.Attribute("key") == _connectionStringName || (string) e.Attribute("name") == _connectionStringName);
       var value = setting.Attribute("connectionString") ?? setting.Attribute("value");
-      value.Value = new SqlConnectionStringBuilder(value.Value) {DataSource = DatabaseServer}.ConnectionString;
+      var connectionString = new SqlConnectionStringBuilder(value.Value) {DataSource = NorthwindDatabase.Server};
+      if (connectionString.InitialCatalog == "Northwind")
+      {
+        value.Value = NorthwindDatabase.ConnectionString;
+        UseCatalogOfConnectionString(config);
+      }
+      else
+        value.Value = connectionString.ConnectionString;
     }
 
-    internal static string FindRepository()
+    /// <summary>
+    ///   The generated SQL has the catalog name of the model, unless there is an empty overwrite.
+    /// </summary>
+    private static void UseCatalogOfConnectionString(XDocument config)
     {
-      var folder = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
-      while (folder != null && !File.Exists(Path.Combine(folder.FullName, "Directory.Packages.props")))
-        folder = folder.Parent;
-      if (folder == null) throw new DirectoryNotFoundException("The tests must run from a folder in the repository.");
-      return folder.FullName;
+      const string sectionName = "sqlServerCatalogNameOverwrites";
+      var sections = config.Root.Element("configSections");
+      if (sections == null)
+      {
+        // It must be the first element
+        sections = new XElement("configSections");
+        config.Root.AddFirst(sections);
+      }
+      sections.Add(new XElement("section", new XAttribute("name", sectionName), new XAttribute("type", typeof (NameValueFileSectionHandler).AssemblyQualifiedName)));
+      sections.AddAfterSelf(new XElement(sectionName, new XElement("add", new XAttribute("key", "Northwind"), new XAttribute("value", ""))));
     }
 
     private static int GetFreePort()

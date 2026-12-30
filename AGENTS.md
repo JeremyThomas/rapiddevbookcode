@@ -69,7 +69,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 
 | Project | DLL | Needs |
 |---|---|---|
-| `AW.Test` | `AW.Tests.dll` | AdventureWorks |
+| `AW.Test` | `AW.Tests.dll` | AdventureWorks, Northwind |
 | `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
 | `AW.Web.Tests` | `AW.Web.Tests.dll` | AdventureWorks, Northwind, IIS Express, Edge |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
@@ -77,10 +77,12 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `AW.NetStandard.Tests` (from 5.3) | `AW.NetStandard.Tests.dll` | AdventureWorks, Northwind |
 | `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
 
-- The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, as they share them.
+- The databases are on `(localdb)\MSSQLLocalDB`. Run one test DLL at a time, also across worktrees, as they share AdventureWorks.
+- Each worktree has its own Northwind for the tests, `Databases/Local/NORTHWND.MDF`. `NorthwindDatabase` in `AW.Test.Helper` copies it from `Databases/NORTHWND.MDF` if it isn't there, and Git ignores it. Never attach the original, as LocalDB upgrades it. Only the `LPRun` queries of the driver tests use the shared database `Northwind`.
+- To start again with a new Northwind, run `DROP DATABASE [<full path of the file>]` on LocalDB, which deletes the file too.
 - No test is known to fail on 5.0 to 5.3. `.claude/skills/llblgen/testing.md` has the expected results, and how the tests for LLBLGen bugs work.
 - `AW.Web.Tests` runs copies of the sites, in its `bin\Debug\Sites`, with the connection string changed to LocalDB. It runs copies of the Northwind WCF hosts too.
-- Put `[TestCategory("No database")]` on a test class or method that needs no database, so that the build on GitHub runs it. Use `Northwind` for one that needs only that database: the build attaches a copy of `Databases/NORTHWND.MDF`. Tests fall back to any LocalDB instance they can find, so passing with a wrong connection string proves nothing.
+- Put `[TestCategory("No database")]` on a test class or method that needs no database, so that the build on GitHub runs it. Use `Northwind` for one that needs only that database, and get the connection string from `NorthwindDatabase`. Tests fall back to any LocalDB instance they can find, so passing with a wrong connection string proves nothing.
 - Tests must not wait for a person. Show dialogs through `ModalFormRunner` in `AW.Test.Helper`.
 
 ## Files
