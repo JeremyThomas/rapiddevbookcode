@@ -10,7 +10,7 @@ using SD.LLBLGen.Pro.ORMSupportClasses;
 namespace AW.LLBLGen.DataContextDriver.Static
 {
   /// <summary>
-  ///   Prepares the model for a query. In a file of its own, as the LINQPad 9 driver compiles it too.
+  ///   Prepares the model for a query. In a file of its own, as the LINQPad 8 and 9 driver compiles it too.
   /// </summary>
   public partial class LLBLGenStaticDriver
   {

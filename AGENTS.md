@@ -1,6 +1,6 @@
 # RapidDevBookCode
 
-Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest 4. Supported tools are Visual Studio 2026, LINQPad 5 and, from 5.3, LINQPad 9.
+Example code for the book *Rapid C# Windows Development*, grown into a test bed for LLBLGen Pro: a LINQPad driver, debugger visualizers, an entity browser and WinForms controls. .NET Framework 4.8, MSTest 4. Supported tools are Visual Studio 2026, LINQPad 5 and, from 5.3, LINQPad 8 and 9.
 
 ## Branches
 
@@ -18,7 +18,7 @@ Example code for the book *Rapid C# Windows Development*, grown into a test bed 
 | `AW.Helper`, `AW.Helper.LLBL` | General and LLBLGen helpers |
 | `AW.Winforms.Helpers`, `AW.Winforms.Helpers.LLBL` | Controls, grid editor, entity browser |
 | `AW.LLBLGen.DataContextDriver` | LINQPad 5 driver |
-| `AW.LLBLGen.LINQPad9Driver` | From 5.3: LINQPad 9 driver, on .NET 8 |
+| `AW.LLBLGen.LINQPadDriver.NetCore` | From 5.3: LINQPad 8 and 9 driver, on .NET 8 |
 | `AW.LLBLGen.Plugins` | LLBLGen designer plug-in |
 | `AW.DebugVisualizers` | Visual Studio debugger visualizers |
 | `AW.Win` | The book's application |
@@ -30,7 +30,7 @@ The projects in the solutions are SDK-style:
 - `Directory.Build.props` has the shared settings, `Directory.Build.targets` tells Visual Studio which projects have no tests, `Directory.Packages.props` has the package versions and the LLBLGen version (`LLBLGenVersion`). A `PackageReference` in a project has no version.
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
 - From 5.3, the helpers and the SQL Server models also target `netstandard2.0`, as LLBLGen does from that version. That build is in `bin\Debug\netstandard2.0`, and the .NET Framework one stays in `bin\Debug`. What it leaves out is in the project files.
-- From 5.3, `ObjectListView` and the WinForms helpers also target `net8.0-windows`, for the LINQPad 9 driver. `AW.Winforms.Helpers/NetCore` has replacements for what .NET doesn't have.
+- From 5.3, `ObjectListView` and the WinForms helpers also target `net8.0-windows`, for the LINQPad 8 and 9 driver. `AW.Winforms.Helpers/NetCore` has replacements for what .NET doesn't have.
 - `AW.Helper/NetStandard` has replacements for what .NET Standard doesn't have. They are empty in the .NET Framework build. The source of the helpers is the same on every branch, except that `NumericConverters.cs` has one more class from 5.2, so change it on the oldest one, even for .NET Standard.
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
@@ -75,7 +75,7 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 | `AW.Win.Tests` | `AW.Win.Tests.dll` | AdventureWorks |
 | `AW.Web.Tests` | `AW.Web.Tests.dll` | AdventureWorks, Northwind, IIS Express, Edge |
 | `AW.LLBLGen.DataContextDriver.Tests` | `AW.LLBLGen.DataContextDriver.Tests.dll` | AdventureWorks, Northwind, LINQPad 5 |
-| `AW.LLBLGen.LINQPad9Driver.Tests` (from 5.3) | `AW.LLBLGen.LINQPad9Driver.Tests.dll` | AdventureWorks, Northwind, LINQPad 9 |
+| `AW.LLBLGen.LINQPadDriver.NetCore.Tests` (from 5.3) | `AW.LLBLGen.LINQPadDriver.NetCore.Tests.dll` | AdventureWorks, Northwind, LINQPad 9, and LINQPad 8 if it is there |
 | `AW.DebugVisualizers.Tests` | `AW.DebugVisualizers.Tests.dll` | AdventureWorks, Northwind |
 | `AW.NetStandard.Tests` (from 5.3) | `AW.NetStandard.Tests.dll` | AdventureWorks, Northwind |
 | `ObjectListView.Test` (NUnit) | `ObjectListView.Test.dll` | |
