@@ -1,0 +1,57 @@
+// Adds the connection again in the dialog, by filling in what a user would.
+var connection = Util.CurrentQuery.GetConnectionInfo().CreateCopy();
+var modelPath = connection.CustomTypeInfo.CustomAssemblyPath;
+var adapterPath = (string) connection.DriverData.Element("AdapterAssembly");
+connection.CustomTypeInfo.CustomAssemblyPath = "";
+connection.CustomTypeInfo.CustomTypeName = "";
+connection.DriverData = new XElement("DriverData");
+var dialog = NewDialog(true);
+AW.LLBLGen.DataContextDriver.Static.ConnectionDialog NewDialog(bool isNew) =>
+	new AW.LLBLGen.DataContextDriver.Static.ConnectionDialog(connection, isNew) { WindowStartupLocation = System.Windows.WindowStartupLocation.Manual, Left = -10000, ShowActivated = false };
+var steps = new List<object>();
+void Enter(string box, string text)
+{
+	var textBox = (System.Windows.Controls.TextBox) dialog.FindName(box);
+	textBox.Text = text;
+	textBox.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty).UpdateSource();
+	Idle();
+}
+void Idle() => dialog.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+// By index, as a ComboBox can have a selected item that it doesn't show
+string Shown(string box)
+{
+	var comboBox = (System.Windows.Controls.ComboBox) dialog.FindName(box);
+	return comboBox.SelectedIndex < 0 ? "" : (string) comboBox.Items[comboBox.SelectedIndex];
+}
+void Step(string name) => steps.Add(new { Step = name, Type = connection.CustomTypeInfo.CustomTypeName, ShownType = Shown("QueryableTypeBox"), ConnectionType = (string) connection.DriverData.Element("ConnectionType"),
+	Adapter = (string) connection.DriverData.Element("AdapterType"), ShownAdapter = Shown("AdapterTypeBox"), ShownMethod = Shown("FactoryMethodBox"), Message = ((System.Windows.Controls.TextBlock) dialog.FindName("MessageText")).Text });
+
+dialog.Show();
+try
+{
+	Enter("ModelPathBox", modelPath);
+	Step("Model");
+	Enter("ModelPathBox", @"C:\Missing.dll");
+	Step("Missing");
+	Enter("ModelPathBox", modelPath);
+	if (!string.IsNullOrEmpty(adapterPath))
+		Enter("AdapterPathBox", adapterPath);
+	Step("Complete");
+
+	dialog.Close();
+	dialog = NewDialog(false);
+	dialog.Show();
+	Idle();
+	Step("Existing");
+	if (!string.IsNullOrEmpty(adapterPath))
+	{
+		((System.Windows.Controls.CheckBox) dialog.FindName("UsesFactoryBox")).IsChecked = true;
+		Enter("AdapterPathBox", Path.Combine(Path.GetDirectoryName(modelPath), "AW.LLBLGen.LINQPad9Driver.Tests.dll"));
+		Step("Factory");
+	}
+}
+finally
+{
+	dialog.Close();
+}
+steps.Dump();

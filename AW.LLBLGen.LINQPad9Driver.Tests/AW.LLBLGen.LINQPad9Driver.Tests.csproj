@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- For the attribute that says that this is only for Windows -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\AW.Test.Helper\NorthwindDatabase.cs" Link="Properties\NorthwindDatabase.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The queries of the LINQPad 5 driver must give the same results -->
+    <None Include="..\AW.LLBLGen.DataContextDriver.Tests\LPRun\Northwind*;
+                   ..\AW.LLBLGen.DataContextDriver.Tests\LPRun\AdventureWorks*"
+          LinkBase="LPRun" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="LPRun\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="MSTest.TestAdapter" />
+    <PackageReference Include="MSTest.TestFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AW.Data\AW.Data.csproj" />
+    <ProjectReference Include="..\AW.LLBLGen.LINQPad9Driver\AW.LLBLGen.LINQPad9Driver.csproj" />
+    <ProjectReference Include="..\Northwind\DAL\Northwind.DAL.csproj" />
+    <ProjectReference Include="..\Northwind\DAL\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj" />
+  </ItemGroup>
+</Project>

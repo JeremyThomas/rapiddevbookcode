@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- LINQPad finds a driver in a NuGet package only if the package has the name of the assembly -->
+    <AssemblyName>AW.LLBLGen.LINQPad9Driver</AssemblyName>
+    <!-- That of the LINQPad 5 driver, as some of its files are compiled here too -->
+    <RootNamespace>AW.LLBLGen.DataContextDriver</RootNamespace>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- For the extension property in DatabaseInfoExtensions -->
+    <LangVersion>14</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <Authors>Jeremy Thomas</Authors>
+    <Description>LINQPad 9 driver for models of LLBLGen Pro 5.3 and later</Description>
+    <!-- The output folder is what LINQPad needs, so it must have the packages too -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- LINQPad needs a driver's name and its schema code in the same types as the LINQPad 5 driver, and these files are the same for both -->
+    <Compile Include="..\AW.LLBLGen.DataContextDriver\DisplayInGrid.cs;
+                      ..\AW.LLBLGen.DataContextDriver\LLBLMemberProvider.cs;
+                      ..\AW.LLBLGen.DataContextDriver\ORMQueryExecutionListener.cs;
+                      ..\AW.LLBLGen.DataContextDriver\Static\ConnectionDialog.DriverData.cs;
+                      ..\AW.LLBLGen.DataContextDriver\Static\LLBLConnectionType.cs;
+                      ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenDriverHelper.cs;
+                      ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenStaticDriver.Context.cs;
+                      ..\AW.Winforms.Helpers.LLBL\LLBLWinformHelper.Text.cs"
+             LinkBase="Shared" />
+    <InternalsVisibleTo Include="AW.LLBLGen.LINQPad9Driver.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="LINQPad.Reference" />
+    <!-- Not SD.LLBLGen.Pro.DQE.SqlServer, as LINQPad would use that one with the newer runtime of a model, and it then makes wrong SQL -->
+    <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
+    <PackageReference Include="System.Data.SqlClient" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AW.Helper\AW.Helper.csproj" />
+    <ProjectReference Include="..\AW.Helper.LLBL\AW.Helper.LLBL.csproj" />
+  </ItemGroup>
+  <!-- Makes the file that LINQPad can install the driver from -->
+  <Target Name="PackDriver" DependsOnTargets="Build">
+    <ItemGroup>
+      <LpxFile Include="$(OutDir)**\*.*" Exclude="$(OutDir)**\*.pdb;$(OutDir)**\*.lpx6" />
+    </ItemGroup>
+    <RemoveDir Directories="$(IntermediateOutputPath)lpx6" />
+    <Copy SourceFiles="@(LpxFile)" DestinationFiles="@(LpxFile->'$(IntermediateOutputPath)lpx6\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)lpx6" DestinationFile="$(OutDir)$(AssemblyName).lpx6" Overwrite="true" />
+    <Message Importance="high" Text="Packed $(OutDir)$(AssemblyName).lpx6" />
+  </Target>
+</Project>
