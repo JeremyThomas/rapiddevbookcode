@@ -37,3 +37,10 @@ Only from 5.3. Expect 111 passed. It runs the .NET Standard build of the models 
 - The Northwind connections use the worktree's copy: `LPRunTest` fills in the connection string, and `LPRun/Northwind.config` has the catalog overwrite.
 - Each file compares its results with expected values. Some differ by LLBLGen version: see the constants in `LPRunTest.cs`. They conflict when you merge 5.1 into 5.2; keep the 5.2 values.
 - Don't put the model DLLs in the same folder as another `LINQPad.exe`. `LPRun` then exits with 0 without running the query.
+
+## LINQPad 9 driver
+
+Only from 5.3. Expect 32 passed. `LPRunTest` in `AW.LLBLGen.LINQPad9Driver.Tests` runs the same queries as the one for LINQPad 5, through `LPRun9.exe`. The other classes don't need LINQPad.
+
+- `Contains` on an array gives a `NotSupportedException` with LLBLGen 5.3, because of C# 14. See `ArrayContainsResult`.
+- `LPRun9` can't run LINQPad's own Schema Explorer code or show SQL, so `Schema.linq` and `SqlTranslation.linq` call the driver directly. Look at those two in LINQPad itself when you change them.
