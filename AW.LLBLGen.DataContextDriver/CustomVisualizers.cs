@@ -73,7 +73,7 @@ namespace AW.LLBLGen.DataContextDriver
     {
       if (linqMetaData == null)
         return false;
-      PanelManager.DisplayControl(new UsrCntrlEntityExplorer(linqMetaData, useSchema, prefixDelimiter, ensureFilteringEnabled, useContext, cacheDurationInSeconds, pageSize, cascadeDeletes
+      LINQPad.CustomVisualizers.ShowInPanel("The entity explorer needs a window.", new UsrCntrlEntityExplorer(linqMetaData, useSchema, prefixDelimiter, ensureFilteringEnabled, useContext, cacheDurationInSeconds, pageSize, cascadeDeletes
         , MembersToExcludeCache.GetMembersToExclude(typeof (EntityBase))), "Entity Explorer");
       return true;
     }

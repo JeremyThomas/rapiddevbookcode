@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+#if NETFRAMEWORK
 using System.Data.Linq;
+#endif
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Windows.Forms;
@@ -58,16 +60,15 @@ namespace LINQPad
     {
       if (enumerable != null)
       {
-        var panelTitle = GetPanelTitle(enumerable, options);
-        var outputPanel = PanelManager.DisplayControl(new GridDataEditor(enumerable, false, DataEditorPersisterFactory.Create(enumerable, dataEditorPersister), pageSize,
-          false, true, options == null ? null : options.MembersToExclude), TrimTitle(panelTitle));
-        outputPanel.ToolTip = panelTitle;
+        ShowInPanel(enumerable, new GridDataEditor(enumerable, false, DataEditorPersisterFactory.Create(enumerable, dataEditorPersister), pageSize,
+          false, true, options == null ? null : options.MembersToExclude), GetPanelTitle(enumerable, options));
       }
       return null; //So can be used in a linqpad expression
     }
 
     #endregion
 
+#if NETFRAMEWORK
     #region LinqtoSQL
 
     public static IEnumerable DisplayInGrid<T>(this Table<T> table, ushort pageSize = DefaultPageSize) where T : class
@@ -90,6 +91,7 @@ namespace LINQPad
     // ReSharper restore MemberCanBePrivate.Global
 
     #endregion
+#endif
 
     #region HierarchyEditor
 
@@ -138,12 +140,29 @@ namespace LINQPad
     public static T DisplayControl<T>(T o, Control control)
     {
       if (o != null)
-      {
-        var panelTitle = GetPanelTitle(o);
-        var outputPanel = PanelManager.DisplayControl(control, TrimTitle(panelTitle));
-        outputPanel.ToolTip = panelTitle;
-      }
+        ShowInPanel(o, control, GetPanelTitle(o));
       return default(T); //So can be used in a linqpad expression ala LINQPad.Extensions.Dump
+    }
+
+    /// <summary>
+    ///   Shows the control in an output panel of its own.
+    /// </summary>
+    /// <param name="o">Is written instead, if LINQPad has no window.</param>
+    /// <param name="control">The control.</param>
+    /// <param name="panelTitle">The title, which is shortened for the tab.</param>
+    public static void ShowInPanel(object o, Control control, string panelTitle)
+    {
+#if NETFRAMEWORK
+      var outputPanel = PanelManager.DisplayControl(control, TrimTitle(panelTitle));
+      outputPanel.ToolTip = panelTitle;
+#else
+      // LINQPad.Reference doesn't have PanelManager, but Dump gives a control its own panel too.
+      // LPRun has no window, and would write the properties of the control
+      if (Util.HostWindowHandle == IntPtr.Zero)
+        o.Dump();
+      else
+        control.Dump(TrimTitle(panelTitle));
+#endif
     }
 
     private static T DisplayForm<T>(T o, Form form)
@@ -152,7 +171,16 @@ namespace LINQPad
       {
         form.TopLevel = false;
         form.FormBorderStyle = FormBorderStyle.None;
+#if NETFRAMEWORK
         DisplayControl(o, form);
+#else
+        // Dump shows a form as a window
+        form.Dock = DockStyle.Fill;
+        var panel = new Panel();
+        panel.Controls.Add(form);
+        form.Show();
+        DisplayControl(o, panel);
+#endif
       }
       return o; //So can be used in a linqpad expression
     }
@@ -169,6 +197,7 @@ namespace LINQPad
       return panelTitle;
     }
 
+#if NETFRAMEWORK
     private static MethodInfo _objectToStringMethodInfo;
 
     private static string GetFriendlyObjectTypeName(object o)
@@ -182,6 +211,12 @@ namespace LINQPad
       return _objectToStringMethodInfo == null ? o.GetType().FriendlyName() :
         Convert.ToString(_objectToStringMethodInfo.Invoke(null, BindingFlags.InvokeMethod, null, new[] {o}, null));
     }
+#else
+    private static string GetFriendlyObjectTypeName(object o)
+    {
+      return MetaDataHelper.GetObjectTypeOrEnumerableItemType(o).FriendlyName();
+    }
+#endif
 
     /// <summary>
     ///   Browse the properties of an object and any objects it references in the LINQPad output panel.
