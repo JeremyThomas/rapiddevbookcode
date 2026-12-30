@@ -53,7 +53,7 @@ namespace AW.LLBLGen.DataContextDriver
     public string[] GetQueryableTypes()
     {
       if (IsForNetFramework())
-        throw new ModelException($"{_folder} has the .NET Framework build of LLBLGen, which LINQPad 9 can't use. " +
+        throw new ModelException($"{_folder} has the .NET Framework build of LLBLGen, which LINQPad can't use on .NET. " +
                                  "Choose the model in the output folder of a .NET application or test project instead.");
       var types = GetTypes(out var loadErrors);
       var queryableTypes = NamesOf(types.Where(t => Implements(t, LinqMetaDataTypeName)));

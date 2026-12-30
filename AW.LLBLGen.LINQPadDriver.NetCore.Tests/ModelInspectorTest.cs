@@ -8,7 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Northwind.DAL.SqlServer;
 using SD.LLBLGen.Pro.ORMSupportClasses;
 
-namespace AW.LLBLGen.LINQPad9Driver.Tests
+namespace AW.LLBLGen.LINQPadDriver.NetCore.Tests
 {
   [TestClass, TestCategory("No database")]
   public class ModelInspectorTest

@@ -27,7 +27,7 @@
     <PackageVersion Include="ILRepack" Version="2.0.49" />
     <!-- Low on purpose: LINQPad's documentation says to reference the lowest version that the driver supports -->
     <PackageVersion Include="LINQPad" Version="5.26.1" />
-    <!-- For LINQPad 9. Low for the same reason -->
+    <!-- For LINQPad 8 and 9. Low for the same reason -->
     <PackageVersion Include="LINQPad.Reference" Version="1.3.1" />
     <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
     <!-- CS-Script.bin asks for these. None of the DLLs are used -->

@@ -1,22 +1,24 @@
-# LINQPad 9 driver
+# LINQPad 8 and 9 driver
 
-Query an LLBLGen Pro model in LINQPad 9. The driver works with models of LLBLGen 5.3 and later, both SelfServicing and Adapter, on SQL Server. It has been tried with 5.3 and 5.12. For LINQPad 5, or older models, use the [LINQPad 5 driver](../AW.LLBLGen.DataContextDriver/README.md).
+Query an LLBLGen Pro model in LINQPad 8 or 9, on Windows. The driver works with models of LLBLGen 5.3 and later, both SelfServicing and Adapter, on SQL Server. It has been tried with 5.3 and 5.12. For LINQPad 5, or older models, use the [LINQPad 5 driver](../AW.LLBLGen.DataContextDriver/README.md).
 
 It doesn't have everything the LINQPad 5 driver has:
 
 - In the grid, no printing and no query runner. **View as C#** shows the code as text.
 - No other databases than SQL Server, and only through `System.Data.SqlClient`.
-- There is no release yet.
+- Not in LINQPad's list of drivers yet.
 
 ## Installing
 
-Build the `.lpx6` file, in `bin\Release`:
+Get the `.lpx6` file from the [releases](https://github.com/JeremyThomas/rapiddevbookcode/releases), if there is one, or build it. It is then in `bin\Release`:
 
 ```powershell
-MSBuild AW.LLBLGen.LINQPad9Driver.csproj -restore -t:PackDriver -p:Configuration=Release
+MSBuild AW.LLBLGen.LINQPadDriver.NetCore.csproj -restore -t:PackDriver -p:Configuration=Release
 ```
 
-In LINQPad 9, choose **Add connection**, **View more drivers**, **Install driver from .LPX6 file**, and select it. You can also copy the content of `bin\Debug` to `%LOCALAPPDATA%\LINQPad\Drivers\DataContext\NetCore\AW.LLBLGen.LINQPad9Driver`.
+In LINQPad, choose **Add connection**, **View more drivers**, **Install driver from .LPX6 file**, and select it. LINQPad then asks to download the packages that the driver needs. One is the LLBLGen runtime, which isn't in the file because of its licence.
+
+You can also copy the content of `bin\Debug` to `%LOCALAPPDATA%\LINQPad\Drivers\DataContext\NetCore\AW.LLBLGen.LINQPadDriver.NetCore`.
 
 ## Adding a connection
 
@@ -59,7 +61,7 @@ You can also show:
 | `Employee.ToList().DisplayHierarchyInTree("EmployeeId", "ReportsTo", "LastName")` | Rows that have a parent, in a tree |
 | `Customer.First().Inspect()` | The properties of an object, and the objects it refers to |
 
-These need Windows, and LINQPad's window: `LPRun9` writes the data instead.
+These need Windows, and LINQPad's window: `LPRun` writes the data instead.
 
 ## Code
 
@@ -74,4 +76,4 @@ The driver shares the schema, SQL, settings and grid code with the LINQPad 5 dri
 | `ArrayExtensions.cs` | Makes `Contains` on an array work in queries, for LLBLGen before 5.12.2 |
 | `LLBLGenSettings.cs`, `LLBLGenConfigurator.cs` | Read the config file, and give the settings to LLBLGen |
 
-Before you change the driver, read [linqpad-driver.md](../.claude/skills/llblgen/linqpad-driver.md#linqpad-9). The tests are in `AW.LLBLGen.LINQPad9Driver.Tests`: see [testing.md](../.claude/skills/llblgen/testing.md#linqpad-9-driver).
+Before you change the driver, read [linqpad-driver.md](../.claude/skills/llblgen/linqpad-driver.md#linqpad-8-and-9). The tests are in `AW.LLBLGen.LINQPadDriver.NetCore.Tests`: see [testing.md](../.claude/skills/llblgen/testing.md#linqpad-8-and-9-driver).

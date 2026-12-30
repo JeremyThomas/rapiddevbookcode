@@ -11,14 +11,13 @@ using AW.Test.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Northwind.DAL.SqlServer;
 
-namespace AW.LLBLGen.LINQPad9Driver.Tests
+namespace AW.LLBLGen.LINQPadDriver.NetCore.Tests
 {
   /// <summary>
-  ///   Runs queries through LPRun9, the command line version of LINQPad 9, with a portable copy of LINQPad.
+  ///   Runs queries through LPRun, the command line version of LINQPad, with a portable copy of LINQPad.
   ///   Runs the queries of the LINQPad 5 driver, which must give the same results.
   /// </summary>
-  [TestClass]
-  public class LPRunTest
+  public abstract class LPRunTest
   {
     private const int TimeoutMilliseconds = 60000;
 
@@ -27,41 +26,7 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
 
     private static readonly string QueryFolder = Path.Combine(AppContext.BaseDirectory, "LPRun");
 
-    private static readonly string LPRunFolder = Path.Combine(Path.GetTempPath(), DriverName + ".LPRunTest");
-
-    private static string _reasonToSkip;
-
-    /// <remarks>
-    ///   Not from the driver class, as LINQPad's DLLs aren't in the output folder.
-    /// </remarks>
-    private static string DriverName => typeof (ModelInspector).Assembly.GetName().Name;
-
-    [ClassInitialize]
-    public static void CreatePortableLINQPad(TestContext testContext)
-    {
-      var linqPadFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "LINQPad9");
-      if (!File.Exists(Path.Combine(linqPadFolder, "LPRun9.exe")))
-      {
-        _reasonToSkip = "LINQPad 9 is not installed in " + linqPadFolder;
-        return;
-      }
-      DeletePortableLINQPad();
-      Directory.CreateDirectory(LPRunFolder);
-      foreach (var fileName in new[] {"LPRun9.exe", "LINQPad9.exe", "LINQPad.GUI.dll", "LINQPad.Runtime.dll"})
-        File.Copy(Path.Combine(linqPadFolder, fileName), Path.Combine(LPRunFolder, fileName));
-
-      // The driver's own output folder, as that is what users get. The one of the tests also has the models
-      var configuration = new DirectoryInfo(AppContext.BaseDirectory).Name;
-      CopyFolder(Path.Combine(NorthwindDatabase.FindRepository(), DriverName, "bin", configuration),
-        Path.Combine(LPRunFolder, "drivers", "DataContext", "NetCore", DriverName));
-    }
-
-    [ClassCleanup]
-    public static void DeletePortableLINQPad()
-    {
-      if (Directory.Exists(LPRunFolder))
-        Directory.Delete(LPRunFolder, true);
-    }
+    protected abstract PortableLINQPad LINQPad { get; }
 
     [TestMethod, TestCategory("LINQPad")]
     public void SelfServicingQueryReturnsData()
@@ -255,9 +220,9 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
         "California,United States");
     }
 
-    private static string UseConfigFile(string queryFileName, string connectionStringName, string connectionString)
+    private string UseConfigFile(string queryFileName, string connectionStringName, string connectionString)
     {
-      var configPath = Path.Combine(LPRunFolder, queryFileName + ".config");
+      var configPath = Path.Combine(LINQPad.Folder, queryFileName + ".config");
       var config = XElement.Load(Path.Combine(QueryFolder, "Northwind.config"));
       config.Add(new XElement("connectionStrings",
         new XElement("add", new XAttribute("name", connectionStringName), new XAttribute("connectionString", connectionString))));
@@ -271,7 +236,7 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
       return Regex.Replace(query, $"<{elementName}>.*</{elementName}>", value == "" ? "" : $"<{elementName}>{value}</{elementName}>");
     }
 
-    private static void AssertQueryOutput(string queryFileName, string database, params string[] expectedLines)
+    private void AssertQueryOutput(string queryFileName, string database, params string[] expectedLines)
     {
       SkipIfNotPossible(database);
       AssertOutput(queryFileName, ReadQuery(queryFileName), expectedLines);
@@ -282,7 +247,7 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
     /// <param name="database">The database.</param>
     /// <param name="innerQuery">Replaces {Query}.</param>
     /// <param name="expectedLines">The expected output.</param>
-    private static void AssertConnectionOutput(string queryFileName, string connectionQueryFileName, string database, string innerQuery, params string[] expectedLines)
+    private void AssertConnectionOutput(string queryFileName, string connectionQueryFileName, string database, string innerQuery, params string[] expectedLines)
     {
       SkipIfNotPossible(database);
       const string endOfHeader = "</Query>";
@@ -295,22 +260,22 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
     private static string ReadQuery(string queryFileName)
     {
       var query = File.ReadAllText(Path.Combine(QueryFolder, queryFileName))
-        .Replace("{DriverAssembly}", DriverName)
+        .Replace("{DriverAssembly}", PortableLINQPad.DriverName)
         .Replace("{ModelFolder}", AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar))
         .Replace("{QueryFolder}", QueryFolder)
         .Replace("{NorthwindConnectionString}", SecurityElement.Escape(NorthwindDatabase.ConnectionString));
-      // LINQPad 9 finds a driver by its name only
+      // LINQPad on .NET finds a driver by its name only
       return Regex.Replace(query, " PublicKeyToken=\"[^\"]*\"", "");
     }
 
     /// <summary>
     ///   Checks the output and not only the exit code, as LPRun can return 0 without having run the query.
     /// </summary>
-    private static void AssertOutput(string queryFileName, string query, params string[] expectedLines)
+    private void AssertOutput(string queryFileName, string query, params string[] expectedLines)
     {
-      var queryPath = Path.Combine(LPRunFolder, queryFileName);
+      var queryPath = Path.Combine(LINQPad.Folder, queryFileName);
       File.WriteAllText(queryPath, query);
-      var startInfo = new ProcessStartInfo(Path.Combine(LPRunFolder, "LPRun9.exe"), $"-format=csv \"{queryPath}\"")
+      var startInfo = new ProcessStartInfo(LINQPad.LPRunPath, $"-format=csv \"{queryPath}\"")
       {
         UseShellExecute = false,
         CreateNoWindow = true,
@@ -324,19 +289,19 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
         if (!process.WaitForExit(TimeoutMilliseconds))
         {
           process.Kill(true);
-          Assert.Fail($"LPRun9 didn't finish in {TimeoutMilliseconds} ms");
+          Assert.Fail($"LPRun didn't finish in {TimeoutMilliseconds} ms");
         }
         var allOutput = output.Result + error.Result;
         Assert.AreEqual(0, process.ExitCode, allOutput);
         var lines = output.Result.Split(new[] {'\r', '\n'}, StringSplitOptions.RemoveEmptyEntries);
-        CollectionAssert.AreEqual(expectedLines, lines, "LPRun9 returned: " + allOutput);
+        CollectionAssert.AreEqual(expectedLines, lines, "LPRun returned: " + allOutput);
       }
     }
 
-    private static void SkipIfNotPossible(string database)
+    private void SkipIfNotPossible(string database)
     {
-      if (_reasonToSkip != null)
-        Assert.Inconclusive(_reasonToSkip);
+      if (LINQPad.ReasonToSkip != null)
+        Assert.Inconclusive(LINQPad.ReasonToSkip);
       try
       {
         var connectionString = database == Northwind
@@ -348,16 +313,6 @@ namespace AW.LLBLGen.LINQPad9Driver.Tests
       catch (SqlException e)
       {
         Assert.Inconclusive($"Can't open the {database} database on LocalDB: {e.Message}");
-      }
-    }
-
-    private static void CopyFolder(string source, string target)
-    {
-      foreach (var file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
-      {
-        var targetFile = Path.Combine(target, Path.GetRelativePath(source, file));
-        Directory.CreateDirectory(Path.GetDirectoryName(targetFile));
-        File.Copy(file, targetFile, true);
       }
     }
   }

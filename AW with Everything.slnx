@@ -269,14 +269,14 @@
       <BuildType Solution="Debug No Web|*" Project="Debug" />
       <BuildType Solution="Release - Test|*" Project="Release" />
     </Project>
-    <Project Path="AW.LLBLGen.LINQPad9Driver.Tests/AW.LLBLGen.LINQPad9Driver.Tests.csproj">
+    <Project Path="AW.LLBLGen.LINQPadDriver.NetCore.Tests/AW.LLBLGen.LINQPadDriver.NetCore.Tests.csproj">
       <BuildType Solution="Debug no unit tests|*" Project="Debug" />
       <BuildType Solution="Debug No Web|*" Project="Debug" />
       <BuildType Solution="Release - Test|*" Project="Release" />
       <Build Solution="*|x86" Project="false" />
       <Build Solution="Debug no unit tests|Any CPU" Project="false" />
     </Project>
-    <Project Path="AW.LLBLGen.LINQPad9Driver/AW.LLBLGen.LINQPad9Driver.csproj">
+    <Project Path="AW.LLBLGen.LINQPadDriver.NetCore/AW.LLBLGen.LINQPadDriver.NetCore.csproj">
       <BuildType Solution="Debug no unit tests|*" Project="Debug" />
       <BuildType Solution="Debug No Web|*" Project="Debug" />
       <BuildType Solution="Release - Test|*" Project="Release" />

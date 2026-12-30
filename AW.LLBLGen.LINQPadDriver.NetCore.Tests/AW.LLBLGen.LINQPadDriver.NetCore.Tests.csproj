@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- LINQPad 8 loads the adapter factory in this project, and can't use a later .NET than 9 -->
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <RollForward>Major</RollForward>
     <UseWPF>true</UseWPF>
     <!-- For the attribute that says that this is only for Windows -->
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
@@ -22,7 +24,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AW.Data\AW.Data.csproj" />
-    <ProjectReference Include="..\AW.LLBLGen.LINQPad9Driver\AW.LLBLGen.LINQPad9Driver.csproj" />
+    <ProjectReference Include="..\AW.LLBLGen.LINQPadDriver.NetCore\AW.LLBLGen.LINQPadDriver.NetCore.csproj" />
     <ProjectReference Include="..\Northwind\DAL\Northwind.DAL.csproj" />
     <ProjectReference Include="..\Northwind\DAL\SQL Server (SqlClient)\Northwind.DAL.SqlServer.csproj" />
   </ItemGroup>

@@ -7,7 +7,7 @@ using Northwind.DAL.Linq;
 using Northwind.DAL.SqlServer;
 using SD.LLBLGen.Pro.DQE.SqlServer;
 
-namespace AW.LLBLGen.LINQPad9Driver.Tests
+namespace AW.LLBLGen.LINQPadDriver.NetCore.Tests
 {
   [TestClass]
   public class LLBLGenSettingsTest

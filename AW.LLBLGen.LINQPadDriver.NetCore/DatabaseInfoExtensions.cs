@@ -8,7 +8,7 @@ namespace AW.LLBLGen.DataContextDriver
     extension(IDatabaseInfo databaseInfo)
     {
       /// <summary>
-      ///   LINQPad 5 has this property, but LINQPad 9 doesn't. The provider is empty if nobody chose another one.
+      ///   LINQPad 5 has this property, but LINQPad on .NET doesn't. The provider is empty if nobody chose another one.
       /// </summary>
       public bool IsSqlServer => string.IsNullOrEmpty(databaseInfo.Provider) || databaseInfo.Provider.EndsWith(".SqlClient", StringComparison.OrdinalIgnoreCase);
     }

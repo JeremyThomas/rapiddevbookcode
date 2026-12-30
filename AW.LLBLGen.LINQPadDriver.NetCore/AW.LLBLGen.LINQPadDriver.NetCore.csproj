@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- LINQPad finds a driver in a NuGet package only if the package has the name of the assembly -->
-    <AssemblyName>AW.LLBLGen.LINQPad9Driver</AssemblyName>
+    <AssemblyName>AW.LLBLGen.LINQPadDriver.NetCore</AssemblyName>
     <!-- That of the LINQPad 5 driver, as some of its files are compiled here too -->
     <RootNamespace>AW.LLBLGen.DataContextDriver</RootNamespace>
     <TargetFramework>net8.0-windows</TargetFramework>
@@ -10,9 +10,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.0.0</Version>
+    <!-- A release has the tag netcore-driver-v and this version, which .github/workflows/build.yml checks -->
+    <Version>1.0.0-beta.1</Version>
     <Authors>Jeremy Thomas</Authors>
-    <Description>LINQPad 9 driver for models of LLBLGen Pro 5.3 and later</Description>
+    <Description>LINQPad 8 and 9 driver for models of LLBLGen Pro 5.3 and later</Description>
     <!-- The output folder is what LINQPad needs, so it must have the packages too -->
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
@@ -29,7 +30,7 @@
                       ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenStaticDriver.Context.cs;
                       ..\AW.LLBLGen.DataContextDriver\Static\LLBLGenStaticDriver.Grid.cs"
              LinkBase="Shared" />
-    <InternalsVisibleTo Include="AW.LLBLGen.LINQPad9Driver.Tests" />
+    <InternalsVisibleTo Include="AW.LLBLGen.LINQPadDriver.NetCore.Tests" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LINQPad.Reference" />
@@ -43,14 +44,28 @@
     <ProjectReference Include="..\AW.Winforms.Helpers\AW.Winforms.Helpers.csproj" />
     <ProjectReference Include="..\AW.Winforms.Helpers.LLBL\AW.Winforms.Helpers.LLBL.csproj" />
   </ItemGroup>
-  <!-- Makes the file that LINQPad can install the driver from -->
+  <!--
+    Makes the file that LINQPad can install the driver from. It has no LLBLGen runtime, as that has a commercial licence. LINQPad
+    uses the one beside the model, or gets it from NuGet, as it is in the .deps.json file.
+  -->
   <Target Name="PackDriver" DependsOnTargets="Build">
+    <PropertyGroup>
+      <LpxFolder>$(IntermediateOutputPath)lpx6\</LpxFolder>
+      <LpxFile>$(OutDir)$(AssemblyName).lpx6</LpxFile>
+      <ThirdPartyNotices>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\ThirdPartyNotices.txt'))</ThirdPartyNotices>
+    </PropertyGroup>
     <ItemGroup>
-      <LpxFile Include="$(OutDir)**\*.*" Exclude="$(OutDir)**\*.pdb;$(OutDir)**\*.lpx6" />
+      <LpxContent Include="$(OutDir)**\*.*" Exclude="$(OutDir)**\*.pdb;$(OutDir)**\*.lpx6;$(OutDir)SD.LLBLGen.Pro.ORMSupportClasses.*" />
+      <LpxDll Include="@(LpxContent)" Condition="'%(Extension)' == '.dll'" />
+      <LpxLicence Include="ThirdPartyNotices.txt;..\license.md" />
+      <!-- For sni.dll, which System.Data.SqlClient brings -->
+      <LpxLicence Include="$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))runtime.win-x64.runtime.native.system.data.sqlclient.sni\4.4.0\dotnet_library_license.txt" />
     </ItemGroup>
-    <RemoveDir Directories="$(IntermediateOutputPath)lpx6" />
-    <Copy SourceFiles="@(LpxFile)" DestinationFiles="@(LpxFile->'$(IntermediateOutputPath)lpx6\%(RecursiveDir)%(Filename)%(Extension)')" />
-    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)lpx6" DestinationFile="$(OutDir)$(AssemblyName).lpx6" Overwrite="true" />
-    <Message Importance="high" Text="Packed $(OutDir)$(AssemblyName).lpx6" />
+    <Error Condition="!$(ThirdPartyNotices.Contains('%(LpxDll.Filename)%(LpxDll.Extension)'))" Text="%(LpxDll.Filename)%(LpxDll.Extension) is not in ThirdPartyNotices.txt. Add it with its licence." />
+    <RemoveDir Directories="$(LpxFolder)" />
+    <Copy SourceFiles="@(LpxContent)" DestinationFiles="@(LpxContent->'$(LpxFolder)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(LpxLicence)" DestinationFolder="$(LpxFolder)" />
+    <ZipDirectory SourceDirectory="$(LpxFolder)" DestinationFile="$(LpxFile)" Overwrite="true" />
+    <Message Importance="high" Text="Packed $(LpxFile)" />
   </Target>
 </Project>
