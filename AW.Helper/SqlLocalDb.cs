@@ -45,6 +45,8 @@ namespace AW.Helper
     /// </summary>
     private static string GetApiPath()
     {
+      if (!GeneralHelper.IsWindows)
+        return null;
       using (var versionsKey = Registry.LocalMachine.OpenSubKey(InstalledVersionsKey))
       {
         if (versionsKey == null)

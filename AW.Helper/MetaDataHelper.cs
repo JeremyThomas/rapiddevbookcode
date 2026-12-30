@@ -7,17 +7,18 @@ using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 using AW.Helper.PropertyDescriptors;
+#if NETFRAMEWORK
+using System.Windows.Forms;
+#endif
 
 namespace AW.Helper
 {
@@ -653,8 +654,9 @@ namespace AW.Helper
 
     private static IEnumerable<PropertyDescriptor> FilterToPropertiesToDisplay(IEnumerable<PropertyDescriptor> properties)
     {
-      return properties.Where(propertyDescriptor => !typeof (IList).IsAssignableFrom(propertyDescriptor.PropertyType) 
-      || TypeDescriptor.GetConverter(typeof (Image)).CanConvertFrom(propertyDescriptor.PropertyType));
+      // A byte array is the only list that the converter of System.Drawing.Image accepts
+      return properties.Where(propertyDescriptor => !typeof (IList).IsAssignableFrom(propertyDescriptor.PropertyType)
+                                                    || propertyDescriptor.PropertyType == typeof (byte[]));
     }
 
     public static IEnumerable<PropertyDescriptor> GetPropertiesToDisplay(IEnumerable enumerable)

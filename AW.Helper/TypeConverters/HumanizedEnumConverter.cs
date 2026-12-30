@@ -26,7 +26,8 @@ namespace AW.Helper.TypeConverters
     ///   A <see cref="T:System.Type" /> that represents the type of enumeration to associate with this
     ///   enumeration converter.
     /// </param>
-    public HumanizedEnumConverter(Type type) : base(type)
+    // .NET, unlike .NET Framework, doesn't accept a nullable enum in the base constructor
+    public HumanizedEnumConverter(Type type) : base(MetaDataHelper.GetCoreType(type))
     {
       _coreEnumType = MetaDataHelper.GetCoreType(type);
       _isNullable = _coreEnumType != type;

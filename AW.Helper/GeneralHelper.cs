@@ -11,7 +11,6 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Security.Principal;
-using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Serialization;
 using Humanizer;
@@ -800,6 +799,11 @@ namespace AW.Helper
       ms.Close();
       return (T) oOut;
     }
+
+    /// <summary>
+    ///   Only Windows has a registry
+    /// </summary>
+    internal static bool IsWindows => Environment.OSVersion.Platform == PlatformID.Win32NT;
 
     /// <summary>
     ///   Gets the OS architecture.
