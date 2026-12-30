@@ -1101,7 +1101,7 @@ namespace AW.Helper.LLBL
           modifyCount = DeleteEntities(entityCollection.RemovedEntitiesTracker, dataAccessAdapter, cascade);
           entityCollection.RemovedEntitiesTracker.Clear();
         }
-        return modifyCount + dataAccessAdapter.SaveEntityCollection(collectionToSave, false, true);
+        return modifyCount + dataAccessAdapter.SaveEntityCollection(collectionToSave, true, true);
       }
       return SaveEntities(entitiesToSave.Cast<IEntity2>(), dataAccessAdapter, cascade);
     }
@@ -1117,11 +1117,11 @@ namespace AW.Helper.LLBL
     /// </returns>
     public static int SaveEntities(IEnumerable<IEntity2> entitiesToSave, IDataAccessAdapter dataAccessAdapter, bool cascade = false)
     {
-      return entitiesToSave.Count(entity => entity.IsDirty && dataAccessAdapter.SaveEntity(entity));
+      return entitiesToSave.Count(entity => entity.IsDirty && dataAccessAdapter.SaveEntity(entity, true));
     }
 
     /// <summary>
-    ///   Saves any changes to the specified data to the DB.
+    ///   Saves any changes to the specified data to the DB, and fetches it again, as otherwise a saved entity can't be read.
     /// </summary>
     /// <param name="dataToSave">The data to save, must be a CommonEntityBase or a list of CommonEntityBase's.</param>
     /// <param name="dataAccessAdapter">The data access adapter.</param>
@@ -1135,7 +1135,7 @@ namespace AW.Helper.LLBL
       if (typeof(IEntity2).IsAssignableFrom(listItemType))
       {
         var enumerable = dataToSave as IEnumerable;
-        return enumerable == null ? Convert.ToInt32(dataAccessAdapter.SaveEntity((IEntity2) dataToSave)) : SaveEntities(enumerable, dataAccessAdapter, cascadeDeletes);
+        return enumerable == null ? Convert.ToInt32(dataAccessAdapter.SaveEntity((IEntity2) dataToSave, true)) : SaveEntities(enumerable, dataAccessAdapter, cascadeDeletes);
       }
       return 0;
     }

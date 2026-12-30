@@ -24,8 +24,10 @@ using AW.Winforms.Helpers.EntityViewer;
 using AW.Winforms.Helpers.Forms;
 using AW.Winforms.Helpers.Misc;
 using AW.Winforms.Helpers.Properties;
+#if NETFRAMEWORK
 using AW.Winforms.Helpers.QueryRunner;
 using AW.Winforms.Helpers.Reporting;
+#endif
 using JesseJohnston;
 using Microsoft.VisualBasic;
 using Serilog;
@@ -96,6 +98,12 @@ namespace AW.Winforms.Helpers.Controls
       MoveLastItem(2);
       _searchToolStripButton = searchToolBar.Items[4] as ToolStripButton;
       _searchToolStripTextBox = searchToolBar.Items[3] as ToolStripTextBox;
+#if !NETFRAMEWORK
+      // These need ReportViewer, the old DataGrid and a debugger visualizer, which are only for .NET Framework
+      printToolStripButton.Visible = false;
+      toolStripButtonShowDatagrid.Visible = false;
+      toolStripButtonObjectListViewVisualizer.Visible = false;
+#endif
     }
 
     /// <summary>
@@ -253,9 +261,11 @@ namespace AW.Winforms.Helpers.Controls
 
     private void printToolStripButton_Click(object sender, EventArgs e)
     {
+#if NETFRAMEWORK
       var frm = new FrmReportViewer {WindowState = FormWindowState.Normal};
       frm.OpenDataSet(bindingSourceEnumerable, false);
       frm.Show();
+#endif
     }
 
     public static void CopyEntireDataGridViewToClipboard(DataGridView dataGridView)
@@ -383,7 +393,9 @@ namespace AW.Winforms.Helpers.Controls
         printToolStripButton.Enabled = true;
         toolStripButtonObjectBrowser.Enabled = true;
         toolStripButtonObjectListViewVisualizer.Enabled = IsObjectListView();
+#if NETFRAMEWORK
         toolStripButtonObjectListViewVisualizer.Visible = toolStripButtonObjectListViewVisualizer.Enabled;
+#endif
         toolStripButtonEnableFilter.Visible = !bindingSourceEnumerable.SupportsFiltering;
         BindGrids();
         SetButtonsOnEditEnded();
@@ -836,9 +848,11 @@ namespace AW.Winforms.Helpers.Controls
 
     private void toolStripButtonObjectListViewVisualizer_Click(object sender, EventArgs e)
     {
+#if NETFRAMEWORK
       var visualizerForm = ObjectListViewHelper.CreateVisualizerForm(BindingSourceEnumerableList);
       if (visualizerForm != null)
         visualizerForm.ShowDialog();
+#endif
     }
 
     private void toolStripButtonObjectBrowser_Click(object sender, EventArgs e)
@@ -913,10 +927,15 @@ namespace AW.Winforms.Helpers.Controls
       dataGridViewEnumerable.DefaultCellBehavior = bindingSourceEnumerable.SupportsFiltering ? ADGVColumnHeaderCellBehavior.SortingFiltering : ADGVColumnHeaderCellBehavior.SortingStandartGlyph;
       if (dataGridViewEnumerable.DefaultCellBehavior == ADGVColumnHeaderCellBehavior.SortingFiltering && coreType != null)
       {
+#if NETFRAMEWORK
         var adgvColumnHeaderCell = e.Column.HeaderCell as ADGVColumnHeaderCell;
         if (adgvColumnHeaderCell != null)
           if (!MetaDataHelper.ImplementsIComparable(coreType)) //For testing || e.Column.DataPropertyName == "ModifiedDate"
             adgvColumnHeaderCell.CellBehavior = ADGVColumnHeaderCellBehavior.DisabledHidden;
+#else
+        if (!MetaDataHelper.ImplementsIComparable(coreType))
+          dataGridViewEnumerable.DisableFilterAndSort(e.Column);
+#endif
       }
 
       if (coreType == null || e.Column is DataGridViewComboBoxColumn || e.Column is DataGridViewDateTimeColumn || e.Column is DataGridViewCheckBoxColumn) return;
@@ -1287,9 +1306,14 @@ namespace AW.Winforms.Helpers.Controls
     private void toolStripButtonCSharp_Click(object sender, EventArgs e)
     {
       var cSharp = SourceEnumerable.SerializeToCSharp(SerializeToCSharpOutputFormat, PromptForPropertiesToExclude());
+#if NETFRAMEWORK
       var frmQueryRunner = DataEditorPersister == null ? new FrmQueryRunner() : new FrmQueryRunner(DataEditorPersister.Save, DataEditorPersister.Delete);
       frmQueryRunner.ViewText(cSharp);
       frmQueryRunner.ShowDialog();
+#else
+      // The query runner needs CS-Script, which can't compile on .NET
+      TextEditor.ShowTextEditorDialog(cSharp);
+#endif
       Settings.Default.Save();
     }
 

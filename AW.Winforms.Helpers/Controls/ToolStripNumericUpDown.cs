@@ -124,7 +124,11 @@ namespace AW.Winforms.Helpers.Controls
       set { _num.BackColor = value; }
     }
 
+#if NETFRAMEWORK
     public ControlBindingsCollection DataBindings
+#else
+    public new ControlBindingsCollection DataBindings
+#endif
     {
       get { return _num.DataBindings; }
     }
