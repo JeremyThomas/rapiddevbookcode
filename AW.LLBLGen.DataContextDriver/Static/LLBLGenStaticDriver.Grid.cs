@@ -8,7 +8,7 @@ using SD.LLBLGen.Pro.LinqSupportClasses;
 namespace AW.LLBLGen.DataContextDriver.Static
 {
   /// <summary>
-  ///   Shows results in a grid. In a file of its own, as the LINQPad 9 driver compiles it too.
+  ///   Shows results in a grid. In a file of its own, as the LINQPad 8 and 9 driver compiles it too.
   /// </summary>
   public partial class LLBLGenStaticDriver
   {

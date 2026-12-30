@@ -12,7 +12,7 @@ using SD.LLBLGen.Pro.ORMSupportClasses;
 namespace AW.Winforms.Helpers.LLBL
 {
   /// <summary>
-  ///   The text and tool tips of entities and fields. In a file without Windows Forms, as the LINQPad 9 driver compiles it too.
+  ///   The text and tool tips of entities and fields. In a file without Windows Forms, as the LINQPad 8 and 9 driver compiles it too.
   /// </summary>
   public static partial class LLBLWinformHelper
   {

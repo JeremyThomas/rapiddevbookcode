@@ -38,9 +38,11 @@ Only from 5.3. Expect 111 passed. It runs the .NET Standard build of the models 
 - Each file compares its results with expected values. Some differ by LLBLGen version: see the constants in `LPRunTest.cs`. They conflict when you merge 5.1 into 5.2; keep the 5.2 values.
 - Don't put the model DLLs in the same folder as another `LINQPad.exe`. `LPRun` then exits with 0 without running the query.
 
-## LINQPad 9 driver
+## LINQPad 8 and 9 driver
 
-Only from 5.3. Expect 37 passed. `LPRunTest` in `AW.LLBLGen.LINQPad9Driver.Tests` runs the same queries as the one for LINQPad 5, through `LPRun9.exe`. The other classes don't need LINQPad.
+Only from 5.3. Expect 55 passed, or 37 passed and 18 skipped without LINQPad 8. `LPRun8Test` and `LPRun9Test` in `AW.LLBLGen.LINQPadDriver.NetCore.Tests` run the same queries as the tests for LINQPad 5, which are in `LPRunTest`. The other classes don't need LINQPad.
 
-- `ArrayContains.linq` checks that `Contains` on an array works. See [linqpad-driver.md](linqpad-driver.md#linqpad-9).
+- LINQPad 8 can be the [portable version](https://www.linqpad.net/LINQPad8.aspx). Set the environment variable `LINQPad8Folder` to its folder. `LINQPad9Folder` does the same for LINQPad 9.
+- The tests are on .NET 9, the last that LINQPad 8 can load.
+- `ArrayContains.linq` checks that `Contains` on an array works. See [linqpad-driver.md](linqpad-driver.md#linqpad-8-and-9).
 - `LPRun9` can't run LINQPad's own Schema Explorer code or show SQL or a grid, so `Schema.linq`, `SqlTranslation.linq` and `SaveChanges.linq` call the driver directly. `Controls.linq` makes the driver's controls, but gets the data written. Look at those in LINQPad itself when you change them.
