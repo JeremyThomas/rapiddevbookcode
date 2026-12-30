@@ -43,5 +43,6 @@ Only from 5.3. `AW.LLBLGen.LINQPad9Driver` is a separate driver on .NET 8, for m
 - **Don't ship `SD.LLBLGen.Pro.DQE.SqlServer.dll`.** LINQPad then used it with the 5.12 runtime of a model, and the SQL had `LIMIT` in it. The driver loads the one beside the model, with its full path, as the name alone can give null.
 - The runtime reads no config file on .NET. `LLBLGenConfigurator` gives it the settings, through reflection because the type is in the DQE.
 - From LLBLGen 5.7 the driver leaves `AW.Helper.LLBL` out of queries, so that `With` isn't ambiguous.
+- C# 14 chooses `MemoryExtensions.Contains` for `array.Contains(x)`, and LLBLGen before 5.12.2 then throws a `NotSupportedException`. The driver gives queries its own `Contains` for arrays (`ArrayExtensions`), which C# prefers. LLBLGen only looks at the name of the method, so it makes an `IN` of it. Other code in C# 14 still has the problem: use a `List` or `Enumerable.Contains` there.
 - `LINQPad.Reference` only has reference assemblies. A unit test can't use a type that derives from or has LINQPad's types, so test those through `LPRun9`.
 - In the dialog, bind a `ComboBox` to `SelectedValue`. With `SelectedItem` it can show nothing although it has an item.
