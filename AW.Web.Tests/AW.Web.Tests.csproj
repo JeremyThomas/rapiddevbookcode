@@ -6,6 +6,9 @@
     <Compile Include="..\Ancillary\GlobalAssemblyVersion.cs">
       <Link>Properties\GlobalAssemblyVersion.cs</Link>
     </Compile>
+    <Compile Include="..\AW.Test.Helper\NorthwindDatabase.cs">
+      <Link>Properties\NorthwindDatabase.cs</Link>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Net.Http" />

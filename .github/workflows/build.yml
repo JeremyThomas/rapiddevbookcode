@@ -35,7 +35,7 @@ jobs:
 
       # Before the build, as LocalDB can take minutes to start on a runner that is busy, and sometimes fails
       # (https://github.com/actions/runner-images/issues/8164). Windows PowerShell has the SqlClient that this uses
-      - name: Start LocalDB with Northwind
+      - name: Start LocalDB
         shell: powershell
         timeout-minutes: 15
         run: |
@@ -48,25 +48,15 @@ jobs:
             Start-Sleep -Seconds 10
           }
           # LocalDB doesn't get the administrator rights of the runner's user, so that user needs access of its own to the folders with
-          # the databases. WcfHostTests makes a copy below AW.Web.Tests
-          $folder = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'Northwind') | Select-Object -ExpandProperty FullName
-          icacls $folder
+          # the databases. The tests make their Northwind in Databases\Local, and WcfHostTests makes a copy of that below AW.Web.Tests
           $user = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-          foreach ($path in $folder, 'AW.Web.Tests') {
+          foreach ($path in 'Databases', 'AW.Web.Tests') {
             icacls $path /grant "*${user}:(OI)(CI)F" /Q
             if ($LASTEXITCODE -ne 0) { throw "No access to $path." }
           }
-          $file = Join-Path $folder 'Northwind.mdf'
-          Copy-Item Databases\NORTHWND.MDF $file
-          Set-ItemProperty $file IsReadOnly $false
           $connection = New-Object System.Data.SqlClient.SqlConnection 'Data Source=(localdb)\MSSQLLocalDB;Integrated Security=True;Connect Timeout=60'
           $connection.Open()
-          $command = $connection.CreateCommand()
-          $command.CommandTimeout = 180
-          $command.CommandText = "CREATE DATABASE Northwind ON (FILENAME = '$file') FOR ATTACH_REBUILD_LOG"
-          $command.ExecuteNonQuery() | Out-Null
-          $command.CommandText = 'SELECT CONCAT(CONVERT(varchar(20), SERVERPROPERTY(''ProductVersion'')), '', '', COUNT(*), '' customers'') FROM Northwind.dbo.Customers'
-          $command.ExecuteScalar()
+          $connection.ServerVersion
           $connection.Close()
 
       - name: Restore
