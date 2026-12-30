@@ -34,3 +34,14 @@ In the connection dialog, refer to runtime types by name. LINQPad uses that clas
 In a query, LINQPad uses the `AW.Helper` DLLs beside the model, not the driver's. So the driver can't call a helper method that an older model's copy lacks.
 
 The model's folder must also have the LLBLGen runtime. The output folder of a .NET Standard class library doesn't, so choose the model in the output folder of an application or test project that uses it.
+
+## LINQPad 9
+
+Only from 5.3. `AW.LLBLGen.LINQPad9Driver` is a separate driver on .NET 8, for models of LLBLGen 5.3 and later. It compiles some files of the LINQPad 5 driver too, so a change to those needs the tests of both. The rules for members that differ between versions apply here as well, but the ones about the runtime don't:
+
+- **Ship `SD.LLBLGen.Pro.ORMSupportClasses.dll` with it.** LINQPad 9 uses the highest version of each assembly, so a newer model gets its own.
+- **Don't ship `SD.LLBLGen.Pro.DQE.SqlServer.dll`.** LINQPad then used it with the 5.12 runtime of a model, and the SQL had `LIMIT` in it. The driver loads the one beside the model, with its full path, as the name alone can give null.
+- The runtime reads no config file on .NET. `LLBLGenConfigurator` gives it the settings, through reflection because the type is in the DQE.
+- From LLBLGen 5.7 the driver leaves `AW.Helper.LLBL` out of queries, so that `With` isn't ambiguous.
+- `LINQPad.Reference` only has reference assemblies. A unit test can't use a type that derives from or has LINQPad's types, so test those through `LPRun9`.
+- In the dialog, bind a `ComboBox` to `SelectedValue`. With `SelectedItem` it can show nothing although it has an item.
