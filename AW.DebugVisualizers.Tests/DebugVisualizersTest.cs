@@ -160,12 +160,6 @@ namespace AW.DebugVisualizers.Tests
     // [ClassCleanup()]
     // public static void MyClassCleanup() { }
     //
-    [AssemblyInitialize]
-    public static void TestsInitialize(TestContext testContext)
-    {
-      NorthwindDatabase.SetDataDirectory();
-    }
-
     //Use TestInitialize to run code before running each test
     [TestInitialize]
     public void MyTestInitialize()
