@@ -10,7 +10,7 @@ using System.Data;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Linq.Dynamic;
+using System.Linq.Dynamic.Core;
 using System.Runtime.Serialization;
 using System.Xml;
 using System.Xml.Schema;

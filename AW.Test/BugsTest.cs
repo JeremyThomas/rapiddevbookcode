@@ -1,5 +1,5 @@
 using System.Linq;
-using System.Linq.Dynamic;
+using System.Linq.Dynamic.Core;
 using AW.Data;
 using AW.Data.EntityClasses;
 using AW.Data.Linq;

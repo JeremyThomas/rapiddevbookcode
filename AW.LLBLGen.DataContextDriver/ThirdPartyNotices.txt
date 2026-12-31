@@ -27,10 +27,6 @@ CSScriptLibrary.dll
     MIT licence. Copyright (c) 2018 oleg-shilo
     https://github.com/oleg-shilo/cs-script
 
-Dynamic.dll
-    Microsoft Public License (Ms-PL)
-    The Dynamic LINQ sample by Microsoft. https://www.nuget.org/packages/DynamicQuery/
-
 FastColoredTextBox.dll
     GNU Lesser General Public License, version 3 (LGPLv3)
     Copyright (C) Pavel Torgashov, 2011-2016
@@ -71,6 +67,10 @@ ObjectListView.dll
 Serilog.dll
     Apache License 2.0
     https://github.com/serilog/serilog
+
+System.Linq.Dynamic.Core.dll
+    Apache License 2.0
+    https://github.com/zzzprojects/System.Linq.Dynamic.Core
 
 
 ================================================================================

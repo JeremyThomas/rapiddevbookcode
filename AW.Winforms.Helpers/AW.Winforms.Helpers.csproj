@@ -79,7 +79,7 @@
          The LINQPad driver deploys everything in its output folder. -->
     <PackageReference Include="CS-Script.bin" PrivateAssets="all" />
     <PackageReference Include="DataConnectionDialog" />
-    <PackageReference Include="DynamicQuery" />
+    <PackageReference Include="System.Linq.Dynamic.Core" />
     <PackageReference Include="FCTB" />
     <!-- Only needed for CS-Script's Roslyn engine, which isn't used -->
     <PackageReference Include="Microsoft.CodeAnalysis.Common;Microsoft.CodeAnalysis.CSharp;Microsoft.CodeAnalysis.CSharp.Scripting;Microsoft.CodeAnalysis.Scripting.Common;System.Collections.Immutable" PrivateAssets="all" ExcludeAssets="all" />
