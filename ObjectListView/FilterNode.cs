@@ -195,6 +195,20 @@ namespace JesseJohnston
         }
       }
 
+      /// <summary>
+      ///   Creates a term from text that was in quotes, so that it is never an operator or a paren.
+      /// </summary>
+      public static Token FromQuotedText(string text)
+      {
+        return new Token(text, TokenType.Term);
+      }
+
+      private Token(string term, TokenType type)
+      {
+        this.term = term;
+        this.type = type;
+      }
+
       public Token(LogicalOperator condition)
       {
         type = TokenType.Condition;
@@ -217,6 +231,24 @@ namespace JesseJohnston
       {
         type = TokenType.ResolvedNode;
         this.node = node;
+      }
+    }
+
+    [DebuggerDisplay("{Text}")]
+    private class Part
+    {
+      public readonly string Text;
+      public readonly bool Quoted;
+
+      public Part(string text, bool quoted = false)
+      {
+        Text = text;
+        Quoted = quoted;
+      }
+
+      public bool Is(string keyword)
+      {
+        return !Quoted && string.Equals(Text, keyword, StringComparison.OrdinalIgnoreCase);
       }
     }
 
@@ -268,9 +300,11 @@ namespace JesseJohnston
 
         // Parse into tokens that are either operators, terms or a paren.
         Token prevToken = null;
-        Token prevRelationalToken = null;
         var parenCount = 0;
         var skipnext = false;
+        var converting = false;
+        var inList = false;
+        var negated = false;
 
         foreach (var part in parts)
         {
@@ -280,11 +314,44 @@ namespace JesseJohnston
             continue;
           }
 
-          if (part == "Convert" || part == "System.String")
+          // Convert([Name], System.String), with or without quotes around the type, is the same as [Name].
+          if (!part.Quoted && part.Text == "Convert" || converting && part.Text == "System.String")
           {
+            converting = !converting;
             skipnext = true;
             continue;
           }
+
+          if (part.Quoted || inList && !part.Is(")"))
+          {
+            if (negated || !inList && prevToken != null && prevToken.Type != TokenType.Condition && prevToken.Type != TokenType.Relation && prevToken.Type != TokenType.OpenParen)
+              throw new ArgumentException("An expression term must be preceded by an operator or opening paren.", "expression");
+            prevToken = Token.FromQuotedText(part.Text);
+            tokens.Add(prevToken);
+            continue;
+          }
+
+          // LIKE and NOT are only operators after a term, as they can also be a name or a value.
+          if (prevToken != null && prevToken.Type == TokenType.Term)
+          {
+            if (!negated && part.Is("NOT"))
+            {
+              negated = true;
+              continue;
+            }
+
+            if (part.Is("LIKE"))
+            {
+              prevToken = new Token(negated ? RelationalOperator.NotLike : RelationalOperator.Like);
+              negated = false;
+              tokens.Add(prevToken);
+              continue;
+            }
+          }
+
+          if (negated)
+            throw new ArgumentException("NOT must be followed by LIKE.", "expression");
+
           Token t = null;
 
           // Because a condition could also be the rvalue of a relation (e.g. State = OR), evaluate as a condition
@@ -292,7 +359,7 @@ namespace JesseJohnston
           if (prevToken == null || prevToken.Type != TokenType.Relation)
             foreach (var pair in logicalOps)
             {
-              if (string.Compare(part, pair.Key, true) == 0)
+              if (part.Is(pair.Key))
               {
                 if (prevToken == null || (prevToken.Type != TokenType.Term && prevToken.Type != TokenType.CloseParen))
                   throw new ArgumentException("An operator must be preceded by an expression term or closing paren.", "expression");
@@ -304,25 +371,25 @@ namespace JesseJohnston
           if (t == null)
             foreach (var pair in relationalOps)
             {
-              if (string.Compare(part, pair.Key, true) == 0)
+              if (part.Is(pair.Key))
               {
                 if (prevToken == null || prevToken.Type != TokenType.Term)
                   throw new ArgumentException("An operator must be preceded by an expression term.", "expression");
                 t = new Token(pair.Value);
-                prevRelationalToken = t;
                 break;
               }
             }
 
           if (t == null)
           {
-            if (part == "(")
+            if (part.Is("("))
             {
               if (prevToken != null && prevToken.Type != TokenType.Condition && prevToken.Type != TokenType.Relation && prevToken.Type != TokenType.OpenParen)
                 throw new ArgumentException("An opening paren must be preceded by an operator or an opening paren.", "expression");
               parenCount++;
+              inList = prevToken != null && prevToken.Type == TokenType.Relation && prevToken.Relation == RelationalOperator.In;
             }
-            else if (part == ")")
+            else if (part.Is(")"))
             {
               if (prevToken == null)
                 throw new ArgumentException("A closing paren must be preceded by an expression term or a closing or opening paren.", "expression");
@@ -336,12 +403,12 @@ namespace JesseJohnston
               if (parenCount == 0)
                 throw new ArgumentException("Unbalanced parentheses.", "expression");
               parenCount--;
+              inList = false;
             }
             else if (prevToken != null && prevToken.Type != TokenType.Condition && prevToken.Type != TokenType.Relation && prevToken.Type != TokenType.OpenParen)
-              if (prevRelationalToken == null || prevRelationalToken.Relation != RelationalOperator.In)
-                throw new ArgumentException("An expression term must be preceded by an operator or opening paren.", "expression");
+              throw new ArgumentException("An expression term must be preceded by an operator or opening paren.", "expression");
 
-            t = new Token(part);
+            t = new Token(part.Text);
           }
 
           tokens.Add(t);
@@ -349,6 +416,8 @@ namespace JesseJohnston
         }
 
         // The expression must end with a term or a closing paren.
+        if (negated)
+          throw new ArgumentException("NOT must be followed by LIKE.", "expression");
         var last = tokens[tokens.Count - 1];
         if (last.Type != TokenType.Term && last.Type != TokenType.CloseParen)
           throw new ArgumentException("An expression must end in an expression term or a closing paren.", "expression");
@@ -368,9 +437,9 @@ namespace JesseJohnston
           throw new ArgumentException("An expression must contain at least two terms and a relational operator.", "expression");
       }
 
-      private static ICollection<string> ExtractTokens(string expression, IEnumerable<char> delimiters, IEnumerable<char> delimitersIncludedAsTokens, IEnumerable<char> quotes)
+      private static ICollection<Part> ExtractTokens(string expression, IEnumerable<char> delimiters, IEnumerable<char> delimitersIncludedAsTokens, IEnumerable<char> quotes)
       {
-        var tokens = new List<string>();
+        var tokens = new List<Part>();
         var delims = new List<char>(delimiters); // delimiters
         var delimTokens = new List<char>(delimitersIncludedAsTokens); // delimiters which are also tokens
         var quoteChars = new List<char>(quotes);
@@ -394,15 +463,21 @@ namespace JesseJohnston
           if (i == expression.Length - 1) // Remainder of string (not ending in a delimiter)
           {
             if (inQuote && c == prevQuote)
-              tokens.Add(expression.Substring(tokenStart, i - tokenStart));
+              tokens.Add(UnQuote(expression.Substring(tokenStart, i - tokenStart), prevQuote));
+            else if (inQuote) // The closing quote is missing
+              tokens.Add(UnQuote(expression.Substring(tokenStart), prevQuote));
             else if (!delims.Contains(c) || delimTokens.Contains(c))
+            {
               if (tokenStart == i || !delims.Contains(c))
-                tokens.Add(expression.Substring(tokenStart));
+                tokens.Add(new Part(expression.Substring(tokenStart)));
               else
               {
-                tokens.Add(expression.Substring(tokenStart, i - tokenStart));
-                tokens.Add(c.ToString());
+                tokens.Add(new Part(expression.Substring(tokenStart, i - tokenStart)));
+                tokens.Add(new Part(c.ToString()));
               }
+            }
+            else if (i > tokenStart) // The last term is in brackets
+              tokens.Add(new Part(expression.Substring(tokenStart, i - tokenStart)));
           }
           else if (quoteChars.Contains(c)) // Quote found
             if (inQuote)
@@ -427,16 +502,7 @@ namespace JesseJohnston
                   {
                     tokenEnd = i;
 
-                    if (tokenEnd > tokenStart) // Non-empty?{
-                    {
-                      var substring = expression.Substring(tokenStart, tokenEnd - tokenStart);
-                      foreach (var quote in quotes)
-                      {
-                        var quoteAsString = quote.ToString();
-                        substring = substring.Replace(quoteAsString + quoteAsString, quoteAsString);
-                      }
-                      tokens.Add(substring);
-                    }
+                    tokens.Add(UnQuote(expression.Substring(tokenStart, tokenEnd - tokenStart), c));
 
                     tokenStart = i + 1; // Start parsing the next token
                   }
@@ -454,10 +520,10 @@ namespace JesseJohnston
             tokenEnd = i;
 
             if (tokenEnd > tokenStart) // Non-empty?
-              tokens.Add(expression.Substring(tokenStart, tokenEnd - tokenStart));
+              tokens.Add(new Part(expression.Substring(tokenStart, tokenEnd - tokenStart)));
 
             if (delimTokens.Contains(c)) // If the delimiter is also a token, add it to the token list
-              tokens.Add(new string(c, 1));
+              tokens.Add(new Part(new string(c, 1)));
 
             tokenStart = i + 1; // Start parsing the next token
           }
@@ -469,14 +535,14 @@ namespace JesseJohnston
         var tokensRemoved = 0;
         for (var j = 0; j < tokenArray.Length; j++)
         {
-          var token = tokenArray[j];
+          var token = tokenArray[j].Quoted ? "" : tokenArray[j].Text;
           var compoundToken = prevToken + token;
-          if (multiCharRelationalOps.Contains(compoundToken))
+          if (prevToken != "" && multiCharRelationalOps.Contains(compoundToken))
           {
             var newPosition = j - 1 - tokensRemoved;
             tokens.RemoveAt(newPosition);
             tokens.RemoveAt(newPosition);
-            tokens.Insert(newPosition, compoundToken);
+            tokens.Insert(newPosition, new Part(compoundToken));
             tokensRemoved++;
           }
 
@@ -484,6 +550,15 @@ namespace JesseJohnston
         }
 
         return tokens;
+      }
+
+      /// <summary>
+      ///   Creates a part from the text between two quotes, in which the quote itself is doubled.
+      /// </summary>
+      private static Part UnQuote(string text, char quote)
+      {
+        var quoteAsString = quote.ToString();
+        return new Part(text.Replace(quoteAsString + quoteAsString, quoteAsString), true);
       }
 
       #region IEnumerable<Token> Members
@@ -625,15 +700,7 @@ namespace JesseJohnston
 
             tokens.Insert(index, new Token(expr));
 
-            // Remove parentheses surrounding a resolved expression.
-            if (evaluationIndex - 2 > -1 && tokens[evaluationIndex - 2].Type == TokenType.OpenParen &&
-                evaluationIndex < tokens.Count && tokens[evaluationIndex].Type == TokenType.CloseParen)
-            {
-              // New resolved expression is now at evaluationIndex - 1.
-              tokens.RemoveAt(evaluationIndex - 2);
-              // New resolved expression is now at evaluationIndex - 2.
-              tokens.RemoveAt(index);
-            }
+            RemoveSurroundingParentheses(tokens, index);
           }
           else
           {
@@ -646,15 +713,7 @@ namespace JesseJohnston
 
             tokens.Insert(index, new Token(expr));
 
-            // Remove parentheses surrounding a resolved expression.
-            if (evaluationIndex - 2 > -1 && tokens[evaluationIndex - 2].Type == TokenType.OpenParen &&
-                evaluationIndex < tokens.Count && tokens[evaluationIndex].Type == TokenType.CloseParen)
-            {
-              // New resolved expression is now at evaluationIndex - 1.
-              tokens.RemoveAt(evaluationIndex - 2);
-              // New resolved expression is now at evaluationIndex - 2.
-              tokens.RemoveAt(index);
-            }
+            RemoveSurroundingParentheses(tokens, index);
           }
         }
         else
@@ -724,15 +783,7 @@ namespace JesseJohnston
 
           tokens.Insert(evaluationIndex - 1, new Token(node));
 
-          // Remove parentheses surrounding a resolved node.
-          if (evaluationIndex - 2 > -1 && tokens[evaluationIndex - 2].Type == TokenType.OpenParen &&
-              evaluationIndex < tokens.Count && tokens[evaluationIndex].Type == TokenType.CloseParen)
-          {
-            // New resolved node is now at evaluationIndex - 1.
-            tokens.RemoveAt(evaluationIndex - 2);
-            // New resolved node is now at evaluationIndex - 2.
-            tokens.RemoveAt(evaluationIndex - 1);
-          }
+          RemoveSurroundingParentheses(tokens, evaluationIndex - 1);
         }
         else
           break;
@@ -740,6 +791,20 @@ namespace JesseJohnston
 
       // The token list should now contain a single FilterNode.
       return tokens[0].ResolvedNode;
+    }
+
+    /// <summary>
+    ///   Removes all the parentheses directly around a resolved expression or node.
+    /// </summary>
+    private static void RemoveSurroundingParentheses(IList<Token> tokens, int index)
+    {
+      while (index > 0 && tokens[index - 1].Type == TokenType.OpenParen &&
+             index + 1 < tokens.Count && tokens[index + 1].Type == TokenType.CloseParen)
+      {
+        tokens.RemoveAt(index + 1);
+        tokens.RemoveAt(index - 1);
+        index--;
+      }
     }
 
     /// <summary>

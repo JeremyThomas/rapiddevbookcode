@@ -156,12 +156,19 @@ namespace LINQPad
       var outputPanel = PanelManager.DisplayControl(control, TrimTitle(panelTitle));
       outputPanel.ToolTip = panelTitle;
 #else
-      // LINQPad.Reference doesn't have PanelManager, but Dump gives a control its own panel too.
       // LPRun has no window, and would write the properties of the control
       if (Util.HostWindowHandle == IntPtr.Zero)
+      {
         o.Dump();
-      else
+        return;
+      }
+      // LINQPad.Reference doesn't have PanelManager. Dump gives a control its own panel too, but not when LINQPad's
+      // grid button is on: it then shows the properties of the control in a grid
+      var displayControl = Type.GetType("LINQPad.PanelManager, LINQPad.Runtime.UI")?.GetMethod("DisplayControl", new[] {typeof (Control), typeof (string)});
+      if (displayControl == null)
         control.Dump(TrimTitle(panelTitle));
+      else
+        displayControl.Invoke(null, new object[] {control, TrimTitle(panelTitle)});
 #endif
     }
 
