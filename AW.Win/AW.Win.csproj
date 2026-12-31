@@ -55,7 +55,6 @@
     <Reference Include="System.Data.DataSetExtensions" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DynamicQuery" />
     <PackageReference Include="SD.LLBLGen.Pro.DQE.SqlServer" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
     <PackageReference Include="SD.Tools.Algorithmia" />

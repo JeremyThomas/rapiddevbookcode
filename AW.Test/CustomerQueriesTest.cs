@@ -1,5 +1,5 @@
 using System.Linq;
-using System.Linq.Dynamic;
+using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using AW.Data.Queries;
 using AW.Data.ViewModels;

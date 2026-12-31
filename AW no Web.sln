@@ -57,24 +57,11 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Licenses", "Licenses", "{F15CB949-7617-4315-BC90-9A4A94633C86}"
 	ProjectSection(SolutionItems) = preProject
 		Documentation\AdvancedDataGridView MPL License.txt = Documentation\AdvancedDataGridView MPL License.txt
-		Documentation\DynamicQueryable-CSharpSamples MPL License.txt = Documentation\DynamicQueryable-CSharpSamples MPL License.txt
-		Documentation\Hawkeye MPL License.txt = Documentation\Hawkeye MPL License.txt
 		Documentation\llblgenlinqpad - New BSD License.txt = Documentation\llblgenlinqpad - New BSD License.txt
 		Documentation\NUnitForms BSD License.txt = Documentation\NUnitForms BSD License.txt
 		Documentation\ObjectListView MIT License.txt = Documentation\ObjectListView MIT License.txt
 		Documentation\PropertyGridEx CPOL License.html = Documentation\PropertyGridEx CPOL License.html
 		Documentation\TextBox TraceListener MIT License.txt = Documentation\TextBox TraceListener MIT License.txt
-	EndProjectSection
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Hawkeye", "Hawkeye", "{A951B179-B81E-42E2-81CD-242D8E1D278D}"
-	ProjectSection(SolutionItems) = preProject
-		Lib\ACorns.Hawkeye.Core.dll = Lib\ACorns.Hawkeye.Core.dll
-		Lib\ACorns.Hawkeye.Core.pdb = Lib\ACorns.Hawkeye.Core.pdb
-		Lib\ACorns.Hawkeye.CoreUI.dll = Lib\ACorns.Hawkeye.CoreUI.dll
-		Lib\ACorns.Hawkeye.CoreUI.pdb = Lib\ACorns.Hawkeye.CoreUI.pdb
-		Lib\ACorns.Hawkeye.Injector.dll = Lib\ACorns.Hawkeye.Injector.dll
-		Lib\ACorns.Hawkeye.Injector.pdb = Lib\ACorns.Hawkeye.Injector.pdb
-		Lib\ACorns.PropertyGridExtender.dll = Lib\ACorns.PropertyGridExtender.dll
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "packages", "packages", "{E041D28F-1794-4FD2-8CB5-034464537EAF}"
@@ -103,7 +90,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "KorzhEasyQuery", "KorzhEasy
 	ProjectSection(SolutionItems) = preProject
 		Lib\KorzhEasyQuery\Korzh.EasyQuery.Db.NET45.dll = Lib\KorzhEasyQuery\Korzh.EasyQuery.Db.NET45.dll
 		Lib\KorzhEasyQuery\Korzh.EasyQuery.NET45.dll = Lib\KorzhEasyQuery\Korzh.EasyQuery.NET45.dll
-		Lib\KorzhEasyQuery\Korzh.EasyQuery.WebControls.NET45.dll = Lib\KorzhEasyQuery\Korzh.EasyQuery.WebControls.NET45.dll
 		Lib\KorzhEasyQuery\Korzh.EasyQuery.WinControls.NET45.dll = Lib\KorzhEasyQuery\Korzh.EasyQuery.WinControls.NET45.dll
 		Lib\KorzhEasyQuery\Korzh.Utils.Db.NET45.dll = Lib\KorzhEasyQuery\Korzh.Utils.Db.NET45.dll
 	EndProjectSection
@@ -650,7 +636,6 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{A951B179-B81E-42E2-81CD-242D8E1D278D} = {BDC4C511-A2CA-4CCC-9960-748D511B5BAC}
 		{23799F0F-BB39-4943-92D9-5356321F4A53} = {BDC4C511-A2CA-4CCC-9960-748D511B5BAC}
 		{FFC5B55E-9157-4CE6-81BD-E593E4C08422} = {0A1DF75C-9F0C-4B2E-BD03-316671ED8146}
 		{D8041984-1823-4672-9B6E-3E99AB6A3A7A} = {0A1DF75C-9F0C-4B2E-BD03-316671ED8146}

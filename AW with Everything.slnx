@@ -62,26 +62,14 @@
     <File Path="Lib/SD.LLBLGen.Pro.ODataSupportClasses.dll" />
     <File Path="Lib/SD.LLBLGen.Pro.ODataSupportClasses.pdb" />
   </Folder>
-  <Folder Name="/Lib/Hawkeye/">
-    <File Path="Lib/ACorns.Hawkeye.Core.dll" />
-    <File Path="Lib/ACorns.Hawkeye.Core.pdb" />
-    <File Path="Lib/ACorns.Hawkeye.CoreUI.dll" />
-    <File Path="Lib/ACorns.Hawkeye.CoreUI.pdb" />
-    <File Path="Lib/ACorns.Hawkeye.Injector.dll" />
-    <File Path="Lib/ACorns.Hawkeye.Injector.pdb" />
-    <File Path="Lib/ACorns.PropertyGridExtender.dll" />
-  </Folder>
   <Folder Name="/Lib/KorzhEasyQuery/">
     <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.Db.NET45.dll" />
     <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.NET45.dll" />
-    <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.WebControls.NET45.dll" />
     <File Path="Lib/KorzhEasyQuery/Korzh.EasyQuery.WinControls.NET45.dll" />
     <File Path="Lib/KorzhEasyQuery/Korzh.Utils.Db.NET45.dll" />
   </Folder>
   <Folder Name="/Licenses/">
     <File Path="Documentation/AdvancedDataGridView MPL License.txt" />
-    <File Path="Documentation/DynamicQueryable-CSharpSamples MPL License.txt" />
-    <File Path="Documentation/Hawkeye MPL License.txt" />
     <File Path="Documentation/llblgenlinqpad - New BSD License.txt" />
     <File Path="Documentation/NUnitForms BSD License.txt" />
     <File Path="Documentation/ObjectListView MIT License.txt" />
