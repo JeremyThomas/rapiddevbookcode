@@ -155,7 +155,8 @@ namespace AW.LLBLGen.LINQPadDriver.NetCore.Tests
         "  \"Id\": 3,",
         "  \"ParentId\": 1,",
         "  \"Name\": \"Inspected\"",
-        "}");
+        "}",
+        "True");
     }
 
     [TestMethod, TestCategory("LINQPad")]
