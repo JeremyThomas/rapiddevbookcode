@@ -2,6 +2,8 @@
 using System.Windows.Forms;
 using AW.Test.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using NUnit.WinForms.Exceptions;
+using NUnit.WinForms.Testers;
 
 namespace AW.Tests
 {
@@ -51,6 +53,13 @@ namespace AW.Tests
     {
       ModalFormHandler = Handler;
       _dataGridViewTestForm.ShowDialog();
+    }
+
+    [TestMethod]
+    public void VerifyFailsWhenExpectedModalIsNotShown()
+    {
+      ModalFormHandler = Handler;
+      Assert.ThrowsExactly<FormsTestAssertionException>(Verify);
     }
 
     private static void Handler(string name, IntPtr hWnd, Form form)

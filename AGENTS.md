@@ -35,7 +35,6 @@ The projects in the solutions are SDK-style:
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
 - `AW.Business` is old-style and in no solution, so nothing builds it.
-- `Lib/Test/NUnitForms.dll` is a modified build. Its source was in `nunitforms`, which is only in the Git history since December 2026.
 
 Before you change a model, regenerate code, move to another LLBLGen version or write an LLBLGen query, read the skill in `.claude/skills/llblgen`.
 

@@ -12,16 +12,13 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="NUnitForms">
-      <HintPath>..\Lib\Test\NUnitForms.dll</HintPath>
-    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.DirectoryServices" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MSTest.TestFramework" />
-    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit.WinForms" />
     <PackageReference Include="SD.LLBLGen.Pro.ORMSupportClasses" />
   </ItemGroup>
   <ItemGroup>
