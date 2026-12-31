@@ -14,7 +14,6 @@
     <PackageVersion Include="ConsoleAppLauncher" Version="2.0.0" />
     <PackageVersion Include="CS-Script.bin" Version="3.30.5.1" />
     <PackageVersion Include="DataConnectionDialog" Version="1.2" />
-    <PackageVersion Include="DynamicQuery" Version="1.0" />
     <PackageVersion Include="fasterflect" Version="3.0.0" />
     <PackageVersion Include="FCTB" Version="2.16.24" />
     <!-- Version 8 needs a paid licence for commercial use -->
@@ -60,5 +59,6 @@
     <PackageVersion Include="Serilog.Sinks.TextWriter" Version="2.1.0" />
     <PackageVersion Include="Serilog.Sinks.Trace" Version="3.0.0" />
     <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
+    <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.8.2" />
   </ItemGroup>
 </Project>

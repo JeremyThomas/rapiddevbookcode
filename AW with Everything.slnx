@@ -70,7 +70,6 @@
   </Folder>
   <Folder Name="/Licenses/">
     <File Path="Documentation/AdvancedDataGridView MPL License.txt" />
-    <File Path="Documentation/DynamicQueryable-CSharpSamples MPL License.txt" />
     <File Path="Documentation/llblgenlinqpad - New BSD License.txt" />
     <File Path="Documentation/NUnitForms BSD License.txt" />
     <File Path="Documentation/ObjectListView MIT License.txt" />
