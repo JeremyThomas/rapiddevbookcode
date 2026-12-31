@@ -91,5 +91,6 @@ It runs the DLLs one at a time and only fails for a test that isn't a known fail
 
 - `/Ancillary` is ignored by Git, but files in it are tracked. Add a new one with `git add -f`.
 - `Lib/AdvancedDataGridView.dll` is a custom signed build. Don't replace it with the NuGet package, which only the .NET build uses.
+- `Lib/README.md` says why each DLL in `Lib` is there. Read it before you replace one with a package, and EasyQuery in particular.
 - Keep a file's line endings. Some project files have mixed ones, so use `sed -b` on Windows.
 - This repository is public: no passwords, private server names or code from an employer.
