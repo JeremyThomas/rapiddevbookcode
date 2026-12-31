@@ -44,6 +44,7 @@
     <PackageVersion Include="MSTest.TestAdapter" Version="4.5.3" />
     <PackageVersion Include="MSTest.TestFramework" Version="4.5.3" />
     <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit.WinForms" Version="4.2612.29" />
     <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
     <PackageVersion Include="ProLinq" Version="1.0.4" />
     <PackageVersion Include="ProLinq.Wcf" Version="1.0.6" />

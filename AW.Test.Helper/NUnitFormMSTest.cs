@@ -35,8 +35,11 @@ using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using NUnit.Extensions.Forms;
-using NUnit.Extensions.Forms.Util;
+using NUnit.WinForms;
+using NUnit.WinForms.Exceptions;
+using NUnit.WinForms.Finders;
+using NUnit.WinForms.Testers;
+using NUnit.WinForms.Util;
 
 namespace AW.Test.Helpers
 {
@@ -50,9 +53,8 @@ namespace AW.Test.Helpers
   ///   this class implements setup and teardown methods that clean up after your test.  Any forms that
   ///   are created and displayed during your test are cleaned up by the tear down method.  This base
   ///   class also provides easy access to keyboard and mouse controllers.  It has a method that allows
-  ///   you to set up a handler for modal dialog boxes.  It allows your tests to run on a separate
-  ///   (usually hidden) desktop so that they are faster and do not interfere with your normal desktop
-  ///   activity.  If you want custom setup and teardown behavior, you should override the virtual
+  ///   you to set up a handler for modal dialog boxes.  If you want custom setup and teardown behavior,
+  ///   you should override the virtual
   ///   Setup and TearDown methods.  Do not use the setup and teardown attributes in your child class.
   /// </remarks>
   public class NUnitFormMSTest
@@ -62,8 +64,6 @@ namespace AW.Test.Helpers
 
     private ModalFormTester _modal;
 
-    private Desktop _testDesktop;
-
     /// <summary>
     ///   True if the modal handlers for this test have been verified; else false.
     /// </summary>
@@ -72,40 +72,6 @@ namespace AW.Test.Helpers
     ///   that could break existing tests.
     /// </remarks>
     private bool _verified;
-
-    /// <summary>
-    ///   This property controls whether the separate hidden desktop is displayed for the duration of
-    ///   this test.  You will need to override and return true from this property if your test makes
-    ///   use of the keyboard or mouse controllers.  (The hidden desktop cannot accept user input.)  For
-    ///   tests that do not use the keyboard and mouse controller (most should not) you don't need to do
-    ///   anything with this.  The default behavior is fine.
-    /// </summary>
-    protected virtual bool DisplayHidden
-    {
-      get { return false; }
-    }
-
-    /// <summary>
-    ///   This property controls whether a separate desktop is used at all. Tests on the separate desktop
-    ///   are faster and safer (there is no danger of keyboard or mouse input going to your own separate
-    ///   running applications).  However, it fails on some systems; also, it is not possible to unlock
-    ///   by hand a blocked test (e.g. due to a modal form). In order to enable it, you can override
-    ///   this method from your test class to return true. Or you can set an environment variable called
-    ///   "UseHiddenDesktop" and set that to "true".
-    /// </summary>
-    protected virtual bool UseHidden
-    {
-      get
-      {
-        var useHiddenDesktop = Environment.GetEnvironmentVariable("UseHiddenDesktop");
-        if (useHiddenDesktop != null && useHiddenDesktop.ToUpper().Equals("TRUE"))
-        {
-          return true;
-        }
-        return false;
-      }
-    }
-
 
     /// <summary>
     ///   Records a single shot modal form handler. The handler receives as arguments the title of the window,
@@ -134,11 +100,6 @@ namespace AW.Test.Helpers
       if (!SystemInformation.UserInteractive)
       {
         IsUserInteractive.SetValue(null, true);
-      }
-
-      if (UseHidden)
-      {
-        _testDesktop = new Desktop("NUnitForms Test Desktop", DisplayHidden);
       }
 
       _modal = new ModalFormTester();
@@ -205,11 +166,6 @@ namespace AW.Test.Helpers
           }
 
           _modal.Dispose();
-
-          if (UseHidden)
-          {
-            _testDesktop.Dispose();
-          }
         }
       }
       finally
