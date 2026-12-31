@@ -13,5 +13,7 @@ namespace JesseJohnston
     LessEqual,
     In,
     Is,
+    Like,
+    NotLike,
   }
 }
