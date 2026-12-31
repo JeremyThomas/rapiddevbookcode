@@ -59,6 +59,7 @@
     </Project>
   </Folder>
   <Folder Name="/Lib/">
+    <File Path="Lib/README.md" />
     <File Path="Lib/SD.LLBLGen.Pro.ODataSupportClasses.dll" />
     <File Path="Lib/SD.LLBLGen.Pro.ODataSupportClasses.pdb" />
   </Folder>
