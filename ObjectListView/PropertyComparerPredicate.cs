@@ -7,10 +7,9 @@ namespace JesseJohnston
 {
   internal class PropertyComparerPredicate<T>
   {
-    private readonly T compareTo;
+    private readonly FilterValue<T> compareTo;
     private readonly PropertyDescriptor property;
     private readonly RelationalOperator op;
-    private readonly Comparer<T> comparer;
 
     public PropertyComparerPredicate(PropertyDescriptor property, string value, RelationalOperator op)
     {
@@ -21,14 +20,9 @@ namespace JesseJohnston
 
       this.property = property;
 
-      if (value == null)
-        compareTo = default(T);
-      else
-        compareTo = (T) property.Converter.ConvertFrom(value);
+      compareTo = value == null ? new FilterValue<T>(default(T)) : new FilterValue<T>(property.Converter, value);
 
       this.op = op;
-
-      comparer = Comparer<T>.Default;
     }
 
     public bool Matches(object item)
@@ -42,7 +36,7 @@ namespace JesseJohnston
       {
         var testValue = (T) property.GetValue(item);
 
-        var result = comparer.Compare(compareTo, testValue);
+        var result = compareTo.CompareTo(testValue);
 
         switch (op)
         {
@@ -76,8 +70,7 @@ namespace JesseJohnston
   internal class InComparerPredicate<T>
   {
     private readonly PropertyDescriptor property;
-    private readonly List<T> compareTo = new List<T>();
-    private readonly Comparer<T> comparer;
+    private readonly List<FilterValue<T>> compareTo = new List<FilterValue<T>>();
 
     public InComparerPredicate(PropertyDescriptor property, string value)
     {
@@ -87,24 +80,20 @@ namespace JesseJohnston
       this.property = property;
 
       if (value == null)
-        compareTo.Add(default(T));
+        compareTo.Add(new FilterValue<T>(default(T)));
       else
       {
-        comparer = Comparer<T>.Default;
         var values = ObjectListViewHelper.SplitCsvLine(value);
         if (values == null)
         {
           var compareTov = (T)property.Converter.ConvertFrom(null);
-          compareTo.Add(compareTov);
+          compareTo.Add(new FilterValue<T>(compareTov));
         }
         else
           foreach (var s in values)
           {
             if (!string.IsNullOrEmpty(s))
-            {
-              var compareTov = (T) property.Converter.ConvertFrom(s);
-              compareTo.Add(compareTov);
-            }
+              compareTo.Add(new FilterValue<T>(property.Converter, s));
           }
       }
     }
@@ -121,7 +110,7 @@ namespace JesseJohnston
         var testValue = (T)property.GetValue(item);
         foreach (var compareTov in compareTo)
         {
-          var result = comparer.Compare(compareTov, testValue);
+          var result = compareTov.CompareTo(testValue);
           if (result == 0)
             return true;
         }
