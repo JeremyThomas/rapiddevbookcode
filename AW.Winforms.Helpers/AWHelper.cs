@@ -6,7 +6,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Linq.Dynamic;
+using System.Linq.Dynamic.Core;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using AW.Helper;

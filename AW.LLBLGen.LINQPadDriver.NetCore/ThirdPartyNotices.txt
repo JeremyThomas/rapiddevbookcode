@@ -23,10 +23,6 @@ AdvancedDataGridView.dll
     Microsoft Public License (Ms-PL). Copyright (c) Davide Gironi, 2013
     https://github.com/davidegironi/advanceddatagridview
 
-Dynamic.dll
-    Microsoft Public License (Ms-PL)
-    The Dynamic LINQ sample by Microsoft. https://www.nuget.org/packages/DynamicQuery/
-
 Fasterflect.dll
     Apache License 2.0
     https://github.com/buunguyen/fasterflect
@@ -42,6 +38,10 @@ ObjectListView.dll
 Serilog.dll
     Apache License 2.0
     https://github.com/serilog/serilog
+
+System.Linq.Dynamic.Core.dll
+    Apache License 2.0
+    https://github.com/zzzprojects/System.Linq.Dynamic.Core
 
 System.Configuration.ConfigurationManager.dll, System.Data.OleDb.dll, System.Data.SqlClient.dll,
 System.Diagnostics.EventLog.dll, System.Diagnostics.EventLog.Messages.dll, System.Diagnostics.PerformanceCounter.dll

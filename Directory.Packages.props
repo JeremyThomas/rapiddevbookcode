@@ -16,7 +16,6 @@
     <PackageVersion Include="DataConnectionDialog" Version="1.2" />
     <!-- For .NET. .NET Framework has Lib\AdvancedDataGridView.dll, an older version with changes of our own -->
     <PackageVersion Include="DG.AdvancedDataGridView" Version="1.2.32421.21" />
-    <PackageVersion Include="DynamicQuery" Version="1.0" />
     <PackageVersion Include="fasterflect" Version="3.0.0" />
     <PackageVersion Include="FCTB" Version="2.16.24" />
     <!-- Version 8 needs a paid licence for commercial use -->
@@ -70,6 +69,7 @@
     <!-- Not newer than the oldest .NET that the .NET Standard projects have to work on -->
     <PackageVersion Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
     <PackageVersion Include="System.Data.OleDb" Version="8.0.1" />
+    <PackageVersion Include="System.Linq.Dynamic.Core" Version="1.8.2" />
     <PackageVersion Include="System.Net.Http" Version="4.3.4" />
     <PackageVersion Include="System.Security.Cryptography.X509Certificates" Version="4.3.2" />
     <!-- LLBLGen 5.3 asks for 4.4.0, which has known vulnerabilities -->

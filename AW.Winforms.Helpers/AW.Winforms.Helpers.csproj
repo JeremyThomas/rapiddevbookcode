@@ -85,9 +85,8 @@
     <Reference Include="System.ServiceModel" />
   </ItemGroup>
   <ItemGroup>
-    <!-- For .NET Framework, but works on .NET -->
-    <PackageReference Include="DynamicQuery" NoWarn="NU1701" />
     <PackageReference Include="Serilog" />
+    <PackageReference Include="System.Linq.Dynamic.Core" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <!-- Private, so that projects that use this one only get the DLLs it needs and not all of the package's.

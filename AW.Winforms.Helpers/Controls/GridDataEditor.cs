@@ -9,7 +9,7 @@ using System.Drawing;
 using System.Drawing.Design;
 using System.Globalization;
 using System.Linq;
-using System.Linq.Dynamic;
+using System.Linq.Dynamic.Core;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;

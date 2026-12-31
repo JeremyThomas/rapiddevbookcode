@@ -21,7 +21,7 @@
     <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DynamicQuery" />
+    <PackageReference Include="System.Linq.Dynamic.Core" />
     <PackageReference Include="ILRepack" />
   </ItemGroup>
   <ItemGroup>
