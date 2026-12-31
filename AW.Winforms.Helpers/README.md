@@ -39,9 +39,11 @@ Clicking a column header sorts the current page, not all the data.
 
 ## The AdvancedDataGridView DLL
 
-The grid is based on ADGV, and uses the copy in `Lib`. Don't replace it with the NuGet package:
+The grid is based on ADGV. The .NET Framework build uses the copy in `Lib`. Don't replace it with the NuGet package:
 
-- It is newer than the package. The package has no `DefaultCellBehavior`, so this project wouldn't compile.
-- It is signed. The assemblies here are signed too, and those can only reference signed ones.
+- It has members that the package doesn't have, such as `DefaultCellBehavior`.
+- It is signed. The assemblies here are signed too, and on .NET Framework those can only reference signed ones.
 
-[ADGV is still developed](https://github.com/davidegironi/advanceddatagridview), but its API has changed and it isn't signed, so moving to it means changing code.
+The .NET build, which is there from 5.3, uses the NuGet package of [the ADGV that is still developed](https://github.com/davidegironi/advanceddatagridview). `NetCore/AdvancedDataGridView.cs` gives it the members of the copy in `Lib`.
+
+The two write different filter texts for the same choice. `ObjectListView` understands both, and `FilterTextTests` in `ObjectListView.Test` has examples of them. The package leaves the fraction of a second out of dates and times, so `ObjectListView` compares only whole seconds if the text has no fraction.

@@ -192,6 +192,16 @@
               or a sub-tree containing a logical operator, left and right terms.
             </summary>
         </member>
+        <member name="M:JesseJohnston.FilterNode.Token.FromQuotedText(System.String)">
+            <summary>
+              Creates a term from text that was in quotes, so that it is never an operator or a paren.
+            </summary>
+        </member>
+        <member name="M:JesseJohnston.FilterNode.Tokenizer.UnQuote(System.String,System.Char)">
+            <summary>
+              Creates a part from the text between two quotes, in which the quote itself is doubled.
+            </summary>
+        </member>
         <member name="M:JesseJohnston.FilterNode.#ctor(JesseJohnston.RelationalExpression)">
             <summary>
               Initializes a new instance of the <see cref="T:JesseJohnston.FilterNode" /> class that is a terminal node.
@@ -216,6 +226,11 @@
             <param name="expression">The expression text to parse.</param>
             <returns></returns>
         </member>
+        <member name="M:JesseJohnston.FilterNode.RemoveSurroundingParentheses(System.Collections.Generic.IList{JesseJohnston.FilterNode.Token},System.Int32)">
+            <summary>
+              Removes all the parentheses directly around a resolved expression or node.
+            </summary>
+        </member>
         <member name="M:JesseJohnston.FilterNode.Evaluate(JesseJohnston.ExpressionEvaluator)">
             <summary>
               Evaluates the current node and it's child nodes.
@@ -226,6 +241,25 @@
         <member name="M:JesseJohnston.FilterNode.Reset">
             <summary>
               Resets the evaluation status for each node in the expression tree, so that it can be re-evaluated.
+            </summary>
+        </member>
+        <member name="T:JesseJohnston.FilterValue`1">
+            <summary>
+              A value in a filter, to compare the values of a property with.
+            </summary>
+            <remarks>
+              The text of a date or time in a filter often has no fraction of a second, even if the value it was made from has one.
+              Without a fraction in the text, only the whole seconds are compared.
+            </remarks>
+        </member>
+        <member name="M:JesseJohnston.FilterValue`1.CompareTo(`0)">
+            <summary>
+              Compares this value with the value of a property.
+            </summary>
+        </member>
+        <member name="M:JesseJohnston.FilterValue`1.ParseDuration(System.String)">
+            <summary>
+              Parses a time such as PT5H6M7S, as a DataTable and ADGV write it. ADGV writes P for zero and P1DT for a day.
             </summary>
         </member>
         <member name="T:JesseJohnston.IEditableObjectEvents">
@@ -246,6 +280,20 @@
         <member name="E:JesseJohnston.IEditableObjectEvents.Ended">
             <summary>
             Raised when <seealso cref="M:System.ComponentModel.IEditableObject.EndEdit"/> is called.
+            </summary>
+        </member>
+        <member name="T:JesseJohnston.LikePredicate">
+            <summary>
+              Compares the text of a property with the pattern of a LIKE or NOT LIKE.
+            </summary>
+            <remarks>
+              Does the same as the expression of a <see cref="T:System.Data.DataColumn" />: % and * match any text, a character between
+              brackets is that character, case makes no difference, and null matches neither LIKE nor NOT LIKE.
+            </remarks>
+        </member>
+        <member name="M:JesseJohnston.LikePredicate.GetText(System.Object)">
+            <summary>
+              Gets the text that Convert(value, 'System.String') gives in the expression of a DataColumn.
             </summary>
         </member>
         <member name="T:JesseJohnston.ListItemChangeEvents">

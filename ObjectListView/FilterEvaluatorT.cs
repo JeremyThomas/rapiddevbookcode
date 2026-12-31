@@ -63,14 +63,21 @@ namespace JesseJohnston
         if (!propList.Contains(property))
           propList.Add(property);
 
+        var isLike = node.Term.Operator == RelationalOperator.Like || node.Term.Operator == RelationalOperator.NotLike;
+
         // "null" is a special literal meaning a null value, not the characters 'n' 'u' 'l' 'l'.
-        if (string.Compare(propertyValue, "null", true) == 0)
+        if (!isLike && string.Compare(propertyValue, "null", true) == 0)
           propertyValue = null;
 
         // If the property is of string type, create a predicate that does regular expression matching.  Otherwise create a predicate
         // that uses the default Comparer<V> where V is the property type.
         Predicate<T> predicate = null;
-        if (node.Term.Operator == RelationalOperator.In)
+        if (isLike)
+        {
+          var like = new LikePredicate(property, propertyValue, node.Term.Operator);
+          predicate = item => like.Matches(item);
+        }
+        else if (node.Term.Operator == RelationalOperator.In)
         {
           var predicateType = typeof(InComparerPredicate<>).MakeGenericType(new[] { property.PropertyType });
           var pred = Activator.CreateInstance(predicateType, property, propertyValue);
