@@ -4,7 +4,7 @@ The commands, databases and test DLLs are in `AGENTS.md`. AdventureWorks is case
 
 ## AW.Tests
 
-Expected on 5.0 to 5.3: 243 passed, 3 skipped. Compare the names, not only the numbers.
+Expected on 5.0 to 5.3: 246 passed, 3 skipped. Compare the names, not only the numbers.
 
 No failures are known on 5.0 to 5.3. When a branch has one that can't be fixed, add a line here that starts with `- ` and the test name in backticks. `Ancillary\Invoke-Tests.ps1` reads those lines.
 
