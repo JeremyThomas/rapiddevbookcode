@@ -43,6 +43,8 @@ They all run `Ancillary/DeployVisualizer.ps1`, which copies to `Visual Studio 18
 - Use either the merged or the separate files. With both, the visualizer is listed twice.
 - `net2.0` is for .NET Framework programs. The object source isn't installed for programs that run on .NET 5 or later.
 
+To uninstall it, close Visual Studio and delete `AW.EnumerableVisualizer.exe` from `Visualizers` and from `net2.0`. After `DebugDeploy.bat`, delete `AW.DebugVisualizers.exe` instead. Leave the DLLs if you have other visualizers, as they may share them.
+
 ## Debugging
 
 The quickest way is to debug a test in `AW.DebugVisualizers.Tests`. `VisualizerHost` there runs a visualizer in Visual Studio's own development host, with no second Visual Studio.
