@@ -122,10 +122,13 @@ namespace AW.Tests
     ///   The model marks a saved entity as fetched, so a default of the database shows if it really was.
     /// </summary>
     [TestMethod, TestCategory("Northwind")]
-    [DataRow("Entity")]
-    [DataRow("List")]
-    [DataRow("Collection")]
-    public void SaveFetchesAdapterEntityTest(string kind)
+    [DataRow("Entity", true)]
+    [DataRow("List", true)]
+    [DataRow("Collection", true)]
+    [DataRow("Entity", false)]
+    [DataRow("List", false)]
+    [DataRow("Collection", false)]
+    public void SaveFetchesAdapterEntityTest(string kind, bool refetch)
     {
       var product = new Northwind.DAL.EntityClasses.ProductEntity {ProductName = "Test"};
       object dataToSave = product;
@@ -139,8 +142,8 @@ namespace AW.Tests
         adapter.StartTransaction(System.Data.IsolationLevel.ReadCommitted, "Test");
         try
         {
-          Assert.AreEqual(1, EntityHelper.Save(dataToSave, adapter));
-          Assert.AreEqual((short) 0, product.UnitsInStock);
+          Assert.AreEqual(1, refetch ? EntityHelper.Save(dataToSave, adapter) : EntityHelper.Save(dataToSave, adapter, refetchAfterSave: false));
+          Assert.AreEqual(refetch ? (short?) 0 : null, product.UnitsInStock);
         }
         finally
         {

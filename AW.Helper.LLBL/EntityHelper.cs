@@ -1081,10 +1081,14 @@ namespace AW.Helper.LLBL
     /// <param name="entitiesToSave">The entities to save.</param>
     /// <param name="dataAccessAdapter">The data access adapter.</param>
     /// <param name="cascade">if set to <c>true</c> [cascadeDeletes].</param>
+    /// <param name="refetchAfterSave">
+    ///   if set to <c>false</c> the saved entities aren't fetched again. That is faster for many entities, but they don't get values that
+    ///   the database sets, and can't be read unless the model sets MarkSavedEntitiesAsFetched.
+    /// </param>
     /// <returns>
     ///   the amount of persisted entities
     /// </returns>
-    public static int SaveEntities(IEnumerable entitiesToSave, IDataAccessAdapter dataAccessAdapter, bool cascade = false)
+    public static int SaveEntities(IEnumerable entitiesToSave, IDataAccessAdapter dataAccessAdapter, bool cascade = false, bool refetchAfterSave = true)
     {
       if (entitiesToSave is IEntityView2)
         entitiesToSave = ((IEntityView2) entitiesToSave).RelatedCollection;
@@ -1101,9 +1105,9 @@ namespace AW.Helper.LLBL
           modifyCount = DeleteEntities(entityCollection.RemovedEntitiesTracker, dataAccessAdapter, cascade);
           entityCollection.RemovedEntitiesTracker.Clear();
         }
-        return modifyCount + dataAccessAdapter.SaveEntityCollection(collectionToSave, true, true);
+        return modifyCount + dataAccessAdapter.SaveEntityCollection(collectionToSave, refetchAfterSave, true);
       }
-      return SaveEntities(entitiesToSave.Cast<IEntity2>(), dataAccessAdapter, cascade);
+      return SaveEntities(entitiesToSave.Cast<IEntity2>(), dataAccessAdapter, cascade, refetchAfterSave);
     }
 
     /// <summary>
@@ -1112,30 +1116,38 @@ namespace AW.Helper.LLBL
     /// <param name="entitiesToSave">The entities to save.</param>
     /// <param name="dataAccessAdapter">The data access adapter.</param>
     /// <param name="cascade">if set to <c>true</c>Deletes cascade non-recursively to children of the selected entity.</param>
+    /// <param name="refetchAfterSave">
+    ///   if set to <c>false</c> the saved entities aren't fetched again. That is faster for many entities, but they don't get values that
+    ///   the database sets, and can't be read unless the model sets MarkSavedEntitiesAsFetched.
+    /// </param>
     /// <returns>
     ///   the amount of persisted entities
     /// </returns>
-    public static int SaveEntities(IEnumerable<IEntity2> entitiesToSave, IDataAccessAdapter dataAccessAdapter, bool cascade = false)
+    public static int SaveEntities(IEnumerable<IEntity2> entitiesToSave, IDataAccessAdapter dataAccessAdapter, bool cascade = false, bool refetchAfterSave = true)
     {
-      return entitiesToSave.Count(entity => entity.IsDirty && dataAccessAdapter.SaveEntity(entity, true));
+      return entitiesToSave.Count(entity => entity.IsDirty && dataAccessAdapter.SaveEntity(entity, refetchAfterSave));
     }
 
     /// <summary>
-    ///   Saves any changes to the specified data to the DB, and fetches it again, as otherwise a saved entity can't be read.
+    ///   Saves any changes to the specified data to the DB, and by default fetches it again, as otherwise a saved entity can't be read.
     /// </summary>
     /// <param name="dataToSave">The data to save, must be a CommonEntityBase or a list of CommonEntityBase's.</param>
     /// <param name="dataAccessAdapter">The data access adapter.</param>
     /// <param name="cascadeDeletes">if set to <c>true</c> [cascade deletes].</param>
+    /// <param name="refetchAfterSave">
+    ///   if set to <c>false</c> the saved entities aren't fetched again. That is faster for many entities, but they don't get values that
+    ///   the database sets, and can't be read unless the model sets MarkSavedEntitiesAsFetched.
+    /// </param>
     /// <returns>
     ///   The number of persisted entities.
     /// </returns>
-    public static int Save(object dataToSave, IDataAccessAdapter dataAccessAdapter, bool cascadeDeletes = false)
+    public static int Save(object dataToSave, IDataAccessAdapter dataAccessAdapter, bool cascadeDeletes = false, bool refetchAfterSave = true)
     {
       var listItemType = MetaDataHelper.GetListItemType(dataToSave);
       if (typeof(IEntity2).IsAssignableFrom(listItemType))
       {
         var enumerable = dataToSave as IEnumerable;
-        return enumerable == null ? Convert.ToInt32(dataAccessAdapter.SaveEntity((IEntity2) dataToSave, true)) : SaveEntities(enumerable, dataAccessAdapter, cascadeDeletes);
+        return enumerable == null ? Convert.ToInt32(dataAccessAdapter.SaveEntity((IEntity2) dataToSave, refetchAfterSave)) : SaveEntities(enumerable, dataAccessAdapter, cascadeDeletes, refetchAfterSave);
       }
       return 0;
     }
