@@ -19,16 +19,13 @@ namespace AW.Web.Tests
       await Expect(Page.GetByRole(AriaRole.Columnheader, new PageGetByRoleOptions {Name = "PhysicalPath"})).ToBeVisibleAsync();
     }
 
-    /// <summary>
-    ///   Which applications there are depends on the IIS Express configuration of the user.
-    /// </summary>
     [TestMethod]
     public async Task DetailsShowsTheApplicationOfItsRow()
     {
       await OpenHomePage();
       var rows = Page.Locator("tr", new PageLocatorOptions {Has = Link("Details")});
       var count = await rows.CountAsync();
-      if (count == 0) Assert.Inconclusive("IIS Express has no applications in its configuration.");
+      count.Should().Be(3);
       for (var i = 0; i < count; i++)
       {
         var physicalPath = (await rows.Nth(i).Locator("td").Nth(1).InnerTextAsync()).Trim();
@@ -37,6 +34,26 @@ namespace AW.Web.Tests
         await Expect(Page.GetByText("PhysicalPath: " + physicalPath, new PageGetByTextOptions {Exact = true})).ToBeVisibleAsync();
         await Page.GoBackAsync();
       }
+    }
+
+    [TestMethod]
+    public async Task DetailsShowsTheLastSectionOfAGroup()
+    {
+      await OpenDetails(IISExpressHome.WorkingApplication);
+      await Expect(Row("System.Configuration.AppSettingsSection")).ToBeVisibleAsync();
+    }
+
+    [TestMethod]
+    public async Task DetailsShowsWhyTheConfigurationIsInvalid()
+    {
+      await OpenDetails(IISExpressHome.InvalidApplication);
+      await Expect(Page.Locator("td", new PageLocatorOptions {HasText = "nme"}).First).ToBeVisibleAsync();
+    }
+
+    private async Task OpenDetails(string path)
+    {
+      var response = await Page.GotoAsync("/Home/Details?path=" + path);
+      response.Status.Should().Be(200, await Page.TitleAsync());
     }
 
     [TestMethod]
