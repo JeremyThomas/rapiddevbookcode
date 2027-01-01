@@ -99,7 +99,7 @@ namespace ListIISApps.Models
     {
       get
       {
-        if (WebConfiguration == null) return null;
+        if (WebConfiguration == null) return Enumerable.Empty<ConnectionStringSettings>();
         try
         {
           return _connectionStrings ?? (_connectionStrings = GetConnectionStrings(WebConfiguration).ToList());
@@ -107,7 +107,8 @@ namespace ListIISApps.Models
         catch (Exception e)
         {
           Exceptions.Add(e);
-          return null;
+          // Kept, so that the exception is added only once
+          return _connectionStrings = Enumerable.Empty<ConnectionStringSettings>();
         }
       }
     }
@@ -146,7 +147,7 @@ namespace ListIISApps.Models
     {
       get
       {
-        if (WebConfiguration == null) return null;
+        if (WebConfiguration == null) return Enumerable.Empty<SectionGroup>();
         try
         {
           return _sectionGroupsDefinitions ?? (_sectionGroupsDefinitions = WebConfiguration.RootSectionGroup.DescendantsAndSelf(sg => sg.SectionGroups).ToList());
@@ -154,7 +155,7 @@ namespace ListIISApps.Models
         catch (Exception e)
         {
           Exceptions.Add(e);
-          return null;
+          return _sectionGroupsDefinitions = Enumerable.Empty<SectionGroup>();
         }
       }
     }
@@ -163,18 +164,9 @@ namespace ListIISApps.Models
     {
       get
       {
-        if (WebConfiguration == null) return null;
-        try
-        {
-          return from sg in SectionGroupsDefinitions
-            from s in sg.Sections
-            select s;
-        }
-        catch (Exception e)
-        {
-          Exceptions.Add(e);
-          return null;
-        }
+        return from sg in SectionGroupsDefinitions
+          from s in sg.Sections
+          select s;
       }
     }
 
@@ -209,7 +201,7 @@ namespace ListIISApps.Models
           var list = new List<ConfigurationSection>();
           //var list = new Dictionary<ConfigurationSection, Dictionary<string, object>>();
           foreach (var sg in SectionGroups)
-            for (var i = 0; i < sg.Sections.Count - 1; i++)
+            for (var i = 0; i < sg.Sections.Count; i++)
               try
               {
                 var configurationSection = sg.Sections[i];

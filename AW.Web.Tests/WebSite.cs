@@ -26,7 +26,7 @@ namespace AW.Web.Tests
 
     public static readonly WebSite AdventureWorksDynamicData = new WebSite("AW Dynamic Data", "Main.ConnectionString");
     public static readonly WebSite NorthwindDynamicData = new WebSite(@"Northwind\Dynamic Data", "ConnectionString.SQL Server (SqlClient)");
-    public static readonly WebSite ListIISApps = new WebSite(@"WebSites\ListIISApps");
+    public static readonly WebSite ListIISApps = new WebSite(@"WebSites\ListIISApps", userHome: IISExpressHome.Create);
     public static readonly WebSite WebDbEditor = new WebSite("AW.WebDbEditor", "Main.ConnectionString");
 
     public static readonly WebSite NorthwindMvc = new WebSite(@"Northwind\Clients\Web\GH.Northwind.Web", "ConnectionString.SQL Server (SqlClient)");
@@ -35,12 +35,15 @@ namespace AW.Web.Tests
 
     private readonly string _folder;
     private readonly string _connectionStringName;
+    private readonly Func<string> _userHome;
     private readonly Lazy<Uri> _address;
     private readonly StringBuilder _output = new StringBuilder();
     private Process _process;
 
-    private WebSite(string folder, string connectionStringName = null)
+    /// <param name="userHome">Makes the folder with the configuration of IIS Express. Without it that is the one of the user.</param>
+    private WebSite(string folder, string connectionStringName = null, Func<string> userHome = null)
     {
+      _userHome = userHome;
       _folder = folder;
       _connectionStringName = connectionStringName;
       _address = new Lazy<Uri>(Start);
@@ -79,9 +82,11 @@ namespace AW.Web.Tests
 
       var path = CopySite();
       var address = new Uri($"http://localhost:{GetFreePort()}/");
+      var arguments = $"/path:\"{path}\" /port:{address.Port} /systray:false";
+      if (_userHome != null) arguments += $" /userhome:\"{_userHome()}\"";
       _process = new Process
       {
-        StartInfo = new ProcessStartInfo(iisExpress, $"/path:\"{path}\" /port:{address.Port} /systray:false")
+        StartInfo = new ProcessStartInfo(iisExpress, arguments)
         {
           UseShellExecute = false,
           CreateNoWindow = true,
