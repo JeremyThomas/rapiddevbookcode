@@ -1,9 +1,11 @@
+using System;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using AW.Data.Queries;
 using AW.Data.ViewModels;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using SD.LLBLGen.Pro.ORMSupportClasses;
 
 namespace AW.Tests
 {
@@ -120,9 +122,12 @@ namespace AW.Tests
     [TestMethod, Description("A test for GetCustomerListGeneratedLinqTypedList")]
     public void GetCustomerListGeneratedLinqTypedListTest()
     {
-      var actual = CustomerQueries.GetCustomerListGeneratedLinqTypedList(OrderSearchCriteria, MaxNumberOfItemsToReturn);
-      Assert.AreEqual(MaxNumberOfItemsToReturn, actual.ToList().Count());
-      // Assert.AreEqual(MaxNumberOfItemsToReturn, actual.Count());
+      var actual = CustomerQueries.GetCustomerListGeneratedLinqTypedList(OrderSearchCriteria, MaxNumberOfItemsToReturn).ToList();
+      Assert.AreEqual(MaxNumberOfItemsToReturn, actual.Count);
+      // LLBLGen before 5.2 gives all the joined Name columns the name of the state
+      var hasNameBug = typeof (EntityBase).Assembly.GetName().Version < new Version(5, 2);
+      foreach (var row in actual)
+        AssertIsInCalifornia(row.StateProvinceName, row.CountryRegionName, hasNameBug ? "California" : "United States");
     }
 
     [TestMethod, Description("A test for GetCustomerListTypedListQuerySpec")]
@@ -130,6 +135,8 @@ namespace AW.Tests
     {
       var actual = CustomerQueries.GetCustomerListTypedListQuerySpec(OrderSearchCriteria, MaxNumberOfItemsToReturn);
       Assert.AreEqual(MaxNumberOfItemsToReturn, actual.Count());
+      foreach (var row in actual)
+        AssertIsInCalifornia(row.StateProvinceName, row.CountryRegionName);
     }
 
     [TestMethod, Description("A test for GetCustomerListTypedListQuerySpecPoco")]
@@ -137,6 +144,8 @@ namespace AW.Tests
     {
       var actual = CustomerQueries.GetCustomerListTypedListQuerySpecPoco(OrderSearchCriteria, MaxNumberOfItemsToReturn);
       Assert.AreEqual(MaxNumberOfItemsToReturn, actual.Count());
+      foreach (var row in actual)
+        AssertIsInCalifornia(row.StateProvinceName, row.CountryRegionName);
     }
 
     [TestMethod, Description("A test for GetCustomerListTypedList. Example 5.29. pg64.")]
@@ -145,6 +154,17 @@ namespace AW.Tests
       var actual = CustomerQueries.GetCustomerListTypedList(OrderSearchCriteria, MaxNumberOfItemsToReturn);
       Assert.AreEqual(MaxNumberOfItemsToReturn, actual.ToList().Count());
       Assert.AreEqual(MaxNumberOfItemsToReturn, actual.Count());
+      foreach (var row in actual)
+        AssertIsInCalifornia(row.StateProvinceName, row.CountryRegionName);
+    }
+
+    /// <summary>
+    ///   Checks the values and not only the row count: the typed lists once had the state and country names swapped.
+    /// </summary>
+    private static void AssertIsInCalifornia(string stateProvinceName, string countryRegionName, string expectedCountry = "United States")
+    {
+      Assert.AreEqual("California", stateProvinceName);
+      Assert.AreEqual(expectedCountry, countryRegionName);
     }
   }
 }

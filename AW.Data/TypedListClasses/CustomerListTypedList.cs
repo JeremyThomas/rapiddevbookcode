@@ -148,7 +148,7 @@ namespace AW.Data.TypedListClasses
 			toReturn.DefineField(AddressFields.AddressLine2, 1, "AddressLine2", "", AggregateFunction.None);
 			toReturn.DefineField(AddressTypeFields.Name, 2, "AddressType", "", AggregateFunction.None);
 			toReturn.DefineField(AddressFields.City, 3, "City", "", AggregateFunction.None);
-			toReturn.DefineField(StateProvinceFields.Name, 4, "CountryRegionName", "", AggregateFunction.None);
+			toReturn.DefineField(CountryRegionFields.Name, 4, "CountryRegionName", "", AggregateFunction.None);
 			toReturn.DefineField(IndividualFields.CustomerID, 5, "CustomerId", "", AggregateFunction.None);
 			toReturn.DefineField(IndividualFields.Demographics, 6, "Demographics", "", AggregateFunction.None);
 			toReturn.DefineField(ContactFields.EmailAddress, 7, "EmailAddress", "", AggregateFunction.None);
@@ -158,7 +158,7 @@ namespace AW.Data.TypedListClasses
 			toReturn.DefineField(ContactFields.MiddleName, 11, "MiddleName", "", AggregateFunction.None);
 			toReturn.DefineField(ContactFields.Phone, 12, "Phone", "", AggregateFunction.None);
 			toReturn.DefineField(AddressFields.PostalCode, 13, "PostalCode", "", AggregateFunction.None);
-			toReturn.DefineField(CountryRegionFields.Name, 14, "StateProvinceName", "", AggregateFunction.None);
+			toReturn.DefineField(StateProvinceFields.Name, 14, "StateProvinceName", "", AggregateFunction.None);
 			toReturn.DefineField(ContactFields.Suffix, 15, "Suffix", "", AggregateFunction.None);
 			toReturn.DefineField(ContactFields.Title, 16, "Title", "", AggregateFunction.None);
 			// __LLBLGENPRO_USER_CODE_REGION_START AdditionalFields
@@ -518,7 +518,7 @@ namespace AW.Data.TypedListClasses
 		}
 		/// <summary>Gets / sets the value of the TypedList field CountryRegionName<br/><br/>
 		/// </summary>
-		/// <remarks>Mapped on: StateProvince.Name</remarks>
+		/// <remarks>Mapped on: CountryRegion.Name</remarks>
 		public System.String CountryRegionName 
 		{
 			get { return IsCountryRegionNameNull() ? (System.String)TypeDefaultValue.GetDefaultValue(typeof(System.String)) : (System.String)this[_parent.CountryRegionNameColumn]; }
@@ -718,7 +718,7 @@ namespace AW.Data.TypedListClasses
 		}
 		/// <summary>Gets / sets the value of the TypedList field StateProvinceName<br/><br/>
 		/// </summary>
-		/// <remarks>Mapped on: CountryRegion.Name</remarks>
+		/// <remarks>Mapped on: StateProvince.Name</remarks>
 		public System.String StateProvinceName 
 		{
 			get { return IsStateProvinceNameNull() ? (System.String)TypeDefaultValue.GetDefaultValue(typeof(System.String)) : (System.String)this[_parent.StateProvinceNameColumn]; }
