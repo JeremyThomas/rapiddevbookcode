@@ -31,7 +31,7 @@ The projects in the solutions are SDK-style:
 - New source files are part of the build without being listed. To leave one out, use `Compile Remove`.
 - From 5.3, the helpers and the SQL Server models also target `netstandard2.0`, as LLBLGen does from that version. That build is in `bin\Debug\netstandard2.0`, and the .NET Framework one stays in `bin\Debug`. What it leaves out is in the project files.
 - From 5.3, `ObjectListView` and the WinForms helpers also target `net8.0-windows`, for the LINQPad 8 and 9 driver. `AW.Winforms.Helpers/NetCore` has replacements for what .NET doesn't have.
-- `AW.Helper/NetStandard` has replacements for what .NET Standard doesn't have. They are empty in the .NET Framework build. The source of the helpers is the same on every branch, except that `NumericConverters.cs` has one more class from 5.2, so change it on the oldest one, even for .NET Standard.
+- `AW.Helper/NetStandard` has replacements for what .NET Standard doesn't have. They are empty in the .NET Framework build. The source of the helpers is the same on every branch, so change it on the oldest one, even for .NET Standard.
 - The web applications use the community `MSBuild.SDK.SystemWeb`, with its version in `global.json`. List new static files, scripts and views as `Content` if a pattern in the project doesn't cover them, or they aren't published.
 - `AW.WebDbEditor` is a website without a project file, and has a `packages.config`.
 - `AW.Business` is old-style and in no solution, so nothing builds it.

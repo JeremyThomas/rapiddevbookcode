@@ -54,4 +54,33 @@ namespace AW.Helper.TypeConverters
 		#endregion
 	}
 
+	/// <inheritdoc />
+	/// <summary>
+	///   Converts a number into Single
+	/// </summary>
+	public class SingleNonNullNumericConverter : BaseNumericConverter<Single>
+	{
+	}
+
+	/// <inheritdoc />
+	/// <summary>
+	///   Converts a nullable number into nullable Single
+	/// </summary>
+	public class SingleNumericConverter : SingleNonNullNumericConverter
+	{
+		#region Overrides of BaseNumericConverter<Single>
+
+		/// <summary>
+		///   Converts null to a default value of the type, override to convert null to null.
+		/// </summary>
+		/// <param name="context">The context.</param>
+		/// <returns></returns>
+		protected override object ConvertFromNull(ITypeDescriptorContext context)
+		{
+			return null;
+		}
+
+		#endregion
+	}
+
 }
