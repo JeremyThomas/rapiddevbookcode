@@ -45,7 +45,7 @@ namespace AW.Data.TypedListClasses
 		public System.String AddressType { get; set; }
 		/// <summary>Gets or sets the City field. Mapped onto 'Person.Address.City'</summary>
 		public System.String City { get; set; }
-		/// <summary>Gets or sets the CountryRegionName field. Mapped onto 'Person.StateProvince.Name'</summary>
+		/// <summary>Gets or sets the CountryRegionName field. Mapped onto 'Person.CountryRegion.Name'</summary>
 		public System.String CountryRegionName { get; set; }
 		/// <summary>Gets or sets the CustomerId field. Mapped onto 'Sales.Individual.CustomerID'</summary>
 		public System.Int32 CustomerId { get; set; }
@@ -65,7 +65,7 @@ namespace AW.Data.TypedListClasses
 		public System.String Phone { get; set; }
 		/// <summary>Gets or sets the PostalCode field. Mapped onto 'Person.Address.PostalCode'</summary>
 		public System.String PostalCode { get; set; }
-		/// <summary>Gets or sets the StateProvinceName field. Mapped onto 'Person.CountryRegion.Name'</summary>
+		/// <summary>Gets or sets the StateProvinceName field. Mapped onto 'Person.StateProvince.Name'</summary>
 		public System.String StateProvinceName { get; set; }
 		/// <summary>Gets or sets the Suffix field. Mapped onto 'Person.Contact.Suffix'</summary>
 		public System.String Suffix { get; set; }

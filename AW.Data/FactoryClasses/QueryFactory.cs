@@ -569,7 +569,7 @@ namespace AW.Data.FactoryClasses
 									AddressLine2 = AddressFields.AddressLine2.ToValue<System.String>(),
 									AddressType = AddressTypeFields.Name.As("AddressType").ToValue<System.String>(),
 									City = AddressFields.City.ToValue<System.String>(),
-									CountryRegionName = StateProvinceFields.Name.As("CountryRegionName").ToValue<System.String>(),
+									CountryRegionName = CountryRegionFields.Name.As("CountryRegionName").ToValue<System.String>(),
 									CustomerId = IndividualFields.CustomerID.As("CustomerId").ToValue<System.Int32>(),
 									Demographics = IndividualFields.Demographics.ToValue<System.String>(),
 									EmailAddress = ContactFields.EmailAddress.ToValue<System.String>(),
@@ -579,7 +579,7 @@ namespace AW.Data.FactoryClasses
 									MiddleName = ContactFields.MiddleName.ToValue<System.String>(),
 									Phone = ContactFields.Phone.ToValue<System.String>(),
 									PostalCode = AddressFields.PostalCode.ToValue<System.String>(),
-									StateProvinceName = CountryRegionFields.Name.As("StateProvinceName").ToValue<System.String>(),
+									StateProvinceName = StateProvinceFields.Name.As("StateProvinceName").ToValue<System.String>(),
 									Suffix = ContactFields.Suffix.ToValue<System.String>(),
 									Title = ContactFields.Title.ToValue<System.String>()
 								})
